@@ -54,6 +54,11 @@
     <button id="btnSolo" class="btn-besar bg-blue-600 text-white text-2xl font-extrabold px-8 py-4 rounded-3xl">🎮 SOLO</button>
     <button id="btnDuel" class="btn-besar bg-red-500 text-white text-2xl font-extrabold px-8 py-4 rounded-3xl">⚔️ DUEL 2 PEMAIN</button>
   </div>
+  <div class="flex gap-2 mt-5 bg-white/70 rounded-full p-1 shadow">
+    <button id="btnModeKamera" class="px-5 py-2 rounded-full font-extrabold text-base md:text-lg bg-sky-600 text-white">🖐️ Mode Kamera</button>
+    <button id="btnModeKlik" class="px-5 py-2 rounded-full font-extrabold text-base md:text-lg text-sky-800">🖱️ Mode Klik / Sentuh</button>
+  </div>
+  <p class="mt-2 font-bold text-sky-800 text-sm md:text-base">Mode Klik cocok untuk PID/IFP dan untuk yang belum terampil gestur tangan — nyamuk cukup diklik/diketuk langsung.</p>
   <div class="mt-5 bg-white/80 rounded-2xl px-5 py-3 max-w-lg text-left text-sky-900 font-semibold text-sm md:text-base shadow">
     <p>🖐️ <b>Cara main:</b> gerakkan tangan di depan kamera, kepalkan untuk menepuk.</p>
     <p>❤️ Nyawa 3 • ⏱️ 90 detik per soal — hitung baik-baik, jangan asal klik! • ⭐ Skor = 100 + bonus kecepatan</p>
@@ -280,7 +285,7 @@ function mulai(mode){
   segarkanHUD();
   soalBerikutnya();
   if(!loopAktif){ loopAktif = true; requestAnimationFrame(loopGame); }
-  aktifkanKamera();
+  if(inputMode==='kamera'){ aktifkanKamera(); } else { statusKamera.textContent = '🖱️ Mode klik/sentuh aktif — klik atau ketuk nyamuknya langsung!'; }
 }
 function segarkanHUD(){
   document.getElementById('skorP1').textContent = G.pemain[0].skor;
@@ -481,6 +486,18 @@ function hasilTangan(res){
     t.menggenggam = genggam;
   }
 }
+
+// ================= MODE INPUT =================
+let inputMode = 'kamera';
+function setInputMode(m){
+  inputMode = m;
+  const bk = document.getElementById('btnModeKamera'), bc = document.getElementById('btnModeKlik');
+  bk.className = 'px-5 py-2 rounded-full font-extrabold text-base md:text-lg ' + (m==='kamera' ? 'bg-sky-600 text-white' : 'text-sky-800');
+  bc.className = 'px-5 py-2 rounded-full font-extrabold text-base md:text-lg ' + (m==='klik' ? 'bg-sky-600 text-white' : 'text-sky-800');
+  statusKamera.textContent = m==='kamera' ? 'Mode kamera dipilih — kamera aktif saat permainan dimulai.' : 'Mode klik/sentuh dipilih — kamera tidak dipakai sama sekali.';
+}
+document.getElementById('btnModeKamera').addEventListener('click', ()=> setInputMode('kamera'));
+document.getElementById('btnModeKlik').addEventListener('click', ()=> setInputMode('klik'));
 
 // ================= TOMBOL =================
 document.getElementById('btnSolo').addEventListener('click', ()=> mulai('solo'));
