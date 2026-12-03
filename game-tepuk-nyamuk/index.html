@@ -56,7 +56,7 @@
   </div>
   <div class="mt-5 bg-white/80 rounded-2xl px-5 py-3 max-w-lg text-left text-sky-900 font-semibold text-sm md:text-base shadow">
     <p>🖐️ <b>Cara main:</b> gerakkan tangan di depan kamera, kepalkan untuk menepuk.</p>
-    <p>❤️ Nyawa 3 • ⏱️ 15 detik per soal • ⭐ Skor = 100 + bonus kecepatan</p>
+    <p>❤️ Nyawa 3 • ⏱️ 90 detik per soal — hitung baik-baik, jangan asal klik! • ⭐ Skor = 100 + bonus kecepatan</p>
     <p>📈 3 Level: L1 Mengetahui → L2 Mengaplikasikan → L3 Menalar (10 soal per level)</p>
   </div>
   <p id="statusKamera" class="mt-4 font-bold text-sky-800">Kamera belum aktif — mode sentuh/mouse siap dipakai.</p>
@@ -266,7 +266,7 @@ const SVG_NYAMUK = `<svg viewBox="0 0 100 84" class="w-full h-full">
 let G = null; // state game
 function pemainBaru(){ return { skor:0, nyawa:3 }; }
 function mulai(mode){
-  G = { mode, pemain:[pemainBaru(), pemainBaru()], level:1, soalKe:0, berjalan:false, soal:null, nyamuk:[], waktuSisa:15, kunciJeda:false, selesai:false };
+  G = { mode, pemain:[pemainBaru(), pemainBaru()], level:1, soalKe:0, berjalan:false, soal:null, nyamuk:[], waktuSisa:90, batasWaktu:90, kunciJeda:false, selesai:false };
   document.getElementById('layarJudul').classList.add('hidden');
   document.getElementById('layarHasil').classList.add('hidden');
   document.getElementById('layarHasil').classList.remove('flex');
@@ -301,7 +301,7 @@ function soalBerikutnya(){
     tampilUmpan('⬆️ Naik ke Level '+G.level+'!', '#059669');
   }
   G.soal = buatSoal(G.level);
-  G.waktuSisa = G.level===1? 15 : G.level===2? 14 : 12;
+  G.batasWaktu = 90; G.waktuSisa = G.batasWaktu;
   document.getElementById('teksSoal').innerHTML = G.soal.soal;
   if(!(G.soalKe===1 && G.level>1)) tampilUmpan('', '');
   segarkanHUD();
@@ -335,7 +335,7 @@ function tepuk(n, pIdx){
   n.mati = true;
   const pemain = G.pemain[pIdx];
   if(n.benar){
-    const bonus = Math.round(G.waktuSisa / 15 * 50);
+    const bonus = Math.round(G.waktuSisa / G.batasWaktu * 50);
     pemain.skor += 100 + bonus;
     bunyiPlak(); bunyiBenar();
     efekSplat(n.x, n.y);
@@ -412,7 +412,7 @@ function loopGame(now){
   });
   if(G.berjalan){
     G.waktuSisa -= dt;
-    const persen = Math.max(G.waktuSisa/15*100, 0);
+    const persen = Math.max(G.waktuSisa/G.batasWaktu*100, 0);
     const bar = document.getElementById('barWaktu');
     bar.style.width = persen+'%';
     bar.className = 'h-3 rounded-full ' + (persen>50? 'bg-emerald-500' : persen>25? 'bg-amber-500' : 'bg-red-500');
