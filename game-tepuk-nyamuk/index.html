@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Tepuk Nyamuk! — Matematika TKA Elemen Bilangan</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+<style>
+  * { font-family:'Baloo 2', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: linear-gradient(180deg,#7dd3fc 0%,#bae6fd 45%,#fef9c3 100%); overflow:hidden; }
+  .cloud { position:absolute; background:#fff; border-radius:9999px; opacity:.85; filter:blur(1px); animation: drift linear infinite; }
+  @keyframes drift { from{ transform:translateX(-15vw);} to{ transform:translateX(115vw);} }
+  .nyamuk { position:absolute; width:110px; height:96px; transform:translate(-50%,-50%); cursor:pointer; z-index:20; transition:none; }
+  .nyamuk .sayap { transform-origin: 50% 90%; animation: kepak .09s ease-in-out infinite alternate; }
+  @keyframes kepak { from{ transform: rotate(-16deg) scaleY(.75);} to{ transform: rotate(16deg) scaleY(1.1);} }
+  .label-jawaban { position:absolute; left:50%; top:64px; transform:translateX(-50%); background:#fff; border:3px solid #0ea5e9; color:#0c4a6e; border-radius:14px; padding:2px 10px; font-weight:800; font-size:20px; white-space:nowrap; box-shadow:0 4px 10px rgba(0,0,0,.18); }
+  .pecahan { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; margin:0 2px; line-height:1.05; font-size:.82em; }
+  .pecahan .atas { border-bottom:2.5px solid currentColor; padding:0 3px; }
+  .pecahan .bawah { padding:0 3px; }
+  .kursor-tangan { position:absolute; width:64px; height:64px; margin:-32px 0 0 -32px; z-index:40; pointer-events:none; font-size:52px; line-height:64px; text-align:center; filter: drop-shadow(0 3px 4px rgba(0,0,0,.3)); display:none; }
+  .splat { position:absolute; width:90px; height:90px; transform:translate(-50%,-50%); z-index:30; pointer-events:none; animation: splatAnim .5s ease-out forwards; }
+  @keyframes splatAnim { 0%{ transform:translate(-50%,-50%) scale(.3); opacity:1;} 100%{ transform:translate(-50%,-50%) scale(1.5); opacity:0;} }
+  .bintang { position:absolute; z-index:35; pointer-events:none; font-size:26px; animation: bintangAnim .8s ease-out forwards; }
+  @keyframes bintangAnim { 0%{ transform:translate(-50%,-50%) scale(.4); opacity:1;} 100%{ transform:translate(-50%,-160%) scale(1.3); opacity:0;} }
+  .getar { animation: getar .4s ease-in-out; }
+  @keyframes getar { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-8px);} 75%{transform:translateX(8px);} }
+  .muncul { animation: muncul .35s ease-out; }
+  @keyframes muncul { from{ transform:scale(.85); opacity:0;} to{ transform:scale(1); opacity:1;} }
+  .btn-besar { transition: transform .12s ease, box-shadow .12s ease; box-shadow:0 6px 0 rgba(0,0,0,.18); }
+  .btn-besar:hover { transform: translateY(-2px) scale(1.03); }
+  .btn-besar:active { transform: translateY(3px); box-shadow:0 2px 0 rgba(0,0,0,.18); }
+  #videoPreview { transform: scaleX(-1); }
+  .zona-p1 { box-shadow: inset 0 0 0 4px rgba(37,99,235,.35); }
+  .zona-p2 { box-shadow: inset 0 0 0 4px rgba(220,38,38,.35); }
+</style>
+</head>
+<body class="h-screen w-screen select-none">
+
+<!-- awan latar -->
+<div class="cloud" style="width:150px;height:44px;top:6%;animation-duration:65s;"></div>
+<div class="cloud" style="width:210px;height:56px;top:16%;animation-duration:90s;animation-delay:-30s;"></div>
+<div class="cloud" style="width:120px;height:38px;top:3%;animation-duration:75s;animation-delay:-55s;"></div>
+
+<!-- ============ LAYAR JUDUL ============ -->
+<div id="layarJudul" class="relative z-10 h-full flex flex-col items-center justify-center px-4 text-center">
+  <div class="text-6xl md:text-7xl mb-1">🦟</div>
+  <h1 class="text-4xl md:text-6xl font-extrabold text-sky-900 drop-shadow">TEPUK NYAMUK!</h1>
+  <p class="text-lg md:text-2xl font-bold text-sky-700 mt-1">Matematika • TKA Elemen Bilangan • SMP</p>
+  <p class="max-w-xl text-sky-900/80 font-semibold mt-3 text-sm md:text-base">Tepuk nyamuk yang membawa <b>jawaban benar</b>! Gunakan tanganmu di depan kamera — kepalkan tangan saat menyentuh nyamuk — atau cukup klik/ketuk bila tanpa kamera.</p>
+  <div class="flex flex-wrap gap-4 justify-center mt-6">
+    <button id="btnSolo" class="btn-besar bg-blue-600 text-white text-2xl font-extrabold px-8 py-4 rounded-3xl">🎮 SOLO</button>
+    <button id="btnDuel" class="btn-besar bg-red-500 text-white text-2xl font-extrabold px-8 py-4 rounded-3xl">⚔️ DUEL 2 PEMAIN</button>
+  </div>
+  <div class="mt-5 bg-white/80 rounded-2xl px-5 py-3 max-w-lg text-left text-sky-900 font-semibold text-sm md:text-base shadow">
+    <p>🖐️ <b>Cara main:</b> gerakkan tangan di depan kamera, kepalkan untuk menepuk.</p>
+    <p>❤️ Nyawa 3 • ⏱️ 15 detik per soal • ⭐ Skor = 100 + bonus kecepatan</p>
+    <p>📈 3 Level: L1 Mengetahui → L2 Mengaplikasikan → L3 Menalar (10 soal per level)</p>
+  </div>
+  <p id="statusKamera" class="mt-4 font-bold text-sky-800">Kamera belum aktif — mode sentuh/mouse siap dipakai.</p>
+</div>
+
+<!-- ============ LAYAR GAME ============ -->
+<div id="layarGame" class="relative z-10 h-full hidden flex-col">
+  <!-- HUD -->
+  <div class="flex items-stretch gap-2 p-2 md:p-3">
+    <div id="hudP1" class="flex-1 bg-blue-600 text-white rounded-2xl px-4 py-2 shadow">
+      <div class="flex justify-between items-center font-extrabold text-lg md:text-2xl"><span>🔵 <span id="namaP1">Pemain</span></span><span>⭐ <span id="skorP1">0</span></span></div>
+      <div class="font-bold text-sm md:text-base">Nyawa: <span id="nyawaP1">❤️❤️❤️</span></div>
+    </div>
+    <div class="bg-white/90 rounded-2xl px-4 py-2 shadow text-center min-w-[130px]">
+      <div class="font-extrabold text-sky-900 text-base md:text-xl">Level <span id="infoLevel">1</span> • Soal <span id="infoSoal">1</span>/10</div>
+      <div class="w-full bg-sky-100 rounded-full h-3 mt-1 overflow-hidden"><div id="barWaktu" class="bg-emerald-500 h-3 rounded-full" style="width:100%"></div></div>
+    </div>
+    <div id="hudP2" class="flex-1 bg-red-500 text-white rounded-2xl px-4 py-2 shadow hidden">
+      <div class="flex justify-between items-center font-extrabold text-lg md:text-2xl"><span>⭐ <span id="skorP2">0</span></span><span><span id="namaP2">Pemain 2</span> 🔴</span></div>
+      <div class="font-bold text-sm md:text-base text-right">Nyawa: <span id="nyawaP2">❤️❤️❤️</span></div>
+    </div>
+    <div class="flex flex-col gap-1">
+      <button id="btnSuara" class="btn-besar bg-white rounded-xl px-3 py-1 text-xl shadow">🔊</button>
+      <button id="btnKeluar" class="btn-besar bg-white rounded-xl px-3 py-1 text-xl shadow">🚪</button>
+    </div>
+  </div>
+  <!-- Papan soal -->
+  <div class="mx-2 md:mx-3 bg-white/95 rounded-3xl shadow-lg px-4 py-3 text-center muncul" id="papanSoal">
+    <div id="teksSoal" class="text-2xl md:text-4xl font-extrabold text-sky-900 leading-snug">Siap?</div>
+    <div id="umpanBalik" class="h-7 text-lg md:text-xl font-extrabold"></div>
+  </div>
+  <!-- Arena -->
+  <div id="arena" class="relative flex-1 mx-2 md:mx-3 mb-2 rounded-3xl overflow-hidden">
+    <div id="zonaKiri" class="absolute left-0 top-0 w-1/2 h-full hidden"></div>
+    <div id="zonaKanan" class="absolute right-0 top-0 w-1/2 h-full hidden"></div>
+    <div id="kursor1" class="kursor-tangan">✋</div>
+    <div id="kursor2" class="kursor-tangan">✋</div>
+    <video id="videoPreview" class="absolute bottom-2 right-2 w-32 md:w-44 rounded-xl border-4 border-white/80 shadow-lg opacity-80 z-10" autoplay playsinline muted></video>
+  </div>
+</div>
+
+<!-- ============ LAYAR HASIL ============ -->
+<div id="layarHasil" class="relative z-10 h-full hidden flex-col items-center justify-center px-4 text-center">
+  <div class="text-6xl mb-2">🏆</div>
+  <h2 id="judulHasil" class="text-4xl md:text-5xl font-extrabold text-sky-900">Hebat!</h2>
+  <div id="isiHasil" class="mt-4 bg-white/90 rounded-3xl shadow-lg px-8 py-5 text-sky-900 font-bold text-lg md:text-2xl max-w-lg"></div>
+  <button id="btnMainLagi" class="btn-besar bg-emerald-500 text-white text-2xl font-extrabold px-8 py-4 rounded-3xl mt-6">🔁 MAIN LAGI</button>
+</div>
+
+<script>
+// ================= UTIL PECAHAN =================
+function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a||1; }
+function sederhanakan(p,q){ if(q<0){p=-p;q=-q;} const g=gcd(p,q); return [p/g,q/g]; }
+// tampilkan pecahan p/q sebagai HTML rapi (bilangan campuran bila perlu)
+function fracHTML(p,q){
+  [p,q]=sederhanakan(p,q);
+  if(q===1) return ''+p;
+  const negatif = p<0; p=Math.abs(p);
+  const bulat = Math.floor(p/q), sisa = p%q;
+  let inti = '<span class="pecahan"><span class="atas">'+sisa+'</span><span class="bawah">'+q+'</span></span>';
+  if(bulat>0) inti = bulat+' '+inti;
+  return (negatif?'-':'')+inti;
+}
+function fracText(p,q){ [p,q]=sederhanakan(p,q); if(q===1) return ''+p; const n=p<0;p=Math.abs(p); const b=Math.floor(p/q),s=p%q; return (n?'-':'')+(b>0? b+' '+s+'/'+q : s+'/'+q); }
+function acak(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+function pilih(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function acakUrutan(arr){ const a=[...arr]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function rp(n){ return 'Rp'+n.toLocaleString('id-ID'); }
+
+// ================= GENERATOR SOAL BILANGAN =================
+// Setiap generator mengembalikan {soal, opsi:[html,...], benar:index} — kunci dihitung program.
+function buatOpsi(benarHTML, pengecohHTML){
+  const semua = acakUrutan([benarHTML, ...pengecohHTML.slice(0,3)]);
+  return { opsi: semua, benar: semua.indexOf(benarHTML) };
+}
+function genFPBKPK(level){
+  const mode = Math.random()<0.5 ? 'FPB':'KPK';
+  let a,b;
+  if(level===1){ a=pilih([6,8,10,12,15,18,20,24]); b=pilih([4,6,8,9,10,12,16,18]); }
+  else { a=acak(12,48); b=acak(12,60); }
+  if(a===b) b+=4;
+  const fpb = gcd(a,b), kpk = a*b/fpb;
+  const benar = mode==='FPB'? fpb : kpk;
+  const salahUnik = new Set();
+  [fpb,kpk,benar+2,benar-2,benar+acak(3,9),a,b,Math.abs(a-b)].forEach(v=>{ if(v!==benar && v>0) salahUnik.add(v); });
+  const pengecoh = [...salahUnik].slice(0,3).map(v=>''+v);
+  while(pengecoh.length<3) pengecoh.push(''+(benar+pengecoh.length+3));
+  const o = buatOpsi(''+benar, pengecoh);
+  return { soal: mode+' dari '+a+' dan '+b+' adalah …', ...o };
+}
+function genPecahan(level){
+  const q1 = pilih([2,3,4,5,6,8]), q2 = level===1? q1 : pilih([2,3,4,5,6,8,10,12]);
+  let p1 = acak(1,q1-1||1), p2 = acak(1,q2-1||1);
+  if(level>=2 && Math.random()<0.5){ p1 += q1*acak(1,2); } // pecahan campuran
+  if(level>=2 && Math.random()<0.5){ p2 += q2*acak(1,2); }
+  const op = pilih(['+','-','×']);
+  let bp,bq, soalOp;
+  if(op==='+'){ bp=p1*q2+p2*q1; bq=q1*q2; soalOp='+'; }
+  else if(op==='-'){ if(p1*q2<p2*q1){ [p1,p2]=[p2,p1]; } bp=p1*q2-p2*q1; bq=q1*q2; soalOp='−'; }
+  else { bp=p1*p2; bq=q1*q2; soalOp='×'; }
+  const benar = fracHTML(bp,bq);
+  const e1 = fracHTML(p1+p2, q1+q2); // kesalahan klasik: pembilang+penyebut dijumlah langsung
+  const e2 = fracHTML(bp+ (op==='×'? q1 : bq), bq+q1);
+  const e3 = fracHTML(Math.max(bp-1,0)+ (op==='-'?0:1), bq);
+  const pengecoh = [e1,e2,e3].filter((v,i,arr)=> v!==benar && arr.indexOf(v)===i);
+  while(pengecoh.length<3) pengecoh.push(fracHTML(bp+pengecoh.length+2, bq+1));
+  const o = buatOpsi(benar, pengecoh.slice(0,3));
+  return { soal: fracHTML(p1,q1)+' '+soalOp+' '+fracHTML(p2,q2)+' = …', ...o };
+}
+function genDiskon(level){
+  const harga = pilih([20000,25000,40000,50000,60000,80000,100000,120000,150000,200000]);
+  const persen = pilih([10,15,20,25,30,40,50]);
+  const potongan = harga*persen/100, bayar = harga-potongan;
+  const barang = pilih(['sepatu','tas sekolah','buku tulis','kaus','topi','botol minum','pensil warna']);
+  if(level===1){
+    const o = buatOpsi(rp(potongan), [rp(bayar), rp(harga*persen/1000*10+1000), rp(potongan+5000)]);
+    return { soal: 'Potongan harga '+persen+'% dari '+rp(harga)+' adalah …', ...o };
+  }
+  const o = buatOpsi(rp(bayar), [rp(potongan), rp(bayar-5000), rp(bayar+potongan/2)]);
+  return { soal: 'Harga '+barang+' '+rp(harga)+', diskon '+persen+'%. Uang yang dibayar = …', ...o };
+}
+function genBulat(level){
+  const a = acak(level===1?2:-20, level===1?50:40), b = acak(2,30), c = acak(2,20);
+  const pola = acak(1,3);
+  let soal, benar;
+  if(pola===1){ benar=a+b-c; soal=a+' + '+b+' − '+c+' = …'; }
+  else if(pola===2){ benar=a-b*c; soal=a+' − '+b+' × '+c+' = …'; }
+  else { benar=(a+b)*c; soal='('+a+' + '+b+') × '+c+' = …'; }
+  const o = buatOpsi(''+benar, [''+(benar+acak(2,8)), ''+(benar-acak(2,8)), ''+(benar+10)]);
+  return { soal, ...o };
+}
+function genPerbandingan(level){
+  if(Math.random()<0.5){
+    const skala = pilih([100,200,500,1000,2500,5000]);
+    const jp = acak(2,9);
+    const benar = jp*skala;
+    const satuan = benar>=100 ? (benar/100)+' m' : benar+' cm';
+    const o = buatOpsi(satuan, [ (jp*(skala+100)/100)+' m', (jp*skala/10)+' cm', (jp+skala)+' cm' ]);
+    return { soal: 'Jarak pada peta '+jp+' cm, skala 1 : '+skala.toLocaleString('id-ID')+'. Jarak sebenarnya = …', ...o };
+  }
+  const total = pilih([24,30,36,40,48,60]);
+  const x = acak(1,4), y = acak(x+1,7);
+  const bagian = total/(x+y);
+  const benar = bagian*x;
+  const o = buatOpsi(''+benar, [''+(bagian*y), ''+(total-benar+2), ''+(benar+4)]);
+  return { soal: 'Uang dibagi dengan perbandingan '+x+' : '+y+'. Jika jumlahnya '+total+' ribu rupiah, bagian pertama = … ribu', ...o };
+}
+function genUrut(level){
+  const set = [ [1,2],[1,4],[3,4],[2,3],[3,5],[4,5],[5,6],[7,10] ];
+  const tiga = acakUrutan(set).slice(0,3);
+  const des = tiga.map(([p,q])=>p/q);
+  const idxBenar = des.indexOf(Math.max(...des));
+  const label = ['A','B','C'];
+  const o = buatOpsi(label[idxBenar], label.filter((_,i)=>i!==idxBenar).concat(['—']).slice(0,3));
+  return { soal: 'Mana yang paling besar? A='+fracHTML(...tiga[0])+' B='+fracHTML(...tiga[1])+' C='+fracHTML(...tiga[2]), ...o };
+}
+function genDuaLangkah(){
+  if(Math.random()<0.5){
+    const awal = pilih([40,50,60,80,100]);
+    const pakai1 = acak(10, awal/2), pakai2 = acak(5, awal-pakai1-5);
+    const sisa = awal-pakai1-pakai2;
+    const o = buatOpsi(sisa+' liter', [(sisa+pakai2)+' liter', (awal-pakai1)+' liter', (sisa-5)+' liter']);
+    return { soal: 'Tangki berisi '+awal+' liter. Dipakai '+pakai1+' liter lalu '+pakai2+' liter. Sisa air = …', ...o };
+  }
+  const harga = pilih([80000,100000,120000,200000]);
+  const d1 = pilih([10,20,25]), d2 = pilih([5,10]);
+  const setelah1 = harga*(100-d1)/100, bayar = setelah1*(100-d2)/100;
+  const o = buatOpsi(rp(bayar), [rp(setelah1), rp(harga*(100-d1-d2)/100), rp(bayar+10000)]);
+  return { soal: 'Harga '+rp(harga)+' diskon '+d1+'%, lalu diskon lagi '+d2+'% dari harga setelah diskon pertama. Bayar = …', ...o };
+}
+function buatSoal(level){
+  const kolamL1 = [genFPBKPK, genPecahan, genBulat, genDiskon, genUrut];
+  const kolamL2 = [genPecahan, genDiskon, genPerbandingan, genFPBKPK, genBulat];
+  const kolamL3 = [genDuaLangkah, genPerbandingan, genPecahan, genDiskon];
+  const kolam = level===1? kolamL1 : level===2? kolamL2 : kolamL3;
+  return pilih(kolam)(level);
+}
+
+// ================= AUDIO (WebAudio, tanpa file) =================
+let audioCtx = null, suaraNyala = true;
+function ctxAudio(){ if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)(); return audioCtx; }
+function nada(freq, dur, type='sine', vol=0.15, tunda=0){
+  if(!suaraNyala) return;
+  try{ const c=ctxAudio(), o=c.createOscillator(), g=c.createGain();
+  o.type=type; o.frequency.value=freq; g.gain.setValueAtTime(vol, c.currentTime+tunda);
+  g.gain.exponentialRampToValueAtTime(0.001, c.currentTime+tunda+dur);
+  o.connect(g).connect(c.destination); o.start(c.currentTime+tunda); o.stop(c.currentTime+tunda+dur); }catch(e){}
+}
+function bunyiPlak(){ nada(180,0.12,'square',0.25); nada(90,0.15,'sawtooth',0.2); }
+function bunyiBenar(){ nada(660,0.12,'sine',0.2); nada(880,0.18,'sine',0.2,0.1); }
+function bunyiSalah(){ nada(300,0.15,'sawtooth',0.15); nada(200,0.25,'sawtooth',0.15,0.12); }
+function bunyiTepukTangan(){ for(let i=0;i<6;i++) nada(acak(300,700),0.06,'square',0.12,i*0.09); nada(523,0.3,'sine',0.15,0.6); nada(659,0.3,'sine',0.15,0.75); nada(784,0.45,'sine',0.15,0.9); }
+
+// ================= MESIN GAME =================
+const arena = document.getElementById('arena');
+const SVG_NYAMUK = `<svg viewBox="0 0 100 84" class="w-full h-full">
+  <ellipse class="sayap" cx="38" cy="16" rx="17" ry="8" fill="#bae6fd" opacity="0.9" transform="rotate(-24 38 16)"/>
+  <ellipse class="sayap" cx="64" cy="14" rx="17" ry="8" fill="#bae6fd" opacity="0.9" transform="rotate(20 64 14)"/>
+  <path d="M40 52 L26 68 M48 56 L44 74 M58 54 L70 68" stroke="#334155" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="52" cy="46" rx="17" ry="12" fill="#475569"/>
+  <path d="M44 36 q4 20 0 22 M54 34 q4 22 0 24" stroke="#facc15" stroke-width="4" fill="none"/>
+  <circle cx="34" cy="42" r="9" fill="#334155"/>
+  <circle cx="31" cy="40" r="3.2" fill="#fff"/><circle cx="31.5" cy="40.5" r="1.6" fill="#111"/>
+  <path d="M27 46 L12 54" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+</svg>`;
+
+let G = null; // state game
+function pemainBaru(){ return { skor:0, nyawa:3 }; }
+function mulai(mode){
+  G = { mode, pemain:[pemainBaru(), pemainBaru()], level:1, soalKe:0, berjalan:false, soal:null, nyamuk:[], waktuSisa:15, kunciJeda:false, selesai:false };
+  document.getElementById('layarJudul').classList.add('hidden');
+  document.getElementById('layarHasil').classList.add('hidden');
+  document.getElementById('layarHasil').classList.remove('flex');
+  const lg = document.getElementById('layarGame'); lg.classList.remove('hidden'); lg.classList.add('flex');
+  const duel = mode==='duel';
+  document.getElementById('hudP2').classList.toggle('hidden', !duel);
+  document.getElementById('zonaKiri').classList.toggle('hidden', !duel);
+  document.getElementById('zonaKanan').classList.toggle('hidden', !duel);
+  if(duel){ document.getElementById('zonaKiri').classList.add('zona-p1'); document.getElementById('zonaKanan').classList.add('zona-p2'); }
+  document.getElementById('namaP1').textContent = duel? 'Pemain 1' : 'Pemain';
+  segarkanHUD();
+  soalBerikutnya();
+  if(!loopAktif){ loopAktif = true; requestAnimationFrame(loopGame); }
+  aktifkanKamera();
+}
+function segarkanHUD(){
+  document.getElementById('skorP1').textContent = G.pemain[0].skor;
+  document.getElementById('nyawaP1').textContent = '❤️'.repeat(Math.max(G.pemain[0].nyawa,0)) || '—';
+  if(G.mode==='duel'){
+    document.getElementById('skorP2').textContent = G.pemain[1].skor;
+    document.getElementById('nyawaP2').textContent = '❤️'.repeat(Math.max(G.pemain[1].nyawa,0)) || '—';
+  }
+  document.getElementById('infoLevel').textContent = G.level;
+  document.getElementById('infoSoal').textContent = Math.min(G.soalKe,10);
+}
+function soalBerikutnya(){
+  bersihkanNyamuk();
+  G.soalKe++;
+  if(G.soalKe > 10){
+    if(G.level >= 3){ akhiriGame(); return; }
+    G.level++; G.soalKe = 1;
+    tampilUmpan('⬆️ Naik ke Level '+G.level+'!', '#059669');
+  }
+  G.soal = buatSoal(G.level);
+  G.waktuSisa = G.level===1? 15 : G.level===2? 14 : 12;
+  document.getElementById('teksSoal').innerHTML = G.soal.soal;
+  if(!(G.soalKe===1 && G.level>1)) tampilUmpan('', '');
+  segarkanHUD();
+  // buat 4 nyamuk
+  const W = arena.clientWidth, H = arena.clientHeight;
+  G.soal.opsi.forEach((opsiHTML, i)=>{
+    const el = document.createElement('div');
+    el.className = 'nyamuk';
+    el.innerHTML = SVG_NYAMUK + '<div class="label-jawaban">'+opsiHTML+'</div>';
+    arena.appendChild(el);
+    const kecepatan = (0.9 + G.level*0.35) * (0.7 + Math.random()*0.7);
+    const sudut = Math.random()*Math.PI*2;
+    const n = { el, x: W*(0.2+0.6*Math.random()), y: H*(0.25+0.55*Math.random()),
+      vx: Math.cos(sudut)*kecepatan, vy: Math.sin(sudut)*kecepatan,
+      fase: Math.random()*Math.PI*2, benar: i===G.soal.benar, mati:false };
+    el.addEventListener('pointerdown', (ev)=>{ const p = G.mode==='duel' ? (ev.clientX < window.innerWidth/2 ? 0 : 1) : 0; tepuk(n, p); });
+    G.nyamuk.push(n);
+  });
+  G.berjalan = true;
+}
+function bersihkanNyamuk(){ G.nyamuk.forEach(n=> n.el.remove()); G.nyamuk = []; }
+function tampilUmpan(teks, warna){ const u = document.getElementById('umpanBalik'); u.innerHTML = teks; u.style.color = warna || '#0c4a6e'; }
+function efekSplat(x, y){
+  const s = document.createElement('div'); s.className='splat'; s.style.left=x+'px'; s.style.top=y+'px'; s.textContent='💥';
+  s.style.fontSize='64px'; arena.appendChild(s); setTimeout(()=>s.remove(), 520);
+  for(let i=0;i<5;i++){ const b=document.createElement('div'); b.className='bintang'; b.textContent='⭐';
+    b.style.left=(x+acak(-40,40))+'px'; b.style.top=(y+acak(-20,20))+'px'; arena.appendChild(b); setTimeout(()=>b.remove(), 820); }
+}
+function tepuk(n, pIdx){
+  if(!G || !G.berjalan || n.mati || G.kunciJeda) return;
+  n.mati = true;
+  const pemain = G.pemain[pIdx];
+  if(n.benar){
+    const bonus = Math.round(G.waktuSisa / 15 * 50);
+    pemain.skor += 100 + bonus;
+    bunyiPlak(); bunyiBenar();
+    efekSplat(n.x, n.y);
+    tampilUmpan('✅ Benar! +'+(100+bonus)+' poin', '#059669');
+    G.kunciJeda = true; G.berjalan = false;
+    segarkanHUD();
+    setTimeout(()=>{ if(!G.selesai){ G.kunciJeda=false; soalBerikutnya(); } }, 800);
+  } else {
+    pemain.nyawa--;
+    bunyiSalah();
+    n.el.style.transition = 'all .45s ease-in'; n.el.style.transform = 'translate(140%, -160%) rotate(50deg)'; n.el.style.opacity = '0';
+    const jawabanBenar = G.soal.opsi[G.soal.benar];
+    tampilUmpan('❌ Kurang tepat! Jawaban benar: <b>'+jawabanBenar+'</b>', '#dc2626');
+    document.getElementById('papanSoal').classList.remove('getar'); void document.getElementById('papanSoal').offsetWidth; document.getElementById('papanSoal').classList.add('getar');
+    G.kunciJeda = true; G.berjalan = false;
+    segarkanHUD();
+    if(pemain.nyawa <= 0){ setTimeout(()=>akhiriGame(), 900); return; }
+    setTimeout(()=>{ if(!G.selesai){ G.kunciJeda=false; soalBerikutnya(); } }, 1100);
+  }
+}
+function waktuHabis(){
+  if(!G.berjalan) return;
+  G.berjalan = false;
+  const jawabanBenar = G.soal.opsi[G.soal.benar];
+  tampilUmpan('⏰ Waktu habis! Jawaban benar: <b>'+jawabanBenar+'</b>', '#d97706');
+  bunyiSalah();
+  if(G.mode==='solo'){ G.pemain[0].nyawa--; segarkanHUD(); if(G.pemain[0].nyawa<=0){ setTimeout(()=>akhiriGame(), 900); return; } }
+  setTimeout(()=>{ if(!G.selesai) soalBerikutnya(); }, 1100);
+}
+function akhiriGame(){
+  if(!G || G.selesai) return;
+  G.selesai = true; G.berjalan = false; bersihkanNyamuk();
+  document.getElementById('layarGame').classList.add('hidden');
+  document.getElementById('layarGame').classList.remove('flex');
+  const lh = document.getElementById('layarHasil'); lh.classList.remove('hidden'); lh.classList.add('flex');
+  bunyiTepukTangan();
+  if(G.mode==='solo'){
+    const totalSoal = 30, skor = G.pemain[0].skor;
+    const predikat = G.pemain[0].nyawa<=0 ? 'Nyamuknya masih banyak — ayo coba lagi!' :
+      skor>=3200 ? '🦸 Pembasmi Nyamuk Legendaris!' : skor>=2200 ? '🎯 Pembasmi Nyamuk Hebat!' : skor>=1200 ? '👍 Penepuk Nyamuk Tangkas!' : '🌱 Pemula Pemberani — terus berlatih!';
+    document.getElementById('judulHasil').textContent = 'Permainan Selesai!';
+    document.getElementById('isiHasil').innerHTML = 'Skor akhir: <b>'+skor+'</b><br>Sampai Level '+G.level+', soal ke-'+Math.min(G.soalKe,10)+'<br><span class="text-2xl md:text-3xl">'+predikat+'</span>';
+  } else {
+    const [p1,p2] = G.pemain;
+    let pemenang;
+    if(p1.nyawa<=0) pemenang = '🔴 Pemain 2 MENANG!';
+    else if(p2.nyawa<=0) pemenang = '🔵 Pemain 1 MENANG!';
+    else if(p1.skor>p2.skor) pemenang = '🔵 Pemain 1 MENANG!';
+    else if(p2.skor>p1.skor) pemenang = '🔴 Pemain 2 MENANG!';
+    else pemenang = '🤝 SERI! Sama-sama hebat!';
+    document.getElementById('judulHasil').textContent = pemenang;
+    document.getElementById('isiHasil').innerHTML = '🔵 Pemain 1: <b>'+p1.skor+'</b> poin (nyawa '+Math.max(p1.nyawa,0)+')<br>🔴 Pemain 2: <b>'+p2.skor+'</b> poin (nyawa '+Math.max(p2.nyawa,0)+')';
+  }
+}
+
+// loop utama: gerak nyamuk + timer
+let loopAktif = false, capTerakhir = performance.now();
+function loopGame(now){
+  requestAnimationFrame(loopGame);
+  const dt = Math.min((now - capTerakhir)/1000, 0.05); capTerakhir = now;
+  if(!G || G.selesai) return;
+  const W = arena.clientWidth, H = arena.clientHeight;
+  G.nyamuk.forEach(n=>{
+    if(n.mati) return;
+    n.fase += dt*6;
+    n.x += n.vx + Math.sin(n.fase)*0.7;
+    n.y += n.vy + Math.cos(n.fase*1.3)*0.7;
+    if(n.x < 60){ n.x = 60; n.vx = Math.abs(n.vx); }
+    if(n.x > W-60){ n.x = W-60; n.vx = -Math.abs(n.vx); }
+    if(n.y < 40){ n.y = 40; n.vy = Math.abs(n.vy); }
+    if(n.y > H-70){ n.y = H-70; n.vy = -Math.abs(n.vy); }
+    if(Math.random() < 0.008){ n.vx += acak(-1,1)*0.4; n.vy += acak(-1,1)*0.4; const b=2.6; n.vx=Math.max(-b,Math.min(b,n.vx)); n.vy=Math.max(-b,Math.min(b,n.vy)); }
+    n.el.style.left = n.x+'px'; n.el.style.top = n.y+'px';
+  });
+  if(G.berjalan){
+    G.waktuSisa -= dt;
+    const persen = Math.max(G.waktuSisa/15*100, 0);
+    const bar = document.getElementById('barWaktu');
+    bar.style.width = persen+'%';
+    bar.className = 'h-3 rounded-full ' + (persen>50? 'bg-emerald-500' : persen>25? 'bg-amber-500' : 'bg-red-500');
+    if(G.waktuSisa <= 0) waktuHabis();
+  }
+}
+
+// ================= KAMERA + MEDIAPIPE HANDS =================
+const video = document.getElementById('videoPreview');
+let kameraSiap = false, hands = null, kirimFrame = false;
+const statusKamera = document.getElementById('statusKamera');
+const kursorEl = [document.getElementById('kursor1'), document.getElementById('kursor2')];
+const stateTangan = [ {x:0,y:0,menggenggam:false,terlihat:false}, {x:0,y:0,menggenggam:false,terlihat:false} ];
+
+async function aktifkanKamera(){
+  if(kameraSiap) return;
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    statusKamera.textContent = 'Perangkat ini tidak mendukung kamera — silakan main dengan sentuh/mouse.'; return;
+  }
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({ video:{ width:640, height:480, facingMode:'user' }, audio:false });
+    video.srcObject = stream;
+    await video.play();
+    hands = new Hands({ locateFile: (f)=> 'https://cdn.jsdelivr.net/npm/@mediapipe/hands/'+f });
+    hands.setOptions({ maxNumHands:2, modelComplexity:0, minDetectionConfidence:0.5, minTrackingConfidence:0.5 });
+    hands.onResults(hasilTangan);
+    kameraSiap = true; kirimFrame = true;
+    statusKamera.textContent = '📷 Kamera aktif! Kepalkan tangan untuk menepuk nyamuk.';
+    (async function pompa(){ if(kirimFrame && video.readyState>=2){ try{ await hands.send({ image: video }); }catch(e){} } if(kirimFrame) requestAnimationFrame(pompa); })();
+  }catch(e){
+    statusKamera.textContent = 'Kamera tidak dapat dipakai ('+(e.name||'ditolak')+') — main dengan sentuh/mouse tetap bisa. 🖱️';
+  }
+}
+function apakahMenggenggam(lm){
+  const pergelangan = lm[0];
+  const ujung = [8,12,16,20], ruas = [6,10,14,18];
+  let terlipat = 0;
+  for(let i=0;i<4;i++){
+    const dU = Math.hypot(lm[ujung[i]].x-pergelangan.x, lm[ujung[i]].y-pergelangan.y);
+    const dR = Math.hypot(lm[ruas[i]].x-pergelangan.x, lm[ruas[i]].y-pergelangan.y);
+    if(dU < dR*1.12) terlipat++;
+  }
+  return terlipat >= 3;
+}
+function hasilTangan(res){
+  if(!G) return;
+  const daftar = (res.multiHandLandmarks || []).map(lm=>({ lm, xMentah: lm[8].x }));
+  daftar.sort((a,b)=> a.xMentah - b.xMentah); // x mentah besar = sisi kiri layar setelah mirror
+  const W = arena.clientWidth, H = arena.clientHeight;
+  for(let p=0;p<2;p++){
+    const t = stateTangan[p], k = kursorEl[p];
+    const data = G.mode==='duel' ? daftar[p] : (p===0 ? daftar[0] : null);
+    if(!data){ t.terlihat = false; k.style.display='none'; continue; }
+    const tip = data.lm[8];
+    t.x = (1 - tip.x) * W; t.y = tip.y * H; t.terlihat = true;
+    const genggam = apakahMenggenggam(data.lm);
+    k.style.display = 'block';
+    k.style.left = t.x+'px'; k.style.top = t.y+'px';
+    k.textContent = genggam ? '✊' : '✋';
+    k.style.filter = p===0 ? 'drop-shadow(0 0 6px #2563eb)' : 'drop-shadow(0 0 6px #dc2626)';
+    // tepi naik: baru saja menggenggam -> coba tepuk
+    if(genggam && !t.menggenggam && G.berjalan && !G.kunciJeda){
+      const target = G.nyamuk.find(n=> !n.mati && Math.abs(n.x - t.x) < 70 && Math.abs(n.y - t.y) < 70);
+      if(target) tepuk(target, p);
+    }
+    t.menggenggam = genggam;
+  }
+}
+
+// ================= TOMBOL =================
+document.getElementById('btnSolo').addEventListener('click', ()=> mulai('solo'));
+document.getElementById('btnDuel').addEventListener('click', ()=> mulai('duel'));
+document.getElementById('btnMainLagi').addEventListener('click', ()=>{
+  document.getElementById('layarHasil').classList.add('hidden');
+  document.getElementById('layarHasil').classList.remove('flex');
+  document.getElementById('layarJudul').classList.remove('hidden');
+  if(G){ G.selesai = true; }
+});
+document.getElementById('btnKeluar').addEventListener('click', ()=>{
+  if(G){ G.selesai = true; G.berjalan = false; bersihkanNyamuk(); }
+  document.getElementById('layarGame').classList.add('hidden');
+  document.getElementById('layarGame').classList.remove('flex');
+  document.getElementById('layarJudul').classList.remove('hidden');
+});
+document.getElementById('btnSuara').addEventListener('click', (e)=>{ suaraNyala = !suaraNyala; e.target.textContent = suaraNyala? '🔊':'🔇'; });
+</script>
+</body>
+</html>
