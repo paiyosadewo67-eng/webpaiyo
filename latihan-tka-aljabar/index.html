@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan TKA Elemen Aljabar — Model TKA Kelas IX | AAAMAAT KEREN</title>
+<style>
+:root{--navy:#0d2b45;--navy2:#081c30;--teal:#0e7a5f;--teald:#0a5c48;--gold:#c9a227;--paper:#fdfbf6;--ink:#24313d;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+header{background:linear-gradient(150deg,var(--navy2),var(--navy) 55%,var(--teald) 130%);color:#f4efe3;text-align:center;padding:20px 14px 16px;border-bottom:4px solid var(--gold)}
+header .eyebrow{letter-spacing:.2em;font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase}
+header h1{font-family:Georgia,serif;font-size:clamp(24px,4.5vw,38px);margin:8px 0 4px}
+header p{margin:0;font-size:clamp(13px,2.2vw,16px);color:#cfd9de}
+header .motto{margin-top:8px;font-weight:800;color:#ffe9a8;font-size:clamp(14px,2.4vw,18px)}
+main{max-width:900px;margin:0 auto;padding:18px 14px 40px}
+.kartu{background:#fff;border:1px solid rgba(13,43,69,.14);border-radius:16px;padding:22px;box-shadow:0 2px 8px rgba(13,43,69,.06)}
+.tengah{text-align:center}
+button{font-family:inherit;cursor:pointer}
+.btn{display:inline-block;border:none;border-radius:999px;padding:13px 28px;font-size:17px;font-weight:700;margin:6px;transition:transform .06s}
+.btn:active{transform:scale(.97)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-emas{background:var(--gold);color:#231a02}
+.btn-garis{background:#fff;border:2px solid var(--navy);color:var(--navy)}
+.btn:disabled{opacity:.45;cursor:default}
+.aturan{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:16px 0;text-align:left}
+.aturan div{background:rgba(14,122,95,.07);border:1px solid rgba(14,122,95,.25);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.55}
+.bab-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media (max-width:680px){.bab-grid{grid-template-columns:1fr}}
+.bab-card{border:2px solid var(--teal);border-radius:16px;padding:18px;background:#fff;text-align:left}
+.bab-card h3{margin:0 0 4px;font-size:20px;color:var(--teald)}
+.bab-card .ikon{font-size:34px}
+.bab-card p{margin:6px 0;font-size:14.5px;line-height:1.55;color:#40536a}
+.bab-card .isi{font-size:13px;font-weight:700;color:#7a6a1e;background:rgba(201,162,39,.12);border:1px dashed rgba(201,162,39,.7);border-radius:8px;padding:6px 9px;line-height:1.45}
+.bab-card .btn{margin:10px 0 0}
+.kepala-latihan{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.kepala-latihan .nama-bab{font-weight:800;font-size:18px;color:var(--navy)}
+.kepala-latihan .progres-teks{font-size:14px;font-weight:700;color:#5c6b78}
+.bar{height:12px;background:#eceff1;border-radius:999px;overflow:hidden;margin-bottom:14px}
+.bar>div{height:100%;background:var(--teal);width:0%;transition:width .3s}
+.lencana{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;background:rgba(13,43,69,.08);border:1px solid rgba(13,43,69,.25);color:var(--navy);border-radius:999px;padding:3px 12px;margin-bottom:8px}
+.soal{font-size:clamp(17px,2.4vw,20px);line-height:1.55;font-weight:600;margin:6px 0 14px}
+.gambar{text-align:center;margin:6px 0 14px}
+.gambar svg{max-width:100%;height:auto;background:#fbfcfe;border:1px solid rgba(13,43,69,.12);border-radius:12px}
+.opsi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.opsi{grid-template-columns:1fr}}
+.opsi button{border:2px solid rgba(13,43,69,.25);background:#fff;border-radius:12px;padding:14px 12px;font-size:clamp(16px,2.4vw,19px);font-weight:600;text-align:left;min-height:56px;line-height:1.4}
+.opsi button:hover:not(:disabled){border-color:var(--navy);background:rgba(13,43,69,.04)}
+.opsi button.dipilih{border-color:var(--navy);background:rgba(13,43,69,.10)}
+.opsi button.benar{background:#e3f4ec;border-color:var(--teal);color:var(--teald)}
+.opsi button.salah{background:#fbe7e3;border-color:var(--red);color:var(--red)}
+.opsi button:disabled{cursor:default}
+.nyataan{border:2px solid rgba(13,43,69,.22);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.nyataan .teks{font-size:clamp(15.5px,2.2vw,18px);font-weight:600;line-height:1.5;margin-bottom:10px}
+.nyataan.benar{border-color:var(--teal);background:#e3f4ec}
+.nyataan.salah{border-color:var(--red);background:#fbe7e3}
+.pil-baris{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pil{border:2px solid rgba(13,43,69,.3);background:#fff;border-radius:999px;padding:8px 20px;font-size:16px;font-weight:700}
+.pil:hover:not(:disabled){border-color:var(--navy)}
+.pil.dipilih{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pil:disabled{opacity:.8;cursor:default}
+.kunci-badge{font-size:13px;font-weight:800;margin-left:6px}
+.petunjuk{font-size:14px;color:#5c6b78;margin:0 0 10px;line-height:1.5}
+.aksi{text-align:center;margin-top:14px}
+.status{margin-top:14px;font-weight:800;font-size:18px;text-align:center;line-height:1.45;min-height:1.2em}
+.status.ok{color:var(--teald)} .status.no{color:var(--red)}
+.motivasi{margin-top:6px;text-align:center;font-size:16px;line-height:1.55;color:#40536a}
+.pembahasan{margin-top:14px;background:rgba(201,162,39,.10);border:1px solid rgba(201,162,39,.55);border-radius:12px;padding:14px 16px;font-size:15.5px;line-height:1.65;text-align:left}
+.pembahasan h4{margin:0 0 8px;font-size:16px;color:#7a6a1e}
+.pembahasan b{color:var(--navy)}
+.navigasi{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.skor-besar{font-size:clamp(30px,6vw,44px);font-weight:800;color:var(--teald);margin:6px 0}
+table.rekap{border-collapse:collapse;margin:14px auto;font-size:15.5px;width:100%}
+table.rekap th,table.rekap td{border:1px solid rgba(13,43,69,.25);padding:7px 10px;text-align:left}
+table.rekap th{background:rgba(13,43,69,.06);text-align:center}
+table.rekap td.c{text-align:center;font-weight:800}
+footer{text-align:center;color:#5c6b78;font-size:13px;padding:0 14px 26px;line-height:1.6}
+.sembunyi{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Matematika Kelas IX • Persiapan Tryout TKA • Elemen Aljabar • Sesuai Kisi-kisi TKA MGMP Kab. Brebes • AAAMAAT KEREN</div>
+  <h1>🎯 Latihan TKA — Elemen Aljabar</h1>
+  <p>Latihan model Tes Kemampuan Akademik (TKA) untuk elemen Aljabar: enam sub elemen, masing-masing 3 soal. Kerjakan dulu soalnya, klik <b>Cek Pembahasan</b>, lalu baca motivasi dan pembahasannya. Berlatih untuk Tryout TKA ke-2 — Rabu, 9 Desember 2026.</p>
+  <div class="motto">“Aku Bisa Jujur Bahagia”</div>
+</header>
+<main>
+
+  <!-- ============ LAYAR PILIH BAB ============ -->
+  <section id="layar-bab">
+    <div class="kartu">
+      <h2 style="margin-top:0" class="tengah">Pilih Sub Elemen untuk Berlatih</h2>
+      <div class="aturan">
+        <div>📝 Ada <strong>6 sub elemen</strong> Aljabar: Bentuk Aljabar, Persamaan Linear Satu Variabel, Pertidaksamaan Linear Satu Variabel, Sistem Persamaan Linear Dua Variabel, Fungsi &amp; Relasi, serta Pola Bilangan. Tiap sub elemen berisi <strong>3 soal</strong> model TKA — total 18 soal.</div>
+        <div>🔍 Setelah menjawab, klik <strong>Cek Pembahasan</strong>: kamu langsung tahu benar atau belum tepat, mendapat kalimat motivasi, dan bisa membaca pembahasan langkah demi langkah (Diketahui – Ditanyakan – Hitungan – Kesimpulan).</div>
+        <div>🌱 Ini <strong>latihan</strong>, bukan ujian. Tidak ada token dan tidak ada timer. Salah itu bahan belajar — yang penting jujur, berani mencoba, dan siap menghadapi Tryout TKA.</div>
+      </div>
+      <div class="bab-grid" id="daftar-bab"></div>
+    </div>
+  </section>
+
+  <!-- ============ LAYAR LATIHAN ============ -->
+  <section id="layar-latihan" class="sembunyi">
+    <div class="kepala-latihan">
+      <span class="nama-bab" id="nama-bab"></span>
+      <span class="progres-teks" id="progres-teks"></span>
+    </div>
+    <div class="bar"><div id="bar-isi"></div></div>
+    <div class="kartu">
+      <span class="lencana" id="lencana-tipe"></span>
+      <div class="soal" id="teks-soal"></div>
+      <div class="gambar sembunyi" id="wadah-gambar"></div>
+      <p class="petunjuk sembunyi" id="petunjuk"></p>
+      <div id="wadah-jawaban"></div>
+      <div class="aksi">
+        <button class="btn btn-emas" id="btn-cek">🔍 Cek Pembahasan</button>
+      </div>
+      <div class="status" id="status"></div>
+      <div class="motivasi" id="motivasi"></div>
+      <div class="pembahasan sembunyi" id="pembahasan"></div>
+      <div class="navigasi">
+        <button class="btn btn-garis" id="btn-sebelum">← Sebelumnya</button>
+        <button class="btn btn-teal" id="btn-berikut">Berikutnya →</button>
+        <button class="btn btn-emas sembunyi" id="btn-ringkasan">🏁 Lihat Ringkasan</button>
+      </div>
+    </div>
+    <p class="tengah" style="margin-top:14px"><button class="btn btn-garis" id="btn-ganti-bab">↩ Kembali ke Daftar Sub Elemen</button></p>
+  </section>
+
+  <!-- ============ LAYAR RINGKASAN ============ -->
+  <section id="layar-ringkasan" class="sembunyi">
+    <div class="kartu tengah">
+      <h2 style="margin-top:0">🏁 Ringkasan Latihan</h2>
+      <p id="ringkasan-bab" style="font-weight:700;color:#40536a"></p>
+      <div class="skor-besar" id="ringkasan-skor"></div>
+      <p id="ringkasan-pesan" style="font-size:16px;line-height:1.6"></p>
+      <table class="rekap" id="tabel-rekap"></table>
+      <button class="btn btn-teal" id="btn-ulangi">🔁 Ulangi Sub Elemen Ini</button>
+      <button class="btn btn-garis" id="btn-bab-lain">📚 Pilih Sub Elemen Lain</button>
+    </div>
+  </section>
+
+</main>
+<footer>
+  Latihan TKA Elemen Aljabar — Matematika Kelas IX • Disusun mengikuti Kisi-kisi TKA MGMP Matematika Kabupaten Brebes<br>
+  Rumah Belajar Mandiri AAAMAAT KEREN • SMP Negeri 1 Bantarkawung • Guru: Drs. Paiyo
+</footer>
+
+<script>
+"use strict";
+/* ================= DATA SOAL ================= */
+var MOTIV_BENAR = [
+  "Masya Allah, tepat sekali! Kejujuranmu dalam mencoba membuahkan hasil. 🌟",
+  "Betul! Kamu berpikir selangkah demi selangkah — itulah cara juara. 💪",
+  "Tepat! Pertahankan cara berpikirmu yang runtut ini ya.",
+  "Alhamdulillah, benar! Semakin sering berlatih, semakin tajam nalarmu.",
+  "Hebat! Jawabanmu menunjukkan kamu paham konsepnya, bukan sekadar menebak. 🎉"
+];
+var MOTIV_SALAH = [
+  "Belum tepat, tidak apa-apa — salah itu bahan belajar. Baca pembahasannya pelan-pelan ya. 🌱",
+  "Tidak apa-apa, yang penting kamu berani mencoba dengan jujur. Yuk, pahami pembahasannya.",
+  "Hampir! Perhatikan langkah yang terlewat pada pembahasan berikut ini.",
+  "Belum beruntung kali ini — justru dari kesalahan kita tahu bagian mana yang perlu diperkuat.",
+  "Tidak masalah! Setiap soal yang dibahas membuatmu selangkah lebih siap menghadapi Tryout TKA."
+];
+
+var BABS = [{"id": "bentuk-aljabar", "ikon": "✏️", "nama": "Sub 1 • Bentuk Aljabar", "isi": "3 soal: 2 Pilihan Ganda • 1 Pilihan Ganda Kompleks", "deskripsi": "Menyederhanakan dan mengalikan bentuk aljabar, serta sifat komutatif, asosiatif, dan distributif.", "soal": [{"tipe": "pg", "level": "L1", "soal": "Hasil penyederhanaan dari 5x − 3y + 2x + 7y adalah …", "opsi": ["7x + 4y", "7x − 4y", "3x + 4y", "7x + 10y"], "kunci": 0, "bahas": "<b>Diketahui:</b> bentuk aljabar 5x − 3y + 2x + 7y.<br><b>Ditanyakan:</b> bentuk sederhananya.<br><b>Konsep:</b> jumlahkan hanya suku-suku yang sejenis (variabelnya sama).<br><b>Hitungan:</b> suku x: 5x + 2x = 7x. Suku y: −3y + 7y = 4y.<br><b>Kesimpulan:</b> bentuk sederhananya adalah <b>7x + 4y</b>."}, {"tipe": "pg", "level": "L2", "soal": "Hasil dari (2x − 3)(x + 4) adalah …", "opsi": ["2x² − 5x − 12", "2x² + 5x − 12", "2x² + 11x − 12", "2x² + 5x + 12"], "kunci": 1, "bahas": "<b>Diketahui:</b> perkalian dua suku (2x − 3)(x + 4).<br><b>Ditanyakan:</b> hasil kalinya.<br><b>Konsep:</b> kalikan setiap suku pada kurung pertama dengan setiap suku pada kurung kedua (sifat distributif).<br><b>Hitungan:</b> 2x·x = 2x² ; 2x·4 = 8x ; −3·x = −3x ; −3·4 = −12. Jumlahkan suku sejenis: 8x − 3x = 5x.<br><b>Kesimpulan:</b> hasilnya adalah <b>2x² + 5x − 12</b>."}, {"tipe": "mcma", "level": "L1", "soal": "Pilih SEMUA pernyataan yang BENAR tentang sifat operasi pada bentuk aljabar berikut.", "pernyataan": [{"t": "4(a + 3) = 4a + 12", "k": true}, {"t": "−2(x − 5) = −2x − 10", "k": false}, {"t": "7p + 3q = 10pq", "k": false}, {"t": "(x + 2)(x + 3) = x² + 5x + 6", "k": true}], "bahas": "<b>Pernyataan 1 — BENAR.</b> Sifat distributif: 4(a + 3) = 4a + 12.<br><b>Pernyataan 2 — SALAH.</b> −2(x − 5) = −2x + 10, karena negatif kali negatif hasilnya positif.<br><b>Pernyataan 3 — SALAH.</b> 7p dan 3q adalah suku tidak sejenis, tidak dapat dijumlahkan menjadi 10pq.<br><b>Pernyataan 4 — BENAR.</b> (x + 2)(x + 3) = x² + 3x + 2x + 6 = x² + 5x + 6.<br><b>Kesimpulan:</b> pernyataan yang benar adalah <b>1 dan 4</b>."}]}, {"id": "plsv", "ikon": "⚖️", "nama": "Sub 2 • Persamaan Linear Satu Variabel", "isi": "3 soal: 2 Pilihan Ganda • 1 Benar/Salah", "deskripsi": "Menentukan penyelesaian persamaan linear satu variabel, termasuk soal cerita umur dan masalah sehari-hari.", "soal": [{"tipe": "pg", "level": "L2", "soal": "Nilai x yang memenuhi persamaan 3x + 5 = 2x + 14 adalah …", "opsi": ["7", "8", "9", "19"], "kunci": 2, "bahas": "<b>Diketahui:</b> persamaan 3x + 5 = 2x + 14.<br><b>Ditanyakan:</b> nilai x.<br><b>Konsep:</b> kumpulkan suku bervariabel di satu ruas dan konstanta di ruas lain dengan operasi yang sama pada kedua ruas.<br><b>Hitungan:</b> 3x − 2x = 14 − 5, sehingga x = 9. Periksa: 3(9) + 5 = 32 dan 2(9) + 14 = 32. Sama!<br><b>Kesimpulan:</b> nilai x adalah <b>9</b>."}, {"tipe": "pg", "level": "L2", "soal": "Umur Rani 4 tahun lebih muda dari umur kakaknya. Jumlah umur mereka 26 tahun. Umur Rani adalah …", "opsi": ["11 tahun", "13 tahun", "15 tahun", "22 tahun"], "kunci": 0, "bahas": "<b>Diketahui:</b> umur Rani 4 tahun lebih muda dari kakaknya; jumlah umur mereka 26 tahun.<br><b>Ditanyakan:</b> umur Rani.<br><b>Model:</b> misalkan umur Rani = r, maka umur kakak = r + 4.<br><b>Hitungan:</b> r + (r + 4) = 26 → 2r + 4 = 26 → 2r = 22 → r = 11.<br><b>Kesimpulan:</b> umur Rani adalah <b>11 tahun</b> (umur kakak 15 tahun; 11 + 15 = 26 ✓)."}, {"tipe": "bs", "level": "L2", "soal": "Tentukan Benar atau Salah untuk setiap pernyataan tentang persamaan linear berikut.", "pernyataan": [{"t": "x = 4 adalah penyelesaian dari 5x − 3 = 17", "k": true}, {"t": "Persamaan 2(x + 3) = 14 mempunyai penyelesaian x = 5", "k": false}, {"t": "Jika 7x = 63, maka x = 9", "k": true}], "bahas": "<b>Pernyataan 1 — BENAR.</b> Substitusi x = 4: 5(4) − 3 = 20 − 3 = 17. ✓<br><b>Pernyataan 2 — SALAH.</b> 2(x + 3) = 14 → 2x + 6 = 14 → 2x = 8 → x = 4, bukan 5.<br><b>Pernyataan 3 — BENAR.</b> 7x = 63 → x = 63 : 7 = 9.<br><b>Kesimpulan:</b> kuncinya adalah <b>Benar – Salah – Benar</b>. Cara paling aman memeriksa penyelesaian: substitusikan kembali ke persamaan."}]}, {"id": "ptlsv", "ikon": "📊", "nama": "Sub 3 • Pertidaksamaan Linear Satu Variabel", "isi": "3 soal: 2 Pilihan Ganda • 1 Benar/Salah", "deskripsi": "Menentukan himpunan penyelesaian pertidaksamaan linear, termasuk tanda yang berbalik saat dibagi bilangan negatif dan soal cerita tarif.", "soal": [{"tipe": "pg", "level": "L1", "soal": "Himpunan penyelesaian dari 2x − 5 ≤ 9 adalah …", "opsi": ["x ≤ 7", "x ≥ 7", "x ≤ 2", "x < 7"], "kunci": 0, "bahas": "<b>Diketahui:</b> pertidaksamaan 2x − 5 ≤ 9.<br><b>Ditanyakan:</b> himpunan penyelesaiannya.<br><b>Hitungan:</b> 2x − 5 ≤ 9 → 2x ≤ 9 + 5 → 2x ≤ 14 → x ≤ 7.<br><b>Kesimpulan:</b> himpunan penyelesaiannya adalah <b>x ≤ 7</b>. Tanda ≤ tetap karena kedua ruas dibagi bilangan positif."}, {"tipe": "pg", "level": "L2", "soal": "Sebuah taksi mengenakan tarif awal Rp8.000,00 ditambah Rp4.000,00 untuk setiap kilometer. Sinta membawa uang Rp60.000,00. Jarak maksimum yang dapat ditempuh Sinta dengan taksi itu adalah …", "opsi": ["12 km", "13 km", "15 km", "17 km"], "kunci": 1, "bahas": "<b>Diketahui:</b> tarif awal Rp8.000,00; tarif per km Rp4.000,00; uang Sinta Rp60.000,00.<br><b>Ditanyakan:</b> jarak maksimum.<br><b>Model:</b> misalkan jarak = d km, maka biaya = 8.000 + 4.000d dan harus ≤ 60.000.<br><b>Hitungan:</b> 4.000d ≤ 60.000 − 8.000 = 52.000 → d ≤ 13.<br><b>Kesimpulan:</b> jarak maksimum yang dapat ditempuh Sinta adalah <b>13 km</b>."}, {"tipe": "bs", "level": "L2", "soal": "Tentukan Benar atau Salah untuk setiap pernyataan tentang pertidaksamaan linear berikut.", "pernyataan": [{"t": "x = 3 memenuhi pertidaksamaan 4x − 1 > 10", "k": true}, {"t": "Penyelesaian dari −3x ≥ 12 adalah x ≥ −4", "k": false}, {"t": "Bilangan bulat terbesar yang memenuhi x + 6 < 15 adalah 8", "k": true}], "bahas": "<b>Pernyataan 1 — BENAR.</b> Substitusi x = 3: 4(3) − 1 = 11, dan 11 > 10. ✓<br><b>Pernyataan 2 — SALAH.</b> Saat kedua ruas dibagi bilangan negatif (−3), tanda berbalik: −3x ≥ 12 → x ≤ −4, bukan x ≥ −4.<br><b>Pernyataan 3 — BENAR.</b> x + 6 < 15 → x < 9, sehingga bilangan bulat terbesar yang memenuhi adalah 8.<br><b>Kesimpulan:</b> kuncinya adalah <b>Benar – Salah – Benar</b>. Ingat: kali atau bagi bilangan negatif → tanda pertidaksamaan berbalik!"}]}, {"id": "spldv", "ikon": "👥", "nama": "Sub 4 • Sistem Persamaan Linear Dua Variabel", "isi": "3 soal: 2 Pilihan Ganda • 1 Pilihan Ganda Kompleks", "deskripsi": "Menentukan nilai variabel dan nilai ekspresi lain dari SPLDV, termasuk soal cerita harga barang.", "soal": [{"tipe": "pg", "level": "L2", "soal": "Jika x dan y memenuhi sistem persamaan 2x + y = 11 dan x − y = 4, nilai x adalah …", "opsi": ["3", "5", "4", "6"], "kunci": 1, "bahas": "<b>Diketahui:</b> 2x + y = 11 dan x − y = 4.<br><b>Ditanyakan:</b> nilai x.<br><b>Konsep:</b> eliminasi — jumlahkan kedua persamaan agar variabel y hilang.<br><b>Hitungan:</b> (2x + y) + (x − y) = 11 + 4 → 3x = 15 → x = 5. (Dari x − y = 4 diperoleh y = 1.)<br><b>Kesimpulan:</b> nilai x adalah <b>5</b>."}, {"tipe": "pg", "level": "L2", "soal": "Diketahui sistem persamaan x + y = 7 dan 2x − y = 8. Nilai dari 3x − y adalah …", "opsi": ["11", "12", "13", "15"], "kunci": 2, "bahas": "<b>Diketahui:</b> x + y = 7 dan 2x − y = 8.<br><b>Ditanyakan:</b> nilai 3x − y.<br><b>Hitungan:</b> jumlahkan kedua persamaan: 3x = 15 → x = 5. Dari x + y = 7 diperoleh y = 2. Maka 3x − y = 3(5) − 2 = 15 − 2 = 13.<br><b>Kesimpulan:</b> nilai 3x − y adalah <b>13</b>."}, {"tipe": "mcma", "level": "L2", "soal": "Harga 2 buku dan 3 pensil adalah Rp23.000,00, sedangkan harga 4 buku dan 1 pensil adalah Rp21.000,00. Pilih SEMUA pernyataan yang BENAR.", "pernyataan": [{"t": "Harga 1 buku adalah Rp4.000,00", "k": true}, {"t": "Harga 1 pensil adalah Rp5.000,00", "k": true}, {"t": "Harga 3 buku dan 2 pensil adalah Rp22.000,00", "k": true}, {"t": "Harga 5 buku lebih murah daripada harga 4 pensil", "k": false}], "bahas": "<b>Diketahui:</b> 2b + 3p = 23.000 dan 4b + p = 21.000 (b = harga buku, p = harga pensil).<br><b>Hitungan:</b> dari persamaan kedua, p = 21.000 − 4b. Substitusi: 2b + 3(21.000 − 4b) = 23.000 → 2b + 63.000 − 12b = 23.000 → −10b = −40.000 → b = 4.000. Maka p = 21.000 − 16.000 = 5.000.<br><b>Pernyataan 1 — BENAR</b> (b = 4.000). <b>Pernyataan 2 — BENAR</b> (p = 5.000). <b>Pernyataan 3 — BENAR</b> (3×4.000 + 2×5.000 = 12.000 + 10.000 = 22.000). <b>Pernyataan 4 — SALAH</b> (5 buku = 20.000 dan 4 pensil = 20.000; harganya sama, bukan lebih murah).<br><b>Kesimpulan:</b> pernyataan yang benar adalah <b>1, 2, dan 3</b>."}]}, {"id": "fungsi-relasi", "ikon": "🔗", "nama": "Sub 5 • Fungsi & Relasi", "isi": "3 soal: 2 Pilihan Ganda • 1 Benar/Salah", "deskripsi": "Domain dan range dari himpunan pasangan berurutan, serta menentukan nilai fungsi f(x) untuk berbagai nilai x.", "soal": [{"tipe": "pg", "level": "L1", "soal": "Suatu relasi dinyatakan dengan himpunan pasangan berurutan {(2, 4), (3, 6), (4, 8), (5, 10)}. Domain dari relasi tersebut adalah …", "opsi": ["{4, 6, 8, 10}", "{2, 3, 4, 5}", "{2, 3, 4, 5, 6, 8, 10}", "{2, 4, 6, 8}"], "kunci": 1, "bahas": "<b>Diketahui:</b> pasangan berurutan {(2, 4), (3, 6), (4, 8), (5, 10)}.<br><b>Ditanyakan:</b> domain relasi.<br><b>Konsep:</b> domain adalah himpunan anggota pertama dari setiap pasangan berurutan; anggota kedua adalah range.<br><b>Hitungan:</b> anggota pertama: 2, 3, 4, 5. (Anggota kedua 4, 6, 8, 10 adalah range-nya.)<br><b>Kesimpulan:</b> domain relasi tersebut adalah <b>{2, 3, 4, 5}</b>."}, {"tipe": "pg", "level": "L2", "soal": "Diketahui fungsi f(x) = 3x − 5. Nilai dari f(4) + f(−1) adalah …", "opsi": ["−1", "1", "−15", "15"], "kunci": 0, "bahas": "<b>Diketahui:</b> f(x) = 3x − 5.<br><b>Ditanyakan:</b> nilai f(4) + f(−1).<br><b>Hitungan:</b> f(4) = 3(4) − 5 = 12 − 5 = 7. f(−1) = 3(−1) − 5 = −3 − 5 = −8. Jumlahnya: 7 + (−8) = −1.<br><b>Kesimpulan:</b> nilai f(4) + f(−1) adalah <b>−1</b>."}, {"tipe": "bs", "level": "L2", "soal": "Tentukan Benar atau Salah untuk setiap pernyataan tentang fungsi dan relasi berikut.", "pernyataan": [{"t": "Fungsi f(x) = 2x + 1 mempunyai nilai f(3) = 7", "k": true}, {"t": "Pada relasi {(1, 2), (2, 3), (3, 4), (4, 5)}, range-nya adalah {1, 2, 3, 4}", "k": false}, {"t": "Jika g(x) = x² − 2, maka g(3) = 7", "k": true}], "bahas": "<b>Pernyataan 1 — BENAR.</b> f(3) = 2(3) + 1 = 7. ✓<br><b>Pernyataan 2 — SALAH.</b> Range adalah himpunan anggota kedua, yaitu {2, 3, 4, 5}. Himpunan {1, 2, 3, 4} adalah domain-nya.<br><b>Pernyataan 3 — BENAR.</b> g(3) = 3² − 2 = 9 − 2 = 7. ✓<br><b>Kesimpulan:</b> kuncinya adalah <b>Benar – Salah – Benar</b>. Jangan tertukar: domain = anggota pertama, range = anggota kedua."}]}, {"id": "pola-bilangan", "ikon": "🔢", "nama": "Sub 6 • Pola Bilangan", "isi": "3 soal: 2 Pilihan Ganda • 1 Pilihan Ganda Kompleks", "deskripsi": "Menentukan suku ke-n dan posisi suatu suku pada barisan aritmetika, serta pola bilangan segitiga.", "soal": [{"tipe": "pg", "level": "L2", "soal": "Suku ke-15 dari barisan 4, 7, 10, 13, … adalah …", "opsi": ["43", "46", "49", "52"], "kunci": 1, "bahas": "<b>Diketahui:</b> barisan 4, 7, 10, 13, … dengan suku pertama a = 4 dan beda b = 3.<br><b>Ditanyakan:</b> suku ke-15.<br><b>Rumus:</b> U<sub>n</sub> = a + (n − 1)b.<br><b>Hitungan:</b> U<sub>15</sub> = 4 + (15 − 1) × 3 = 4 + 42 = 46.<br><b>Kesimpulan:</b> suku ke-15 adalah <b>46</b>."}, {"tipe": "pg", "level": "L2", "soal": "Diketahui barisan aritmetika dengan suku pertama 5 dan beda 4. Jika salah satu suku barisan itu bernilai 61, suku tersebut adalah suku ke-…", "opsi": ["13", "14", "15", "16"], "kunci": 2, "bahas": "<b>Diketahui:</b> a = 5, b = 4, dan U<sub>n</sub> = 61.<br><b>Ditanyakan:</b> nilai n.<br><b>Rumus:</b> U<sub>n</sub> = a + (n − 1)b.<br><b>Hitungan:</b> 61 = 5 + (n − 1) × 4 → 56 = (n − 1) × 4 → n − 1 = 14 → n = 15.<br><b>Kesimpulan:</b> bilangan 61 adalah <b>suku ke-15</b>."}, {"tipe": "mcma", "level": "L3", "soal": "Bilangan segitiga membentuk pola 1, 3, 6, 10, 15, … Pilih SEMUA pernyataan yang BENAR tentang pola tersebut.", "pernyataan": [{"t": "Suku ke-6 adalah 21", "k": true}, {"t": "Suku ke-8 adalah 36", "k": true}, {"t": "Rumus suku ke-n adalah n(n + 1) : 2", "k": true}, {"t": "Suku ke-10 adalah 50", "k": false}], "bahas": "<b>Diketahui:</b> pola bilangan segitiga 1, 3, 6, 10, 15, … dengan selisih yang bertambah: +2, +3, +4, +5, …<br><b>Pernyataan 1 — BENAR.</b> Suku ke-6 = 15 + 6 = 21.<br><b>Pernyataan 2 — BENAR.</b> Suku ke-7 = 21 + 7 = 28; suku ke-8 = 28 + 8 = 36.<br><b>Pernyataan 3 — BENAR.</b> Rumus bilangan segitiga adalah U<sub>n</sub> = n(n + 1) : 2. Periksa: U<sub>5</sub> = 5 × 6 : 2 = 15. ✓<br><b>Pernyataan 4 — SALAH.</b> U<sub>10</sub> = 10 × 11 : 2 = 55, bukan 50.<br><b>Kesimpulan:</b> pernyataan yang benar adalah <b>1, 2, dan 3</b>."}]}];
+/* ================= LOGIKA APLIKASI ================= */
+var TIPE_LABEL = { pg:"Pilihan Ganda", bs:"Benar / Salah", mcma:"Pilihan Ganda Kompleks" };
+var babAktif = -1, soalAktif = 0;
+var sesi = {}; // sesi[babIdx] = array state per soal
+
+function el(id){ return document.getElementById(id); }
+function buatState(soal){
+  var s = { dicek:false, benar:false, tepat:0 };
+  if (soal.tipe === "pg") s.pil = null;
+  if (soal.tipe === "bs") s.pil = [null, null, null];
+  if (soal.tipe === "mcma") s.pil = [false, false, false, false];
+  return s;
+}
+function pastikanSesi(){
+  if (!sesi[babAktif]) {
+    sesi[babAktif] = BABS[babAktif].soal.map(buatState);
+  }
+}
+function tampil(id){
+  ["layar-bab","layar-latihan","layar-ringkasan"].forEach(function(x){
+    el(x).classList.toggle("sembunyi", x !== id);
+  });
+  window.scrollTo(0, 0);
+}
+
+function renderDaftarBab(){
+  var wadah = el("daftar-bab");
+  wadah.innerHTML = "";
+  BABS.forEach(function(bab, i){
+    var div = document.createElement("div");
+    div.className = "bab-card";
+    div.innerHTML = "<div class='ikon'>" + bab.ikon + "</div><h3>" + bab.nama + "</h3>" +
+      "<div class='isi'>" + bab.isi + "</div>" +
+      "<p>" + bab.deskripsi + "</p>" +
+      "<button class='btn btn-teal'>Mulai Latihan →</button>";
+    div.querySelector("button").addEventListener("click", function(){ mulaiBab(i); });
+    wadah.appendChild(div);
+  });
+}
+
+function mulaiBab(i){
+  babAktif = i; soalAktif = 0;
+  pastikanSesi();
+  tampil("layar-latihan");
+  tampilSoal();
+}
+
+function tampilSoal(){
+  var bab = BABS[babAktif], soal = bab.soal[soalAktif], st = sesi[babAktif][soalAktif];
+  el("nama-bab").textContent = bab.ikon + " " + bab.nama;
+  var nCek = sesi[babAktif].filter(function(s){ return s.dicek; }).length;
+  el("progres-teks").textContent = "Soal " + (soalAktif + 1) + " dari " + BABS[babAktif].soal.length + " • Sudah dicek: " + nCek;
+  el("bar-isi").style.width = ((soalAktif + 1) * 10) + "%";
+  el("lencana-tipe").textContent = TIPE_LABEL[soal.tipe] + " • Soal " + (soalAktif + 1);
+  el("teks-soal").innerHTML = soal.soal;
+  var wg = el("wadah-gambar");
+  if (soal.svg) { wg.innerHTML = soal.svg; wg.classList.remove("sembunyi"); }
+  else { wg.innerHTML = ""; wg.classList.add("sembunyi"); }
+  var pet = el("petunjuk");
+  if (soal.tipe === "bs") { pet.textContent = "Untuk setiap pernyataan, pilih Benar atau Salah."; pet.classList.remove("sembunyi"); }
+  else if (soal.tipe === "mcma") { pet.textContent = "Pilih SEMUA pernyataan yang menurutmu benar (boleh lebih dari satu), lalu klik Cek Pembahasan."; pet.classList.remove("sembunyi"); }
+  else { pet.classList.add("sembunyi"); }
+  renderJawaban(soal, st);
+  // status & pembahasan
+  var status = el("status"), motivasi = el("motivasi"), bahas = el("pembahasan");
+  if (st.dicek) {
+    status.textContent = st.pesanStatus;
+    status.className = "status " + (st.benar ? "ok" : "no");
+    motivasi.textContent = st.pesanMotivasi;
+    bahas.innerHTML = "<h4>📖 Pembahasan</h4>" + soal.bahas;
+    bahas.classList.remove("sembunyi");
+    el("btn-cek").classList.add("sembunyi");
+  } else {
+    status.textContent = ""; status.className = "status";
+    motivasi.textContent = "";
+    bahas.classList.add("sembunyi");
+    el("btn-cek").classList.remove("sembunyi");
+  }
+  el("btn-sebelum").disabled = (soalAktif === 0);
+  el("btn-berikut").classList.toggle("sembunyi", soalAktif === 9);
+  el("btn-ringkasan").classList.toggle("sembunyi", soalAktif !== BABS[babAktif].soal.length - 1);
+}
+
+function renderJawaban(soal, st){
+  var wadah = el("wadah-jawaban");
+  wadah.innerHTML = "";
+  if (soal.tipe === "pg") {
+    var grid = document.createElement("div"); grid.className = "opsi";
+    soal.opsi.forEach(function(op, i){
+      var b = document.createElement("button");
+      b.innerHTML = "<b>" + "ABCD"[i] + ".</b> " + op;
+      if (st.pil === i) b.classList.add("dipilih");
+      if (st.dicek) {
+        b.disabled = true;
+        if (i === soal.kunci) b.classList.add("benar");
+        else if (st.pil === i) b.classList.add("salah");
+      } else {
+        b.addEventListener("click", function(){ st.pil = i; renderJawaban(soal, st); });
+      }
+      grid.appendChild(b);
+    });
+    wadah.appendChild(grid);
+  } else if (soal.tipe === "bs") {
+    soal.pernyataan.forEach(function(p, j){
+      var div = document.createElement("div");
+      div.className = "nyataan";
+      if (st.dicek) div.classList.add(st.pil[j] === p.k ? "benar" : "salah");
+      var teks = document.createElement("div"); teks.className = "teks";
+      teks.innerHTML = (j + 1) + ". " + p.t;
+      div.appendChild(teks);
+      var baris = document.createElement("div"); baris.className = "pil-baris";
+      [true, false].forEach(function(v){
+        var b = document.createElement("button");
+        b.className = "pil" + (st.pil[j] === v ? " dipilih" : "");
+        b.textContent = v ? "Benar" : "Salah";
+        if (st.dicek) { b.disabled = true; }
+        else b.addEventListener("click", function(){ st.pil[j] = v; renderJawaban(soal, st); });
+        baris.appendChild(b);
+      });
+      if (st.dicek) {
+        var badge = document.createElement("span"); badge.className = "kunci-badge";
+        badge.textContent = "Kunci: " + (p.k ? "Benar" : "Salah");
+        baris.appendChild(badge);
+      }
+      div.appendChild(baris);
+      wadah.appendChild(div);
+    });
+  } else { // mcma
+    soal.pernyataan.forEach(function(p, j){
+      var div = document.createElement("div");
+      div.className = "nyataan";
+      if (st.dicek) div.classList.add(st.pil[j] === p.k ? "benar" : "salah");
+      var teks = document.createElement("div"); teks.className = "teks";
+      teks.innerHTML = (j + 1) + ". " + p.t;
+      div.appendChild(teks);
+      var baris = document.createElement("div"); baris.className = "pil-baris";
+      var b = document.createElement("button");
+      b.className = "pil" + (st.pil[j] ? " dipilih" : "");
+      b.textContent = st.pil[j] ? "☑ Dipilih sebagai benar" : "☐ Pilih pernyataan ini";
+      if (st.dicek) { b.disabled = true; }
+      else b.addEventListener("click", function(){ st.pil[j] = !st.pil[j]; renderJawaban(soal, st); });
+      baris.appendChild(b);
+      if (st.dicek) {
+        var badge = document.createElement("span"); badge.className = "kunci-badge";
+        badge.textContent = "Kunci: pernyataan ini " + (p.k ? "BENAR" : "SALAH");
+        baris.appendChild(badge);
+      }
+      div.appendChild(baris);
+      wadah.appendChild(div);
+    });
+  }
+}
+
+function cekPembahasan(){
+  var soal = BABS[babAktif].soal[soalAktif], st = sesi[babAktif][soalAktif];
+  var status = el("status");
+  // validasi isian
+  if (soal.tipe === "pg" && st.pil === null) {
+    status.textContent = "Pilih dulu salah satu jawaban ya, baru klik Cek Pembahasan. 🙂";
+    status.className = "status"; status.style.color = "#b07d10";
+    return;
+  }
+  if (soal.tipe === "bs" && st.pil.some(function(v){ return v === null; })) {
+    status.textContent = "Tentukan dulu Benar/Salah untuk SEMUA pernyataan ya. 🙂";
+    status.className = "status"; status.style.color = "#b07d10";
+    return;
+  }
+  if (soal.tipe === "mcma" && !st.pil.some(Boolean)) {
+    status.textContent = "Pilih dulu minimal satu pernyataan yang menurutmu benar ya. 🙂";
+    status.className = "status"; status.style.color = "#b07d10";
+    return;
+  }
+  status.style.color = "";
+  st.dicek = true;
+  if (soal.tipe === "pg") {
+    st.benar = (st.pil === soal.kunci);
+    st.tepat = st.benar ? 1 : 0;
+    st.pesanStatus = st.benar ? "✅ Benar!" : "❌ Belum tepat.";
+  } else {
+    var tepat = 0;
+    soal.pernyataan.forEach(function(p, j){ if (st.pil[j] === p.k) tepat++; });
+    st.tepat = tepat;
+    st.benar = (tepat === soal.pernyataan.length);
+    st.pesanStatus = st.benar ? "✅ Benar semua!" :
+      "Belum tepat sepenuhnya — " + tepat + " dari " + soal.pernyataan.length + " pernyataanmu tepat.";
+  }
+  var idx = (babAktif * 3 + soalAktif) % 5;
+  st.pesanMotivasi = st.benar ? MOTIV_BENAR[idx] : MOTIV_SALAH[idx];
+  tampilSoal();
+}
+
+function tampilRingkasan(){
+  var bab = BABS[babAktif], stList = sesi[babAktif];
+  var nBenar = stList.filter(function(s){ return s.dicek && s.benar; }).length;
+  el("ringkasan-bab").textContent = bab.ikon + " " + bab.nama;
+  el("ringkasan-skor").textContent = "Benar " + nBenar + " dari " + bab.soal.length + " soal";
+  var pesan;
+  var rasio = nBenar / bab.soal.length;
+  if (rasio >= 0.99) pesan = "Luar biasa! Penguasaanmu pada sub elemen ini sangat kuat. Pertahankan dan lanjutkan ke sub elemen berikutnya. 🌟";
+  else if (rasio >= 0.66) pesan = "Bagus sekali! Sebagian besar sudah kamu kuasai. Baca lagi pembahasan soal yang belum tepat, lalu lanjutkan ke sub elemen lain. 💪";
+  else if (rasio >= 0.33) pesan = "Kemajuan yang baik! Baca pembahasan soal yang belum tepat pelan-pelan, lalu ulangi sub elemen ini ya. 🌱";
+  else pesan = "Tidak apa-apa — latihan memang tempatnya salah dan belajar. Baca pembahasan tiap soal pelan-pelan, lalu ulangi sub elemen ini. Kamu pasti bisa! 🤲";
+  el("ringkasan-pesan").textContent = pesan;
+  var tabel = el("tabel-rekap");
+  var html = "<tr><th>No</th><th>Bentuk Soal</th><th>Hasil</th></tr>";
+  bab.soal.forEach(function(s, i){
+    var st = stList[i];
+    var hasil = !st.dicek ? "⏳ Belum dicek" : (st.benar ? "✅ Benar" : "❌ Belum tepat");
+    html += "<tr><td class='c'>" + (i + 1) + "</td><td>" + TIPE_LABEL[s.tipe] + "</td><td class='c'>" + hasil + "</td></tr>";
+  });
+  tabel.innerHTML = html;
+  tampil("layar-ringkasan");
+}
+
+el("btn-cek").addEventListener("click", cekPembahasan);
+el("btn-sebelum").addEventListener("click", function(){ if (soalAktif > 0) { soalAktif--; tampilSoal(); } });
+el("btn-berikut").addEventListener("click", function(){ if (soalAktif < BABS[babAktif].soal.length - 1) { soalAktif++; tampilSoal(); } });
+el("btn-ringkasan").addEventListener("click", tampilRingkasan);
+el("btn-ganti-bab").addEventListener("click", function(){ tampil("layar-bab"); });
+el("btn-ulangi").addEventListener("click", function(){
+  delete sesi[babAktif];
+  mulaiBab(babAktif);
+});
+el("btn-bab-lain").addEventListener("click", function(){ tampil("layar-bab"); });
+
+renderDaftarBab();
+</script>
+</body>
+</html>
