@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan TKA Elemen Bilangan — Model TKA Kelas IX | AAAMAAT KEREN</title>
+<style>
+:root{--navy:#0d2b45;--navy2:#081c30;--teal:#0e7a5f;--teald:#0a5c48;--gold:#c9a227;--paper:#fdfbf6;--ink:#24313d;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+header{background:linear-gradient(150deg,var(--navy2),var(--navy) 55%,var(--teald) 130%);color:#f4efe3;text-align:center;padding:20px 14px 16px;border-bottom:4px solid var(--gold)}
+header .eyebrow{letter-spacing:.2em;font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase}
+header h1{font-family:Georgia,serif;font-size:clamp(24px,4.5vw,38px);margin:8px 0 4px}
+header p{margin:0;font-size:clamp(13px,2.2vw,16px);color:#cfd9de}
+header .motto{margin-top:8px;font-weight:800;color:#ffe9a8;font-size:clamp(14px,2.4vw,18px)}
+main{max-width:900px;margin:0 auto;padding:18px 14px 40px}
+.kartu{background:#fff;border:1px solid rgba(13,43,69,.14);border-radius:16px;padding:22px;box-shadow:0 2px 8px rgba(13,43,69,.06)}
+.tengah{text-align:center}
+button{font-family:inherit;cursor:pointer}
+.btn{display:inline-block;border:none;border-radius:999px;padding:13px 28px;font-size:17px;font-weight:700;margin:6px;transition:transform .06s}
+.btn:active{transform:scale(.97)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-emas{background:var(--gold);color:#231a02}
+.btn-garis{background:#fff;border:2px solid var(--navy);color:var(--navy)}
+.btn:disabled{opacity:.45;cursor:default}
+.aturan{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:16px 0;text-align:left}
+.aturan div{background:rgba(14,122,95,.07);border:1px solid rgba(14,122,95,.25);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.55}
+.bab-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media (max-width:680px){.bab-grid{grid-template-columns:1fr}}
+.bab-card{border:2px solid var(--teal);border-radius:16px;padding:18px;background:#fff;text-align:left}
+.bab-card h3{margin:0 0 4px;font-size:20px;color:var(--teald)}
+.bab-card .ikon{font-size:34px}
+.bab-card p{margin:6px 0;font-size:14.5px;line-height:1.55;color:#40536a}
+.bab-card .isi{font-size:13px;font-weight:700;color:#7a6a1e;background:rgba(201,162,39,.12);border:1px dashed rgba(201,162,39,.7);border-radius:8px;padding:6px 9px;line-height:1.45}
+.bab-card .btn{margin:10px 0 0}
+.kepala-latihan{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.kepala-latihan .nama-bab{font-weight:800;font-size:18px;color:var(--navy)}
+.kepala-latihan .progres-teks{font-size:14px;font-weight:700;color:#5c6b78}
+.bar{height:12px;background:#eceff1;border-radius:999px;overflow:hidden;margin-bottom:14px}
+.bar>div{height:100%;background:var(--teal);width:0%;transition:width .3s}
+.lencana{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;background:rgba(13,43,69,.08);border:1px solid rgba(13,43,69,.25);color:var(--navy);border-radius:999px;padding:3px 12px;margin-bottom:8px}
+.soal{font-size:clamp(17px,2.4vw,20px);line-height:1.55;font-weight:600;margin:6px 0 14px}
+.gambar{text-align:center;margin:6px 0 14px}
+.gambar svg{max-width:100%;height:auto;background:#fbfcfe;border:1px solid rgba(13,43,69,.12);border-radius:12px}
+.opsi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.opsi{grid-template-columns:1fr}}
+.opsi button{border:2px solid rgba(13,43,69,.25);background:#fff;border-radius:12px;padding:14px 12px;font-size:clamp(16px,2.4vw,19px);font-weight:600;text-align:left;min-height:56px;line-height:1.4}
+.opsi button:hover:not(:disabled){border-color:var(--navy);background:rgba(13,43,69,.04)}
+.opsi button.dipilih{border-color:var(--navy);background:rgba(13,43,69,.10)}
+.opsi button.benar{background:#e3f4ec;border-color:var(--teal);color:var(--teald)}
+.opsi button.salah{background:#fbe7e3;border-color:var(--red);color:var(--red)}
+.opsi button:disabled{cursor:default}
+.nyataan{border:2px solid rgba(13,43,69,.22);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.nyataan .teks{font-size:clamp(15.5px,2.2vw,18px);font-weight:600;line-height:1.5;margin-bottom:10px}
+.nyataan.benar{border-color:var(--teal);background:#e3f4ec}
+.nyataan.salah{border-color:var(--red);background:#fbe7e3}
+.pil-baris{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pil{border:2px solid rgba(13,43,69,.3);background:#fff;border-radius:999px;padding:8px 20px;font-size:16px;font-weight:700}
+.pil:hover:not(:disabled){border-color:var(--navy)}
+.pil.dipilih{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pil:disabled{opacity:.8;cursor:default}
+.kunci-badge{font-size:13px;font-weight:800;margin-left:6px}
+.petunjuk{font-size:14px;color:#5c6b78;margin:0 0 10px;line-height:1.5}
+.aksi{text-align:center;margin-top:14px}
+.status{margin-top:14px;font-weight:800;font-size:18px;text-align:center;line-height:1.45;min-height:1.2em}
+.status.ok{color:var(--teald)} .status.no{color:var(--red)}
+.motivasi{margin-top:6px;text-align:center;font-size:16px;line-height:1.55;color:#40536a}
+.pembahasan{margin-top:14px;background:rgba(201,162,39,.10);border:1px solid rgba(201,162,39,.55);border-radius:12px;padding:14px 16px;font-size:15.5px;line-height:1.65;text-align:left}
+.pembahasan h4{margin:0 0 8px;font-size:16px;color:#7a6a1e}
+.pembahasan b{color:var(--navy)}
+.navigasi{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.skor-besar{font-size:clamp(30px,6vw,44px);font-weight:800;color:var(--teald);margin:6px 0}
+table.rekap{border-collapse:collapse;margin:14px auto;font-size:15.5px;width:100%}
+table.rekap th,table.rekap td{border:1px solid rgba(13,43,69,.25);padding:7px 10px;text-align:left}
+table.rekap th{background:rgba(13,43,69,.06);text-align:center}
+table.rekap td.c{text-align:center;font-weight:800}
+footer{text-align:center;color:#5c6b78;font-size:13px;padding:0 14px 26px;line-height:1.6}
+.sembunyi{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Matematika Kelas IX • Persiapan Tryout TKA • Elemen Bilangan • Sesuai Kisi-kisi TKA MGMP Kab. Brebes • AAAMAAT KEREN</div>
+  <h1>🎯 Latihan TKA — Elemen Bilangan</h1>
+  <p>Latihan model Tes Kemampuan Akademik (TKA) untuk elemen Bilangan: enam sub elemen, masing-masing 3 soal. Kerjakan dulu soalnya, klik <b>Cek Pembahasan</b>, lalu baca motivasi dan pembahasannya. Berlatih untuk Tryout TKA ke-2 — Rabu, 9 Desember 2026.</p>
+  <div class="motto">“Aku Bisa Jujur Bahagia”</div>
+</header>
+<main>
+
+  <!-- ============ LAYAR PILIH BAB ============ -->
+  <section id="layar-bab">
+    <div class="kartu">
+      <h2 style="margin-top:0" class="tengah">Pilih Sub Elemen untuk Berlatih</h2>
+      <div class="aturan">
+        <div>📝 Ada <strong>6 sub elemen</strong> Bilangan: Perbandingan &amp; Sifat Bilangan, Operasi Aritmetika, Estimasi &amp; Perkiraan, Faktorisasi Prima, Rasio–Skala–Laju, serta Perbandingan Senilai &amp; Berbalik Nilai. Tiap sub elemen berisi <strong>3 soal</strong> model TKA — total 18 soal.</div>
+        <div>🔍 Setelah menjawab, klik <strong>Cek Pembahasan</strong>: kamu langsung tahu benar atau belum tepat, mendapat kalimat motivasi, dan bisa membaca pembahasan langkah demi langkah (Diketahui – Ditanyakan – Hitungan – Kesimpulan).</div>
+        <div>🌱 Ini <strong>latihan</strong>, bukan ujian. Tidak ada token dan tidak ada timer. Salah itu bahan belajar — yang penting jujur, berani mencoba, dan siap menghadapi Tryout TKA.</div>
+      </div>
+      <div class="bab-grid" id="daftar-bab"></div>
+    </div>
+  </section>
+
+  <!-- ============ LAYAR LATIHAN ============ -->
+  <section id="layar-latihan" class="sembunyi">
+    <div class="kepala-latihan">
+      <span class="nama-bab" id="nama-bab"></span>
+      <span class="progres-teks" id="progres-teks"></span>
+    </div>
+    <div class="bar"><div id="bar-isi"></div></div>
+    <div class="kartu">
+      <span class="lencana" id="lencana-tipe"></span>
+      <div class="soal" id="teks-soal"></div>
+      <div class="gambar sembunyi" id="wadah-gambar"></div>
+      <p class="petunjuk sembunyi" id="petunjuk"></p>
+      <div id="wadah-jawaban"></div>
+      <div class="aksi">
+        <button class="btn btn-emas" id="btn-cek">🔍 Cek Pembahasan</button>
+      </div>
+      <div class="status" id="status"></div>
+      <div class="motivasi" id="motivasi"></div>
+      <div class="pembahasan sembunyi" id="pembahasan"></div>
+      <div class="navigasi">
+        <button class="btn btn-garis" id="btn-sebelum">← Sebelumnya</button>
+        <button class="btn btn-teal" id="btn-berikut">Berikutnya →</button>
+        <button class="btn btn-emas sembunyi" id="btn-ringkasan">🏁 Lihat Ringkasan</button>
+      </div>
+    </div>
+    <p class="tengah" style="margin-top:14px"><button class="btn btn-garis" id="btn-ganti-bab">↩ Kembali ke Daftar Sub Elemen</button></p>
+  </section>
+
+  <!-- ============ LAYAR RINGKASAN ============ -->
+  <section id="layar-ringkasan" class="sembunyi">
+    <div class="kartu tengah">
+      <h2 style="margin-top:0">🏁 Ringkasan Latihan</h2>
+      <p id="ringkasan-bab" style="font-weight:700;color:#40536a"></p>
+      <div class="skor-besar" id="ringkasan-skor"></div>
+      <p id="ringkasan-pesan" style="font-size:16px;line-height:1.6"></p>
+      <table class="rekap" id="tabel-rekap"></table>
+      <button class="btn btn-teal" id="btn-ulangi">🔁 Ulangi Sub Elemen Ini</button>
+      <button class="btn btn-garis" id="btn-bab-lain">📚 Pilih Sub Elemen Lain</button>
+    </div>
+  </section>
+
+</main>
+<footer>
+  Latihan TKA Elemen Bilangan — Matematika Kelas IX • Disusun mengikuti Kisi-kisi TKA MGMP Matematika Kabupaten Brebes<br>
+  Rumah Belajar Mandiri AAAMAAT KEREN • SMP Negeri 1 Bantarkawung • Guru: Drs. Paiyo
+</footer>
+
+<script>
+"use strict";
+/* ================= DATA SOAL ================= */
+var MOTIV_BENAR = [
+  "Masya Allah, tepat sekali! Kejujuranmu dalam mencoba membuahkan hasil. 🌟",
+  "Betul! Kamu berpikir selangkah demi selangkah — itulah cara juara. 💪",
+  "Tepat! Pertahankan cara berpikirmu yang runtut ini ya.",
+  "Alhamdulillah, benar! Semakin sering berlatih, semakin tajam nalarmu.",
+  "Hebat! Jawabanmu menunjukkan kamu paham konsepnya, bukan sekadar menebak. 🎉"
+];
+var MOTIV_SALAH = [
+  "Belum tepat, tidak apa-apa — salah itu bahan belajar. Baca pembahasannya pelan-pelan ya. 🌱",
+  "Tidak apa-apa, yang penting kamu berani mencoba dengan jujur. Yuk, pahami pembahasannya.",
+  "Hampir! Perhatikan langkah yang terlewat pada pembahasan berikut ini.",
+  "Belum beruntung kali ini — justru dari kesalahan kita tahu bagian mana yang perlu diperkuat.",
+  "Tidak masalah! Setiap soal yang dibahas membuatmu selangkah lebih siap menghadapi Tryout TKA."
+];
+
+var BABS = [{"id": "perbandingan-sifat", "ikon": "🔢", "nama": "Sub 1 • Perbandingan & Sifat Bilangan", "isi": "3 soal: 2 Pilihan Ganda • 1 Benar/Salah", "deskripsi": "Mengurutkan dan membandingkan pecahan, desimal, dan persen; sifat bilangan bulat dan bilangan prima.", "soal": [{"tipe": "pg", "level": "L1", "soal": "Urutan bilangan 3/5 ; 0,55 ; 62% ; 2/3 dari yang terkecil adalah …", "opsi": ["0,55 ; 3/5 ; 62% ; 2/3", "3/5 ; 0,55 ; 62% ; 2/3", "0,55 ; 62% ; 3/5 ; 2/3", "2/3 ; 62% ; 3/5 ; 0,55"], "kunci": 0, "bahas": "<b>Diketahui:</b> bilangan 3/5 ; 0,55 ; 62% ; 2/3.<br><b>Ditanyakan:</b> urutan dari yang terkecil.<br><b>Konsep:</b> samakan semua bilangan ke bentuk desimal, lalu bandingkan.<br><b>Hitungan:</b> 3/5 = 0,60 ; 0,55 = 0,55 ; 62% = 0,62 ; 2/3 ≈ 0,67. Jadi 0,55 &lt; 0,60 &lt; 0,62 &lt; 0,67.<br><b>Kesimpulan:</b> urutan dari yang terkecil adalah <b>0,55 ; 3/5 ; 62% ; 2/3</b>."}, {"tipe": "pg", "level": "L1", "soal": "Tali P panjangnya 3/4 m dan tali Q panjangnya 5/6 m. Pernyataan yang benar tentang kedua tali itu adalah …", "opsi": ["Tali P lebih panjang dari tali Q", "Tali Q lebih panjang dari tali P", "Kedua tali sama panjang", "Panjang kedua tali tidak dapat dibandingkan"], "kunci": 1, "bahas": "<b>Diketahui:</b> tali P = 3/4 m, tali Q = 5/6 m.<br><b>Ditanyakan:</b> tali yang lebih panjang.<br><b>Konsep:</b> bandingkan pecahan dengan menyamakan penyebutnya (KPK dari 4 dan 6 adalah 12).<br><b>Hitungan:</b> 3/4 = 9/12 dan 5/6 = 10/12. Karena 10/12 &gt; 9/12, maka 5/6 &gt; 3/4.<br><b>Kesimpulan:</b> <b>tali Q lebih panjang dari tali P</b>."}, {"tipe": "bs", "level": "L2", "soal": "Tentukan Benar atau Salah untuk setiap pernyataan tentang sifat-sifat bilangan berikut.", "pernyataan": [{"t": "Bilangan −5 lebih kecil dari bilangan −2", "k": true}, {"t": "Nilai 0,75 sama dengan 75%", "k": true}, {"t": "Bilangan 1 adalah bilangan prima", "k": false}], "bahas": "<b>Pernyataan 1 — BENAR.</b> Pada garis bilangan, −5 terletak di sebelah kiri −2, sehingga −5 &lt; −2.<br><b>Pernyataan 2 — BENAR.</b> 0,75 = 75/100 = 75%.<br><b>Pernyataan 3 — SALAH.</b> Bilangan prima harus mempunyai tepat dua faktor (1 dan bilangan itu sendiri). Bilangan 1 hanya mempunyai satu faktor, jadi 1 bukan bilangan prima.<br><b>Kesimpulan:</b> kuncinya adalah <b>Benar – Benar – Salah</b>."}]}, {"id": "operasi-aritmetika", "ikon": "➗", "nama": "Sub 2 • Operasi Aritmetika", "isi": "3 soal: 2 Pilihan Ganda • 1 Pilihan Ganda Kompleks", "deskripsi": "Operasi hitung pecahan dan bilangan bulat, termasuk soal cerita diskon dan uang kembalian.", "soal": [{"tipe": "pg", "level": "L1", "soal": "Hasil dari 2 1/4 + 3/8 − 1/2 adalah …", "opsi": ["2 1/8", "2 3/8", "1 7/8", "2 5/8"], "kunci": 0, "bahas": "<b>Diketahui:</b> operasi 2 1/4 + 3/8 − 1/2.<br><b>Ditanyakan:</b> hasilnya.<br><b>Konsep:</b> samakan penyebut semua pecahan (KPK dari 4, 8, dan 2 adalah 8).<br><b>Hitungan:</b> 2 1/4 = 18/8 ; 1/2 = 4/8. Maka 18/8 + 3/8 − 4/8 = 17/8 = 2 1/8.<br><b>Kesimpulan:</b> hasilnya adalah <b>2 1/8</b>."}, {"tipe": "pg", "level": "L2", "soal": "Sebuah tas berharga Rp240.000,00 dan mendapat diskon 25%. Sinta membeli tas itu dan membayar dengan selembar uang Rp200.000,00. Uang kembalian yang diterima Sinta adalah …", "opsi": ["Rp10.000,00", "Rp20.000,00", "Rp40.000,00", "Rp60.000,00"], "kunci": 1, "bahas": "<b>Diketahui:</b> harga tas Rp240.000,00; diskon 25%; dibayar Rp200.000,00.<br><b>Ditanyakan:</b> uang kembalian.<br><b>Hitungan:</b> diskon = 25% × 240.000 = Rp60.000,00. Harga yang dibayar = 240.000 − 60.000 = Rp180.000,00. Kembalian = 200.000 − 180.000 = Rp20.000,00.<br><b>Kesimpulan:</b> uang kembalian Sinta adalah <b>Rp20.000,00</b>."}, {"tipe": "mcma", "level": "L2", "soal": "Pilih SEMUA pernyataan yang BENAR tentang hasil operasi hitung berikut.", "pernyataan": [{"t": "−12 : 3 + 4 × (−2) = −12", "k": true}, {"t": "3/4 × 8/9 = 2/3", "k": true}, {"t": "5 − (−7) = −2", "k": false}, {"t": "0,6 + 2/5 = 1", "k": true}], "bahas": "<b>Pernyataan 1 — BENAR.</b> Kerjakan pembagian dan perkalian dulu: −12 : 3 = −4 dan 4 × (−2) = −8, sehingga −4 + (−8) = −12.<br><b>Pernyataan 2 — BENAR.</b> 3/4 × 8/9 = 24/36 = 2/3.<br><b>Pernyataan 3 — SALAH.</b> 5 − (−7) = 5 + 7 = 12, bukan −2.<br><b>Pernyataan 4 — BENAR.</b> 2/5 = 0,4, sehingga 0,6 + 0,4 = 1.<br><b>Kesimpulan:</b> pernyataan yang benar adalah <b>1, 2, dan 4</b>. Ingat urutan operasi: kali dan bagi dikerjakan sebelum tambah dan kurang."}]}, {"id": "estimasi", "ikon": "🎯", "nama": "Sub 3 • Estimasi & Perkiraan", "isi": "3 soal: 2 Pilihan Ganda • 1 Benar/Salah", "deskripsi": "Pembulatan dan perkiraan hasil perhitungan, termasuk memperkirakan uang kembalian saat berbelanja.", "soal": [{"tipe": "pg", "level": "L2", "soal": "Harga sebuah buku tulis Rp17.850,00 dan sebuah pensil Rp4.275,00. Dina membeli keduanya dan membayar dengan uang Rp25.000,00. Dengan pembulatan ke ribuan terdekat, perkiraan uang kembalian yang diterima Dina adalah …", "opsi": ["Rp2.000,00", "Rp3.000,00", "Rp4.000,00", "Rp5.000,00"], "kunci": 1, "bahas": "<b>Diketahui:</b> buku Rp17.850,00; pensil Rp4.275,00; dibayar Rp25.000,00.<br><b>Ditanyakan:</b> perkiraan kembalian dengan pembulatan ke ribuan terdekat.<br><b>Hitungan:</b> 17.850 ≈ 18.000 dan 4.275 ≈ 4.000. Perkiraan total belanja = 18.000 + 4.000 = Rp22.000,00. Perkiraan kembalian = 25.000 − 22.000 = Rp3.000,00.<br><b>Kesimpulan:</b> perkiraan uang kembaliannya adalah <b>Rp3.000,00</b> (kembalian sebenarnya Rp2.875,00 — dekat dengan perkiraan)."}, {"tipe": "pg", "level": "L1", "soal": "Perkiraan hasil dari 48 × 52 dengan pembulatan ke puluhan terdekat adalah …", "opsi": ["2.400", "2.496", "2.500", "2.600"], "kunci": 2, "bahas": "<b>Diketahui:</b> operasi 48 × 52.<br><b>Ditanyakan:</b> perkiraannya dengan pembulatan ke puluhan terdekat.<br><b>Hitungan:</b> 48 dibulatkan ke puluhan terdekat menjadi 50; 52 menjadi 50. Perkiraan hasil = 50 × 50 = 2.500.<br><b>Kesimpulan:</b> perkiraan hasil 48 × 52 adalah <b>2.500</b> (hasil sebenarnya 2.496 — sangat dekat!)."}, {"tipe": "bs", "level": "L2", "soal": "Tentukan Benar atau Salah untuk setiap pernyataan tentang pembulatan dan perkiraan berikut.", "pernyataan": [{"t": "Perkiraan hasil 198 + 305 dengan pembulatan ke ratusan terdekat adalah 500", "k": true}, {"t": "Perkiraan hasil 89 × 11 dengan pembulatan ke puluhan terdekat adalah 900", "k": true}, {"t": "Harga Rp49.750,00 dibulatkan ke ribuan terdekat menjadi Rp49.000,00", "k": false}], "bahas": "<b>Pernyataan 1 — BENAR.</b> 198 ≈ 200 dan 305 ≈ 300 (ratusan terdekat), sehingga perkiraannya 200 + 300 = 500.<br><b>Pernyataan 2 — BENAR.</b> 89 ≈ 90 dan 11 ≈ 10 (puluhan terdekat), sehingga perkiraannya 90 × 10 = 900.<br><b>Pernyataan 3 — SALAH.</b> Pada 49.750, digit ratusannya 7 (≥ 5), sehingga dibulatkan ke atas menjadi Rp50.000,00, bukan Rp49.000,00.<br><b>Kesimpulan:</b> kuncinya adalah <b>Benar – Benar – Salah</b>. Perhatikan digit tepat di kanan posisi pembulatan: 5 atau lebih, bulatkan ke atas."}]}, {"id": "faktorisasi-prima", "ikon": "🌿", "nama": "Sub 4 • Faktorisasi Prima", "isi": "3 soal: 2 Pilihan Ganda • 1 Pilihan Ganda Kompleks", "deskripsi": "Faktorisasi prima bilangan asli, serta FPB dan KPK dalam masalah sehari-hari.", "soal": [{"tipe": "pg", "level": "L1", "soal": "Faktorisasi prima dari 84 adalah …", "opsi": ["2 × 3 × 14", "2² × 3 × 7", "2 × 3² × 7", "4 × 3 × 7"], "kunci": 1, "bahas": "<b>Diketahui:</b> bilangan 84.<br><b>Ditanyakan:</b> faktorisasi primanya.<br><b>Hitungan:</b> 84 = 2 × 42 = 2 × 2 × 21 = 2 × 2 × 3 × 7. Ditulis dengan pangkat: 2² × 3 × 7.<br><b>Kesimpulan:</b> faktorisasi prima dari 84 adalah <b>2² × 3 × 7</b>. Pilihan lain salah karena memuat bilangan bukan prima (14 dan 4) atau pangkat yang keliru."}, {"tipe": "pg", "level": "L2", "soal": "Lampu hias A berkedip setiap 12 detik dan lampu hias B berkedip setiap 18 detik. Pada pukul 19.00 kedua lampu berkedip bersama-sama. Kedua lampu akan berkedip bersama-sama lagi setelah …", "opsi": ["24 detik", "30 detik", "36 detik", "72 detik"], "kunci": 2, "bahas": "<b>Diketahui:</b> lampu A berkedip tiap 12 detik; lampu B tiap 18 detik; berkedip bersama pukul 19.00.<br><b>Ditanyakan:</b> waktu sampai berkedip bersama lagi.<br><b>Konsep:</b> kejadian berulang yang bersamaan dicari dengan KPK.<br><b>Hitungan:</b> 12 = 2² × 3 dan 18 = 2 × 3², sehingga KPK = 2² × 3² = 36.<br><b>Kesimpulan:</b> kedua lampu berkedip bersama lagi setelah <b>36 detik</b>."}, {"tipe": "mcma", "level": "L2", "soal": "Pilih SEMUA pernyataan yang BENAR tentang bilangan 48 dan 60.", "pernyataan": [{"t": "FPB dari 48 dan 60 adalah 12", "k": true}, {"t": "KPK dari 48 dan 60 adalah 240", "k": true}, {"t": "Faktorisasi prima dari 48 adalah 2⁴ × 3", "k": true}, {"t": "Faktor prima dari 60 adalah 2, 3, dan 7", "k": false}], "bahas": "<b>Diketahui:</b> 48 = 2⁴ × 3 dan 60 = 2² × 3 × 5.<br><b>Pernyataan 1 — BENAR.</b> FPB diambil dari faktor prima yang sama dengan pangkat terkecil: 2² × 3 = 12.<br><b>Pernyataan 2 — BENAR.</b> KPK diambil dari semua faktor prima dengan pangkat terbesar: 2⁴ × 3 × 5 = 240.<br><b>Pernyataan 3 — BENAR.</b> 2⁴ × 3 = 16 × 3 = 48.<br><b>Pernyataan 4 — SALAH.</b> 60 = 2² × 3 × 5, jadi faktor primanya 2, 3, dan 5 — bukan 7.<br><b>Kesimpulan:</b> pernyataan yang benar adalah <b>1, 2, dan 3</b>."}]}, {"id": "rasio-skala-laju", "ikon": "📏", "nama": "Sub 5 • Rasio, Skala & Laju", "isi": "3 soal: 2 Pilihan Ganda • 1 Benar/Salah", "deskripsi": "Rasio dua besaran, skala peta dan denah, proporsi resep, serta laju perubahan seperti kecepatan.", "soal": [{"tipe": "pg", "level": "L2", "soal": "Jarak dua kota pada peta adalah 5 cm. Skala peta tersebut 1 : 2.000.000. Jarak sebenarnya kedua kota adalah …", "opsi": ["10 km", "50 km", "100 km", "1.000 km"], "kunci": 2, "bahas": "<b>Diketahui:</b> jarak pada peta 5 cm; skala 1 : 2.000.000.<br><b>Ditanyakan:</b> jarak sebenarnya.<br><b>Rumus:</b> jarak sebenarnya = jarak pada peta × penyebut skala.<br><b>Hitungan:</b> 5 × 2.000.000 = 10.000.000 cm = 100.000 m = 100 km.<br><b>Kesimpulan:</b> jarak sebenarnya kedua kota adalah <b>100 km</b>."}, {"tipe": "pg", "level": "L2", "soal": "Sebuah bus menempuh jarak 180 km dalam waktu 3 jam dengan kecepatan tetap. Jarak yang ditempuh bus tersebut dalam waktu 5 jam adalah …", "opsi": ["240 km", "300 km", "320 km", "360 km"], "kunci": 1, "bahas": "<b>Diketahui:</b> jarak 180 km ditempuh dalam 3 jam; kecepatan tetap.<br><b>Ditanyakan:</b> jarak dalam 5 jam.<br><b>Rumus:</b> kecepatan = jarak : waktu; jarak = kecepatan × waktu.<br><b>Hitungan:</b> kecepatan = 180 : 3 = 60 km/jam. Jarak 5 jam = 60 × 5 = 300 km.<br><b>Kesimpulan:</b> jarak yang ditempuh dalam 5 jam adalah <b>300 km</b>."}, {"tipe": "bs", "level": "L2", "soal": "Tentukan Benar atau Salah untuk setiap pernyataan tentang rasio dan skala berikut.", "pernyataan": [{"t": "Rasio 250 g terhadap 1 kg adalah 1 : 4", "k": true}, {"t": "Skala 1 : 500 berarti 1 cm pada gambar mewakili 5 m jarak sebenarnya", "k": true}, {"t": "Resep untuk 4 porsi memerlukan 300 g tepung, maka untuk 6 porsi diperlukan 400 g tepung", "k": false}], "bahas": "<b>Pernyataan 1 — BENAR.</b> Samakan satuan dulu: 1 kg = 1.000 g, sehingga 250 : 1.000 = 1 : 4.<br><b>Pernyataan 2 — BENAR.</b> 1 cm pada gambar mewakili 500 cm sebenarnya, dan 500 cm = 5 m.<br><b>Pernyataan 3 — SALAH.</b> Tepung per porsi = 300 : 4 = 75 g, sehingga untuk 6 porsi diperlukan 6 × 75 = 450 g, bukan 400 g.<br><b>Kesimpulan:</b> kuncinya adalah <b>Benar – Benar – Salah</b>. Pada rasio, samakan dulu satuannya sebelum menyederhanakan."}]}, {"id": "perbandingan-nilai", "ikon": "⚖️", "nama": "Sub 6 • Perbandingan Senilai & Berbalik Nilai", "isi": "3 soal: 2 Pilihan Ganda • 1 Pilihan Ganda Kompleks", "deskripsi": "Perbandingan senilai (harga, resep, bahan) dan perbandingan berbalik nilai (pekerja, kecepatan, persediaan).", "soal": [{"tipe": "pg", "level": "L2", "soal": "Harga 5 buku tulis adalah Rp35.000,00. Harga 8 buku tulis yang sama adalah …", "opsi": ["Rp48.000,00", "Rp52.000,00", "Rp56.000,00", "Rp63.000,00"], "kunci": 2, "bahas": "<b>Diketahui:</b> harga 5 buku = Rp35.000,00.<br><b>Ditanyakan:</b> harga 8 buku.<br><b>Konsep:</b> harga dan banyak buku adalah perbandingan senilai — makin banyak buku, makin besar harga.<br><b>Hitungan:</b> harga 1 buku = 35.000 : 5 = Rp7.000,00. Harga 8 buku = 8 × 7.000 = Rp56.000,00.<br><b>Kesimpulan:</b> harga 8 buku tulis adalah <b>Rp56.000,00</b>."}, {"tipe": "pg", "level": "L2", "soal": "Sebuah pekerjaan dapat diselesaikan oleh 12 orang dalam waktu 20 hari. Jika pekerjaan yang sama dikerjakan oleh 15 orang, waktu yang dibutuhkan untuk menyelesaikannya adalah …", "opsi": ["14 hari", "16 hari", "18 hari", "25 hari"], "kunci": 1, "bahas": "<b>Diketahui:</b> 12 orang menyelesaikan pekerjaan dalam 20 hari.<br><b>Ditanyakan:</b> waktu jika dikerjakan 15 orang.<br><b>Konsep:</b> banyak orang dan waktu adalah perbandingan berbalik nilai — makin banyak orang, makin singkat waktu. Total beban kerja tetap: 12 × 20 = 240 orang-hari.<br><b>Hitungan:</b> waktu = 240 : 15 = 16 hari.<br><b>Kesimpulan:</b> dengan 15 orang, pekerjaan selesai dalam <b>16 hari</b>."}, {"tipe": "mcma", "level": "L3", "soal": "Pilih SEMUA pernyataan yang BENAR tentang perbandingan senilai dan berbalik nilai berikut.", "pernyataan": [{"t": "Harga 3 kg mangga Rp45.000,00, maka harga 5 kg mangga adalah Rp75.000,00", "k": true}, {"t": "Perjalanan dengan kecepatan 40 km/jam ditempuh dalam 6 jam; jika kecepatannya 60 km/jam, waktu tempuhnya menjadi 4 jam", "k": true}, {"t": "Persediaan pakan untuk 20 ekor ayam cukup untuk 15 hari; jika ayam menjadi 25 ekor, pakan cukup untuk 12 hari", "k": true}, {"t": "Empat pekerja menyelesaikan suatu pekerjaan dalam 9 hari, maka delapan pekerja menyelesaikan pekerjaan yang sama dalam 5 hari", "k": false}], "bahas": "<b>Pernyataan 1 — BENAR (senilai).</b> Harga 1 kg = 45.000 : 3 = Rp15.000,00, sehingga 5 kg = 5 × 15.000 = Rp75.000,00.<br><b>Pernyataan 2 — BENAR (berbalik nilai).</b> Jarak = 40 × 6 = 240 km. Pada kecepatan 60 km/jam, waktu = 240 : 60 = 4 jam.<br><b>Pernyataan 3 — BENAR (berbalik nilai).</b> Persediaan = 20 × 15 = 300 ekor-hari. Untuk 25 ekor: 300 : 25 = 12 hari.<br><b>Pernyataan 4 — SALAH.</b> Beban kerja = 4 × 9 = 36 orang-hari. Untuk 8 pekerja: 36 : 8 = 4,5 hari, bukan 5 hari.<br><b>Kesimpulan:</b> pernyataan yang benar adalah <b>1, 2, dan 3</b>. Kuncinya: tentukan dulu apakah kedua besaran bergerak searah (senilai) atau berlawanan arah (berbalik nilai)."}]}];
+/* ================= LOGIKA APLIKASI ================= */
+var TIPE_LABEL = { pg:"Pilihan Ganda", bs:"Benar / Salah", mcma:"Pilihan Ganda Kompleks" };
+var babAktif = -1, soalAktif = 0;
+var sesi = {}; // sesi[babIdx] = array state per soal
+
+function el(id){ return document.getElementById(id); }
+function buatState(soal){
+  var s = { dicek:false, benar:false, tepat:0 };
+  if (soal.tipe === "pg") s.pil = null;
+  if (soal.tipe === "bs") s.pil = [null, null, null];
+  if (soal.tipe === "mcma") s.pil = [false, false, false, false];
+  return s;
+}
+function pastikanSesi(){
+  if (!sesi[babAktif]) {
+    sesi[babAktif] = BABS[babAktif].soal.map(buatState);
+  }
+}
+function tampil(id){
+  ["layar-bab","layar-latihan","layar-ringkasan"].forEach(function(x){
+    el(x).classList.toggle("sembunyi", x !== id);
+  });
+  window.scrollTo(0, 0);
+}
+
+function renderDaftarBab(){
+  var wadah = el("daftar-bab");
+  wadah.innerHTML = "";
+  BABS.forEach(function(bab, i){
+    var div = document.createElement("div");
+    div.className = "bab-card";
+    div.innerHTML = "<div class='ikon'>" + bab.ikon + "</div><h3>" + bab.nama + "</h3>" +
+      "<div class='isi'>" + bab.isi + "</div>" +
+      "<p>" + bab.deskripsi + "</p>" +
+      "<button class='btn btn-teal'>Mulai Latihan →</button>";
+    div.querySelector("button").addEventListener("click", function(){ mulaiBab(i); });
+    wadah.appendChild(div);
+  });
+}
+
+function mulaiBab(i){
+  babAktif = i; soalAktif = 0;
+  pastikanSesi();
+  tampil("layar-latihan");
+  tampilSoal();
+}
+
+function tampilSoal(){
+  var bab = BABS[babAktif], soal = bab.soal[soalAktif], st = sesi[babAktif][soalAktif];
+  el("nama-bab").textContent = bab.ikon + " " + bab.nama;
+  var nCek = sesi[babAktif].filter(function(s){ return s.dicek; }).length;
+  el("progres-teks").textContent = "Soal " + (soalAktif + 1) + " dari " + BABS[babAktif].soal.length + " • Sudah dicek: " + nCek;
+  el("bar-isi").style.width = ((soalAktif + 1) * 10) + "%";
+  el("lencana-tipe").textContent = TIPE_LABEL[soal.tipe] + " • Soal " + (soalAktif + 1);
+  el("teks-soal").innerHTML = soal.soal;
+  var wg = el("wadah-gambar");
+  if (soal.svg) { wg.innerHTML = soal.svg; wg.classList.remove("sembunyi"); }
+  else { wg.innerHTML = ""; wg.classList.add("sembunyi"); }
+  var pet = el("petunjuk");
+  if (soal.tipe === "bs") { pet.textContent = "Untuk setiap pernyataan, pilih Benar atau Salah."; pet.classList.remove("sembunyi"); }
+  else if (soal.tipe === "mcma") { pet.textContent = "Pilih SEMUA pernyataan yang menurutmu benar (boleh lebih dari satu), lalu klik Cek Pembahasan."; pet.classList.remove("sembunyi"); }
+  else { pet.classList.add("sembunyi"); }
+  renderJawaban(soal, st);
+  // status & pembahasan
+  var status = el("status"), motivasi = el("motivasi"), bahas = el("pembahasan");
+  if (st.dicek) {
+    status.textContent = st.pesanStatus;
+    status.className = "status " + (st.benar ? "ok" : "no");
+    motivasi.textContent = st.pesanMotivasi;
+    bahas.innerHTML = "<h4>📖 Pembahasan</h4>" + soal.bahas;
+    bahas.classList.remove("sembunyi");
+    el("btn-cek").classList.add("sembunyi");
+  } else {
+    status.textContent = ""; status.className = "status";
+    motivasi.textContent = "";
+    bahas.classList.add("sembunyi");
+    el("btn-cek").classList.remove("sembunyi");
+  }
+  el("btn-sebelum").disabled = (soalAktif === 0);
+  el("btn-berikut").classList.toggle("sembunyi", soalAktif === 9);
+  el("btn-ringkasan").classList.toggle("sembunyi", soalAktif !== BABS[babAktif].soal.length - 1);
+}
+
+function renderJawaban(soal, st){
+  var wadah = el("wadah-jawaban");
+  wadah.innerHTML = "";
+  if (soal.tipe === "pg") {
+    var grid = document.createElement("div"); grid.className = "opsi";
+    soal.opsi.forEach(function(op, i){
+      var b = document.createElement("button");
+      b.innerHTML = "<b>" + "ABCD"[i] + ".</b> " + op;
+      if (st.pil === i) b.classList.add("dipilih");
+      if (st.dicek) {
+        b.disabled = true;
+        if (i === soal.kunci) b.classList.add("benar");
+        else if (st.pil === i) b.classList.add("salah");
+      } else {
+        b.addEventListener("click", function(){ st.pil = i; renderJawaban(soal, st); });
+      }
+      grid.appendChild(b);
+    });
+    wadah.appendChild(grid);
+  } else if (soal.tipe === "bs") {
+    soal.pernyataan.forEach(function(p, j){
+      var div = document.createElement("div");
+      div.className = "nyataan";
+      if (st.dicek) div.classList.add(st.pil[j] === p.k ? "benar" : "salah");
+      var teks = document.createElement("div"); teks.className = "teks";
+      teks.innerHTML = (j + 1) + ". " + p.t;
+      div.appendChild(teks);
+      var baris = document.createElement("div"); baris.className = "pil-baris";
+      [true, false].forEach(function(v){
+        var b = document.createElement("button");
+        b.className = "pil" + (st.pil[j] === v ? " dipilih" : "");
+        b.textContent = v ? "Benar" : "Salah";
+        if (st.dicek) { b.disabled = true; }
+        else b.addEventListener("click", function(){ st.pil[j] = v; renderJawaban(soal, st); });
+        baris.appendChild(b);
+      });
+      if (st.dicek) {
+        var badge = document.createElement("span"); badge.className = "kunci-badge";
+        badge.textContent = "Kunci: " + (p.k ? "Benar" : "Salah");
+        baris.appendChild(badge);
+      }
+      div.appendChild(baris);
+      wadah.appendChild(div);
+    });
+  } else { // mcma
+    soal.pernyataan.forEach(function(p, j){
+      var div = document.createElement("div");
+      div.className = "nyataan";
+      if (st.dicek) div.classList.add(st.pil[j] === p.k ? "benar" : "salah");
+      var teks = document.createElement("div"); teks.className = "teks";
+      teks.innerHTML = (j + 1) + ". " + p.t;
+      div.appendChild(teks);
+      var baris = document.createElement("div"); baris.className = "pil-baris";
+      var b = document.createElement("button");
+      b.className = "pil" + (st.pil[j] ? " dipilih" : "");
+      b.textContent = st.pil[j] ? "☑ Dipilih sebagai benar" : "☐ Pilih pernyataan ini";
+      if (st.dicek) { b.disabled = true; }
+      else b.addEventListener("click", function(){ st.pil[j] = !st.pil[j]; renderJawaban(soal, st); });
+      baris.appendChild(b);
+      if (st.dicek) {
+        var badge = document.createElement("span"); badge.className = "kunci-badge";
+        badge.textContent = "Kunci: pernyataan ini " + (p.k ? "BENAR" : "SALAH");
+        baris.appendChild(badge);
+      }
+      div.appendChild(baris);
+      wadah.appendChild(div);
+    });
+  }
+}
+
+function cekPembahasan(){
+  var soal = BABS[babAktif].soal[soalAktif], st = sesi[babAktif][soalAktif];
+  var status = el("status");
+  // validasi isian
+  if (soal.tipe === "pg" && st.pil === null) {
+    status.textContent = "Pilih dulu salah satu jawaban ya, baru klik Cek Pembahasan. 🙂";
+    status.className = "status"; status.style.color = "#b07d10";
+    return;
+  }
+  if (soal.tipe === "bs" && st.pil.some(function(v){ return v === null; })) {
+    status.textContent = "Tentukan dulu Benar/Salah untuk SEMUA pernyataan ya. 🙂";
+    status.className = "status"; status.style.color = "#b07d10";
+    return;
+  }
+  if (soal.tipe === "mcma" && !st.pil.some(Boolean)) {
+    status.textContent = "Pilih dulu minimal satu pernyataan yang menurutmu benar ya. 🙂";
+    status.className = "status"; status.style.color = "#b07d10";
+    return;
+  }
+  status.style.color = "";
+  st.dicek = true;
+  if (soal.tipe === "pg") {
+    st.benar = (st.pil === soal.kunci);
+    st.tepat = st.benar ? 1 : 0;
+    st.pesanStatus = st.benar ? "✅ Benar!" : "❌ Belum tepat.";
+  } else {
+    var tepat = 0;
+    soal.pernyataan.forEach(function(p, j){ if (st.pil[j] === p.k) tepat++; });
+    st.tepat = tepat;
+    st.benar = (tepat === soal.pernyataan.length);
+    st.pesanStatus = st.benar ? "✅ Benar semua!" :
+      "Belum tepat sepenuhnya — " + tepat + " dari " + soal.pernyataan.length + " pernyataanmu tepat.";
+  }
+  var idx = (babAktif * 3 + soalAktif) % 5;
+  st.pesanMotivasi = st.benar ? MOTIV_BENAR[idx] : MOTIV_SALAH[idx];
+  tampilSoal();
+}
+
+function tampilRingkasan(){
+  var bab = BABS[babAktif], stList = sesi[babAktif];
+  var nBenar = stList.filter(function(s){ return s.dicek && s.benar; }).length;
+  el("ringkasan-bab").textContent = bab.ikon + " " + bab.nama;
+  el("ringkasan-skor").textContent = "Benar " + nBenar + " dari " + bab.soal.length + " soal";
+  var pesan;
+  var rasio = nBenar / bab.soal.length;
+  if (rasio >= 0.99) pesan = "Luar biasa! Penguasaanmu pada sub elemen ini sangat kuat. Pertahankan dan lanjutkan ke sub elemen berikutnya. 🌟";
+  else if (rasio >= 0.66) pesan = "Bagus sekali! Sebagian besar sudah kamu kuasai. Baca lagi pembahasan soal yang belum tepat, lalu lanjutkan ke sub elemen lain. 💪";
+  else if (rasio >= 0.33) pesan = "Kemajuan yang baik! Baca pembahasan soal yang belum tepat pelan-pelan, lalu ulangi sub elemen ini ya. 🌱";
+  else pesan = "Tidak apa-apa — latihan memang tempatnya salah dan belajar. Baca pembahasan tiap soal pelan-pelan, lalu ulangi sub elemen ini. Kamu pasti bisa! 🤲";
+  el("ringkasan-pesan").textContent = pesan;
+  var tabel = el("tabel-rekap");
+  var html = "<tr><th>No</th><th>Bentuk Soal</th><th>Hasil</th></tr>";
+  bab.soal.forEach(function(s, i){
+    var st = stList[i];
+    var hasil = !st.dicek ? "⏳ Belum dicek" : (st.benar ? "✅ Benar" : "❌ Belum tepat");
+    html += "<tr><td class='c'>" + (i + 1) + "</td><td>" + TIPE_LABEL[s.tipe] + "</td><td class='c'>" + hasil + "</td></tr>";
+  });
+  tabel.innerHTML = html;
+  tampil("layar-ringkasan");
+}
+
+el("btn-cek").addEventListener("click", cekPembahasan);
+el("btn-sebelum").addEventListener("click", function(){ if (soalAktif > 0) { soalAktif--; tampilSoal(); } });
+el("btn-berikut").addEventListener("click", function(){ if (soalAktif < BABS[babAktif].soal.length - 1) { soalAktif++; tampilSoal(); } });
+el("btn-ringkasan").addEventListener("click", tampilRingkasan);
+el("btn-ganti-bab").addEventListener("click", function(){ tampil("layar-bab"); });
+el("btn-ulangi").addEventListener("click", function(){
+  delete sesi[babAktif];
+  mulaiBab(babAktif);
+});
+el("btn-bab-lain").addEventListener("click", function(){ tampil("layar-bab"); });
+
+renderDaftarBab();
+</script>
+</body>
+</html>
