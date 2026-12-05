@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan TKA Elemen Geometri — Model TKA Kelas IX | AAAMAAT KEREN</title>
+<style>
+:root{--navy:#0d2b45;--navy2:#081c30;--teal:#0e7a5f;--teald:#0a5c48;--gold:#c9a227;--paper:#fdfbf6;--ink:#24313d;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+header{background:linear-gradient(150deg,var(--navy2),var(--navy) 55%,var(--teald) 130%);color:#f4efe3;text-align:center;padding:20px 14px 16px;border-bottom:4px solid var(--gold)}
+header .eyebrow{letter-spacing:.2em;font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase}
+header h1{font-family:Georgia,serif;font-size:clamp(24px,4.5vw,38px);margin:8px 0 4px}
+header p{margin:0;font-size:clamp(13px,2.2vw,16px);color:#cfd9de}
+header .motto{margin-top:8px;font-weight:800;color:#ffe9a8;font-size:clamp(14px,2.4vw,18px)}
+main{max-width:900px;margin:0 auto;padding:18px 14px 40px}
+.kartu{background:#fff;border:1px solid rgba(13,43,69,.14);border-radius:16px;padding:22px;box-shadow:0 2px 8px rgba(13,43,69,.06)}
+.tengah{text-align:center}
+button{font-family:inherit;cursor:pointer}
+.btn{display:inline-block;border:none;border-radius:999px;padding:13px 28px;font-size:17px;font-weight:700;margin:6px;transition:transform .06s}
+.btn:active{transform:scale(.97)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-emas{background:var(--gold);color:#231a02}
+.btn-garis{background:#fff;border:2px solid var(--navy);color:var(--navy)}
+.btn:disabled{opacity:.45;cursor:default}
+.aturan{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:16px 0;text-align:left}
+.aturan div{background:rgba(14,122,95,.07);border:1px solid rgba(14,122,95,.25);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.55}
+.bab-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media (max-width:680px){.bab-grid{grid-template-columns:1fr}}
+.bab-card{border:2px solid var(--teal);border-radius:16px;padding:18px;background:#fff;text-align:left}
+.bab-card h3{margin:0 0 4px;font-size:20px;color:var(--teald)}
+.bab-card .ikon{font-size:34px}
+.bab-card p{margin:6px 0;font-size:14.5px;line-height:1.55;color:#40536a}
+.bab-card .isi{font-size:13px;font-weight:700;color:#7a6a1e;background:rgba(201,162,39,.12);border:1px dashed rgba(201,162,39,.7);border-radius:8px;padding:6px 9px;line-height:1.45}
+.bab-card .btn{margin:10px 0 0}
+.kepala-latihan{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.kepala-latihan .nama-bab{font-weight:800;font-size:18px;color:var(--navy)}
+.kepala-latihan .progres-teks{font-size:14px;font-weight:700;color:#5c6b78}
+.bar{height:12px;background:#eceff1;border-radius:999px;overflow:hidden;margin-bottom:14px}
+.bar>div{height:100%;background:var(--teal);width:0%;transition:width .3s}
+.lencana{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;background:rgba(13,43,69,.08);border:1px solid rgba(13,43,69,.25);color:var(--navy);border-radius:999px;padding:3px 12px;margin-bottom:8px}
+.soal{font-size:clamp(17px,2.4vw,20px);line-height:1.55;font-weight:600;margin:6px 0 14px}
+.gambar{text-align:center;margin:6px 0 14px}
+.gambar svg{max-width:100%;height:auto;background:#fbfcfe;border:1px solid rgba(13,43,69,.12);border-radius:12px}
+.opsi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.opsi{grid-template-columns:1fr}}
+.opsi button{border:2px solid rgba(13,43,69,.25);background:#fff;border-radius:12px;padding:14px 12px;font-size:clamp(16px,2.4vw,19px);font-weight:600;text-align:left;min-height:56px;line-height:1.4}
+.opsi button:hover:not(:disabled){border-color:var(--navy);background:rgba(13,43,69,.04)}
+.opsi button.dipilih{border-color:var(--navy);background:rgba(13,43,69,.10)}
+.opsi button.benar{background:#e3f4ec;border-color:var(--teal);color:var(--teald)}
+.opsi button.salah{background:#fbe7e3;border-color:var(--red);color:var(--red)}
+.opsi button:disabled{cursor:default}
+.nyataan{border:2px solid rgba(13,43,69,.22);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.nyataan .teks{font-size:clamp(15.5px,2.2vw,18px);font-weight:600;line-height:1.5;margin-bottom:10px}
+.nyataan.benar{border-color:var(--teal);background:#e3f4ec}
+.nyataan.salah{border-color:var(--red);background:#fbe7e3}
+.pil-baris{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pil{border:2px solid rgba(13,43,69,.3);background:#fff;border-radius:999px;padding:8px 20px;font-size:16px;font-weight:700}
+.pil:hover:not(:disabled){border-color:var(--navy)}
+.pil.dipilih{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pil:disabled{opacity:.8;cursor:default}
+.kunci-badge{font-size:13px;font-weight:800;margin-left:6px}
+.petunjuk{font-size:14px;color:#5c6b78;margin:0 0 10px;line-height:1.5}
+.aksi{text-align:center;margin-top:14px}
+.status{margin-top:14px;font-weight:800;font-size:18px;text-align:center;line-height:1.45;min-height:1.2em}
+.status.ok{color:var(--teald)} .status.no{color:var(--red)}
+.motivasi{margin-top:6px;text-align:center;font-size:16px;line-height:1.55;color:#40536a}
+.pembahasan{margin-top:14px;background:rgba(201,162,39,.10);border:1px solid rgba(201,162,39,.55);border-radius:12px;padding:14px 16px;font-size:15.5px;line-height:1.65;text-align:left}
+.pembahasan h4{margin:0 0 8px;font-size:16px;color:#7a6a1e}
+.pembahasan b{color:var(--navy)}
+.navigasi{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.skor-besar{font-size:clamp(30px,6vw,44px);font-weight:800;color:var(--teald);margin:6px 0}
+table.rekap{border-collapse:collapse;margin:14px auto;font-size:15.5px;width:100%}
+table.rekap th,table.rekap td{border:1px solid rgba(13,43,69,.25);padding:7px 10px;text-align:left}
+table.rekap th{background:rgba(13,43,69,.06);text-align:center}
+table.rekap td.c{text-align:center;font-weight:800}
+footer{text-align:center;color:#5c6b78;font-size:13px;padding:0 14px 26px;line-height:1.6}
+.sembunyi{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Matematika Kelas IX • Persiapan Tryout TKA • Elemen Geometri • Sesuai Kisi-kisi TKA MGMP Kab. Brebes • AAAMAAT KEREN</div>
+  <h1>🎯 Latihan TKA — Elemen Geometri</h1>
+  <p>Latihan model Tes Kemampuan Akademik (TKA) untuk elemen Geometri: enam sub elemen, masing-masing 3 soal. Kerjakan dulu soalnya, klik <b>Cek Pembahasan</b>, lalu baca motivasi dan pembahasannya. Berlatih untuk Tryout TKA ke-2 — Rabu, 9 Desember 2026.</p>
+  <div class="motto">“Aku Bisa Jujur Bahagia”</div>
+</header>
+<main>
+
+  <!-- ============ LAYAR PILIH BAB ============ -->
+  <section id="layar-bab">
+    <div class="kartu">
+      <h2 style="margin-top:0" class="tengah">Pilih Sub Elemen untuk Berlatih</h2>
+      <div class="aturan">
+        <div>📝 Ada <strong>6 sub elemen</strong> Geometri: Sudut &amp; Keliling Segitiga, Kesebangunan, Jaring-jaring &amp; Volume Bangun Ruang, Transformasi, Keliling Bangun Datar Gabungan, serta Luas Bangun Datar Gabungan. Tiap sub elemen berisi <strong>3 soal</strong> model TKA — total 18 soal.</div>
+        <div>🔍 Setelah menjawab, klik <strong>Cek Pembahasan</strong>: kamu langsung tahu benar atau belum tepat, mendapat kalimat motivasi, dan bisa membaca pembahasan langkah demi langkah (Diketahui – Ditanyakan – Hitungan – Kesimpulan).</div>
+        <div>🌱 Ini <strong>latihan</strong>, bukan ujian. Tidak ada token dan tidak ada timer. Salah itu bahan belajar — yang penting jujur, berani mencoba, dan siap menghadapi Tryout TKA.</div>
+      </div>
+      <div class="bab-grid" id="daftar-bab"></div>
+    </div>
+  </section>
+
+  <!-- ============ LAYAR LATIHAN ============ -->
+  <section id="layar-latihan" class="sembunyi">
+    <div class="kepala-latihan">
+      <span class="nama-bab" id="nama-bab"></span>
+      <span class="progres-teks" id="progres-teks"></span>
+    </div>
+    <div class="bar"><div id="bar-isi"></div></div>
+    <div class="kartu">
+      <span class="lencana" id="lencana-tipe"></span>
+      <div class="soal" id="teks-soal"></div>
+      <div class="gambar sembunyi" id="wadah-gambar"></div>
+      <p class="petunjuk sembunyi" id="petunjuk"></p>
+      <div id="wadah-jawaban"></div>
+      <div class="aksi">
+        <button class="btn btn-emas" id="btn-cek">🔍 Cek Pembahasan</button>
+      </div>
+      <div class="status" id="status"></div>
+      <div class="motivasi" id="motivasi"></div>
+      <div class="pembahasan sembunyi" id="pembahasan"></div>
+      <div class="navigasi">
+        <button class="btn btn-garis" id="btn-sebelum">← Sebelumnya</button>
+        <button class="btn btn-teal" id="btn-berikut">Berikutnya →</button>
+        <button class="btn btn-emas sembunyi" id="btn-ringkasan">🏁 Lihat Ringkasan</button>
+      </div>
+    </div>
+    <p class="tengah" style="margin-top:14px"><button class="btn btn-garis" id="btn-ganti-bab">↩ Kembali ke Daftar Sub Elemen</button></p>
+  </section>
+
+  <!-- ============ LAYAR RINGKASAN ============ -->
+  <section id="layar-ringkasan" class="sembunyi">
+    <div class="kartu tengah">
+      <h2 style="margin-top:0">🏁 Ringkasan Latihan</h2>
+      <p id="ringkasan-bab" style="font-weight:700;color:#40536a"></p>
+      <div class="skor-besar" id="ringkasan-skor"></div>
+      <p id="ringkasan-pesan" style="font-size:16px;line-height:1.6"></p>
+      <table class="rekap" id="tabel-rekap"></table>
+      <button class="btn btn-teal" id="btn-ulangi">🔁 Ulangi Sub Elemen Ini</button>
+      <button class="btn btn-garis" id="btn-bab-lain">📚 Pilih Sub Elemen Lain</button>
+    </div>
+  </section>
+
+</main>
+<footer>
+  Latihan TKA Elemen Geometri — Matematika Kelas IX • Disusun mengikuti Kisi-kisi TKA MGMP Matematika Kabupaten Brebes<br>
+  Rumah Belajar Mandiri AAAMAAT KEREN • SMP Negeri 1 Bantarkawung • Guru: Drs. Paiyo
+</footer>
+
+<script>
+"use strict";
+/* ================= DATA SOAL ================= */
+var MOTIV_BENAR = [
+  "Masya Allah, tepat sekali! Kejujuranmu dalam mencoba membuahkan hasil. 🌟",
+  "Betul! Kamu berpikir selangkah demi selangkah — itulah cara juara. 💪",
+  "Tepat! Pertahankan cara berpikirmu yang runtut ini ya.",
+  "Alhamdulillah, benar! Semakin sering berlatih, semakin tajam nalarmu.",
+  "Hebat! Jawabanmu menunjukkan kamu paham konsepnya, bukan sekadar menebak. 🎉"
+];
+var MOTIV_SALAH = [
+  "Belum tepat, tidak apa-apa — salah itu bahan belajar. Baca pembahasannya pelan-pelan ya. 🌱",
+  "Tidak apa-apa, yang penting kamu berani mencoba dengan jujur. Yuk, pahami pembahasannya.",
+  "Hampir! Perhatikan langkah yang terlewat pada pembahasan berikut ini.",
+  "Belum beruntung kali ini — justru dari kesalahan kita tahu bagian mana yang perlu diperkuat.",
+  "Tidak masalah! Setiap soal yang dibahas membuatmu selangkah lebih siap menghadapi Tryout TKA."
+];
+
+var BABS = [{"id": "sudut-keliling-segitiga", "ikon": "📐", "nama": "Sub 1 • Sudut & Keliling Segitiga", "isi": "3 soal: 2 Pilihan Ganda • 1 Benar/Salah", "deskripsi": "Besar sudut dalam segitiga dengan hubungan antar sudut, serta keliling lahan berbentuk segitiga.", "soal": [{"tipe": "pg", "level": "L2", "soal": "Pada segitiga ABC, besar sudut A = (2x + 20)°, sudut B = (x + 30)°, dan sudut C = (3x + 10)°. Besar sudut C adalah …", "opsi": ["60°", "70°", "80°", "90°"], "kunci": 1, "bahas": "<b>Diketahui:</b> sudut A = (2x + 20)°, sudut B = (x + 30)°, sudut C = (3x + 10)°.<br><b>Ditanyakan:</b> besar sudut C.<br><b>Konsep:</b> jumlah ketiga sudut segitiga adalah 180°.<br><b>Hitungan:</b> (2x + 20) + (x + 30) + (3x + 10) = 180 → 6x + 60 = 180 → 6x = 120 → x = 20. Maka sudut C = 3x + 10 = 3(20) + 10 = 70°.<br><b>Kesimpulan:</b> besar sudut C adalah <b>70°</b>."}, {"tipe": "pg", "level": "L2", "soal": "Sebuah taman berbentuk segitiga dengan panjang sisi-sisinya 12 m, 16 m, dan 20 m. Di sekeliling taman dipasang pagar seharga Rp25.000,00 per meter. Biaya pagar seluruhnya adalah …", "opsi": ["Rp1.000.000,00", "Rp1.200.000,00", "Rp1.400.000,00", "Rp1.600.000,00"], "kunci": 1, "bahas": "<b>Diketahui:</b> sisi-sisi taman 12 m, 16 m, dan 20 m; harga pagar Rp25.000,00 per meter.<br><b>Ditanyakan:</b> biaya pagar seluruhnya.<br><b>Konsep:</b> panjang pagar = keliling segitiga = jumlah ketiga sisinya.<br><b>Hitungan:</b> keliling = 12 + 16 + 20 = 48 m. Biaya = 48 × 25.000 = Rp1.200.000,00.<br><b>Kesimpulan:</b> biaya pagar seluruhnya adalah <b>Rp1.200.000,00</b>."}, {"tipe": "bs", "level": "L2", "soal": "Tentukan Benar atau Salah untuk setiap pernyataan tentang sudut segitiga berikut.", "pernyataan": [{"t": "Jumlah ketiga sudut dalam sebuah segitiga adalah 180°", "k": true}, {"t": "Segitiga dengan besar sudut 90°, 60°, dan 30° adalah segitiga siku-siku", "k": true}, {"t": "Segitiga sama sisi mempunyai ketiga sudutnya masing-masing 70°", "k": false}], "bahas": "<b>Pernyataan 1 — BENAR.</b> Jumlah ketiga sudut segitiga selalu 180°.<br><b>Pernyataan 2 — BENAR.</b> Segitiga yang mempunyai satu sudut 90° disebut segitiga siku-siku (90° + 60° + 30° = 180° ✓).<br><b>Pernyataan 3 — SALAH.</b> Segitiga sama sisi mempunyai ketiga sudut sama besar: 180° : 3 = 60°, bukan 70°.<br><b>Kesimpulan:</b> kuncinya adalah <b>Benar – Benar – Salah</b>."}]}, {"id": "kesebangunan", "ikon": "🧩", "nama": "Sub 2 • Kesebangunan", "isi": "3 soal: 2 Pilihan Ganda • 1 Pilihan Ganda Kompleks", "deskripsi": "Mengidentifikasi pasangan bangun yang sebangun dan menerapkan perbandingan sisi-sisi yang bersesuaian.", "soal": [{"tipe": "pg", "level": "L2", "soal": "Segitiga PQR sebangun dengan segitiga XYZ. Panjang sisi-sisi segitiga PQR adalah 6 cm, 8 cm, dan 10 cm. Jika sisi terpendek segitiga XYZ adalah 9 cm, panjang sisi terpanjang segitiga XYZ adalah …", "opsi": ["12 cm", "14 cm", "15 cm", "18 cm"], "kunci": 2, "bahas": "<b>Diketahui:</b> segitiga PQR sebangun dengan XYZ; sisi PQR 6 cm, 8 cm, 10 cm; sisi terpendek XYZ 9 cm.<br><b>Ditanyakan:</b> sisi terpanjang XYZ.<br><b>Konsep:</b> pada bangun sebangun, perbandingan sisi-sisi yang bersesuaian sama.<br><b>Hitungan:</b> skala = 9 : 6 = 1,5. Sisi terpanjang XYZ = 10 × 1,5 = 15 cm.<br><b>Kesimpulan:</b> panjang sisi terpanjang segitiga XYZ adalah <b>15 cm</b>."}, {"tipe": "pg", "level": "L2", "soal": "Sebuah foto berukuran 4 cm × 6 cm diperbesar sehingga sebangun dengan foto aslinya. Jika lebar foto hasil perbesaran 9 cm, panjang foto hasil perbesaran adalah …", "opsi": ["12 cm", "13 cm", "13,5 cm", "15 cm"], "kunci": 2, "bahas": "<b>Diketahui:</b> foto asli 4 cm × 6 cm; lebar hasil perbesaran 9 cm; hasil perbesaran sebangun dengan aslinya.<br><b>Ditanyakan:</b> panjang hasil perbesaran.<br><b>Konsep:</b> perbandingan sisi yang bersesuaian pada bangun sebangun sama.<br><b>Hitungan:</b> skala = 9 : 4 = 2,25. Panjang baru = 6 × 2,25 = 13,5 cm.<br><b>Kesimpulan:</b> panjang foto hasil perbesaran adalah <b>13,5 cm</b>."}, {"tipe": "mcma", "level": "L2", "soal": "Pilih SEMUA pernyataan yang BENAR tentang kesebangunan berikut.", "pernyataan": [{"t": "Dua persegi selalu sebangun", "k": true}, {"t": "Dua segitiga sama sisi selalu sebangun", "k": true}, {"t": "Dua persegi panjang berukuran 4 cm × 6 cm dan 6 cm × 9 cm sebangun", "k": true}, {"t": "Dua lingkaran dengan jari-jari berbeda tidak sebangun", "k": false}], "bahas": "<b>Pernyataan 1 — BENAR.</b> Semua persegi mempunyai sudut 90° dan perbandingan sisi 1 : 1 : 1 : 1, jadi selalu sebangun.<br><b>Pernyataan 2 — BENAR.</b> Segitiga sama sisi selalu bersudut 60°, 60°, 60°, jadi selalu sebangun.<br><b>Pernyataan 3 — BENAR.</b> Perbandingan sisi yang bersesuaian: 4 : 6 = 2 : 3 dan 6 : 9 = 2 : 3. Perbandingannya sama, jadi sebangun.<br><b>Pernyataan 4 — SALAH.</b> Semua lingkaran sebangun, berapa pun jari-jarinya, karena perbandingan keliling dan diameternya selalu sama.<br><b>Kesimpulan:</b> pernyataan yang benar adalah <b>1, 2, dan 3</b>."}]}, {"id": "jaring-volume", "ikon": "📦", "nama": "Sub 3 • Jaring-jaring & Volume Bangun Ruang", "isi": "3 soal: 2 Pilihan Ganda • 1 Benar/Salah", "deskripsi": "Jaring-jaring prisma dan kubus, serta volume limas dan prisma.", "soal": [{"tipe": "pg", "level": "L1", "soal": "Jaring-jaring sebuah prisma tegak segitiga terdiri atas …", "opsi": ["2 segitiga dan 3 persegi panjang", "3 segitiga dan 2 persegi panjang", "2 segitiga dan 2 persegi panjang", "1 segitiga dan 3 persegi panjang"], "kunci": 0, "bahas": "<b>Diketahui:</b> prisma tegak segitiga.<br><b>Ditanyakan:</b> susunan jaring-jaringnya.<br><b>Konsep:</b> prisma tegak segitiga mempunyai 2 sisi alas berbentuk segitiga dan 3 sisi tegak berbentuk persegi panjang.<br><b>Kesimpulan:</b> jaring-jaringnya terdiri atas <b>2 segitiga dan 3 persegi panjang</b>."}, {"tipe": "pg", "level": "L3", "soal": "Sebuah limas mempunyai alas berbentuk persegi dengan sisi 12 cm dan tinggi limas 10 cm. Volume limas tersebut adalah …", "opsi": ["420 cm³", "480 cm³", "720 cm³", "1.440 cm³"], "kunci": 1, "bahas": "<b>Diketahui:</b> alas limas persegi 12 cm × 12 cm; tinggi limas 10 cm.<br><b>Ditanyakan:</b> volume limas.<br><b>Rumus:</b> volume limas = 1/3 × luas alas × tinggi.<br><b>Hitungan:</b> luas alas = 12 × 12 = 144 cm². Volume = 1/3 × 144 × 10 = 48 × 10 = 480 cm³.<br><b>Kesimpulan:</b> volume limas tersebut adalah <b>480 cm³</b>."}, {"tipe": "bs", "level": "L2", "soal": "Tentukan Benar atau Salah untuk setiap pernyataan tentang jaring-jaring dan volume bangun ruang berikut.", "pernyataan": [{"t": "Jaring-jaring kubus terdiri atas 6 persegi yang kongruen", "k": true}, {"t": "Volume prisma = luas alas × tinggi prisma", "k": true}, {"t": "Volume limas sama dengan volume prisma yang alas dan tingginya sama", "k": false}], "bahas": "<b>Pernyataan 1 — BENAR.</b> Kubus mempunyai 6 sisi berbentuk persegi yang sama besar (kongruen).<br><b>Pernyataan 2 — BENAR.</b> Volume prisma = luas alas × tinggi prisma.<br><b>Pernyataan 3 — SALAH.</b> Volume limas = 1/3 × volume prisma yang alas dan tingginya sama, jadi tidak sama besar.<br><b>Kesimpulan:</b> kuncinya adalah <b>Benar – Benar – Salah</b>."}]}, {"id": "transformasi", "ikon": "🔄", "nama": "Sub 4 • Transformasi", "isi": "3 soal: 2 Pilihan Ganda • 1 Pilihan Ganda Kompleks", "deskripsi": "Refleksi, translasi, rotasi, dan dilatasi pada bidang koordinat Kartesius.", "soal": [{"tipe": "pg", "level": "L2", "soal": "Titik A(2, 3) direfleksikan (dicerminkan) terhadap sumbu X. Bayangan titik A adalah …", "opsi": ["A′(2, −3)", "A′(−2, 3)", "A′(−2, −3)", "A′(3, 2)"], "kunci": 0, "bahas": "<b>Diketahui:</b> titik A(2, 3) dicerminkan terhadap sumbu X.<br><b>Ditanyakan:</b> bayangan titik A.<br><b>Konsep:</b> refleksi terhadap sumbu X mengubah (x, y) menjadi (x, −y): absis tetap, ordinat berubah tanda.<br><b>Hitungan:</b> (2, 3) → (2, −3).<br><b>Kesimpulan:</b> bayangannya adalah <b>A′(2, −3)</b>."}, {"tipe": "pg", "level": "L2", "soal": "Titik B(4, −1) ditranslasikan oleh T(3, 5). Bayangan titik B adalah …", "opsi": ["B′(1, 4)", "B′(7, −6)", "B′(7, 4)", "B′(4, 4)"], "kunci": 2, "bahas": "<b>Diketahui:</b> titik B(4, −1) ditranslasikan oleh T(3, 5).<br><b>Ditanyakan:</b> bayangan titik B.<br><b>Konsep:</b> translasi T(a, b) mengubah (x, y) menjadi (x + a, y + b).<br><b>Hitungan:</b> (4 + 3, −1 + 5) = (7, 4).<br><b>Kesimpulan:</b> bayangannya adalah <b>B′(7, 4)</b>."}, {"tipe": "mcma", "level": "L2", "soal": "Pilih SEMUA pernyataan yang BENAR tentang transformasi berikut.", "pernyataan": [{"t": "Refleksi terhadap sumbu Y mengubah titik (x, y) menjadi (−x, y)", "k": true}, {"t": "Rotasi 90° berlawanan arah jarum jam dengan pusat O mengubah titik (x, y) menjadi (−y, x)", "k": true}, {"t": "Dilatasi dengan faktor skala 2 memperbesar jarak titik ke pusat dilatasi menjadi 2 kali", "k": true}, {"t": "Translasi mengubah bentuk dan ukuran bangun", "k": false}], "bahas": "<b>Pernyataan 1 — BENAR.</b> Cermin terhadap sumbu Y: absis berubah tanda, ordinat tetap → (x, y) menjadi (−x, y).<br><b>Pernyataan 2 — BENAR.</b> Rotasi 90° berlawanan arah jarum jam berpusat di O: (x, y) menjadi (−y, x).<br><b>Pernyataan 3 — BENAR.</b> Dilatasi dengan faktor skala k mengalikan jarak titik ke pusat dilatasi dengan k; untuk k = 2, jaraknya menjadi 2 kali.<br><b>Pernyataan 4 — SALAH.</b> Translasi hanya menggeser bangun; bentuk dan ukurannya tetap (kongruen).<br><b>Kesimpulan:</b> pernyataan yang benar adalah <b>1, 2, dan 3</b>."}]}, {"id": "keliling-gabungan", "ikon": "⭕", "nama": "Sub 5 • Keliling Bangun Datar Gabungan", "isi": "3 soal: 2 Pilihan Ganda • 1 Benar/Salah", "deskripsi": "Keliling gabungan persegi panjang dengan setengah lingkaran, serta keliling lingkaran.", "soal": [{"tipe": "pg", "level": "L2", "soal": "Sebuah bangun gabungan terdiri atas persegi panjang berukuran 20 m × 14 m dan setengah lingkaran berdiameter 14 m yang menempel pada salah satu sisi lebarnya (π = 22/7). Keliling bangun gabungan tersebut adalah …", "opsi": ["70 m", "76 m", "82 m", "90 m"], "kunci": 1, "bahas": "<b>Diketahui:</b> persegi panjang 20 m × 14 m; setengah lingkaran berdiameter 14 m menempel pada sisi lebar 14 m; π = 22/7.<br><b>Ditanyakan:</b> keliling bangun gabungan.<br><b>Konsep:</b> keliling gabungan hanya menghitung sisi luar; sisi yang menempel (diameter) tidak dihitung.<br><b>Hitungan:</b> sisi luar persegi panjang = 20 + 14 + 20 = 54 m. Busur setengah lingkaran = 1/2 × π × d = 1/2 × 22/7 × 14 = 22 m. Keliling = 54 + 22 = 76 m.<br><b>Kesimpulan:</b> keliling bangun gabungan tersebut adalah <b>76 m</b>."}, {"tipe": "pg", "level": "L2", "soal": "Sebuah bangun gabungan terdiri atas persegi dengan sisi 12 cm dan setengah lingkaran berdiameter 12 cm yang menempel pada salah satu sisinya (π = 3,14). Keliling bangun gabungan tersebut adalah …", "opsi": ["54,84 cm", "48,84 cm", "60,84 cm", "36 cm"], "kunci": 0, "bahas": "<b>Diketahui:</b> persegi sisi 12 cm; setengah lingkaran berdiameter 12 cm menempel pada satu sisi; π = 3,14.<br><b>Ditanyakan:</b> keliling bangun gabungan.<br><b>Konsep:</b> keliling gabungan hanya menghitung sisi luar; sisi yang menempel tidak dihitung.<br><b>Hitungan:</b> sisi luar persegi = 12 + 12 + 12 = 36 cm. Busur setengah lingkaran = 1/2 × π × d = 1/2 × 3,14 × 12 = 18,84 cm. Keliling = 36 + 18,84 = 54,84 cm.<br><b>Kesimpulan:</b> keliling bangun gabungan tersebut adalah <b>54,84 cm</b>."}, {"tipe": "bs", "level": "L2", "soal": "Tentukan Benar atau Salah untuk setiap pernyataan tentang keliling berikut.", "pernyataan": [{"t": "Keliling lingkaran yang berdiameter 14 cm (π = 22/7) adalah 44 cm", "k": true}, {"t": "Keliling bangun gabungan dihitung dari seluruh sisi luar bangun itu", "k": true}, {"t": "Sisi yang menempel di antara dua bangun gabungan ikut dihitung dalam keliling luar", "k": false}], "bahas": "<b>Pernyataan 1 — BENAR.</b> Keliling lingkaran = π × d = 22/7 × 14 = 44 cm.<br><b>Pernyataan 2 — BENAR.</b> Keliling adalah panjang seluruh sisi luar bangun.<br><b>Pernyataan 3 — SALAH.</b> Sisi yang menempel berada di dalam bangun gabungan, sehingga tidak termasuk keliling luar.<br><b>Kesimpulan:</b> kuncinya adalah <b>Benar – Benar – Salah</b>."}]}, {"id": "luas-gabungan", "ikon": "🟧", "nama": "Sub 6 • Luas Bangun Datar Gabungan", "isi": "3 soal: 2 Pilihan Ganda • 1 Pilihan Ganda Kompleks", "deskripsi": "Luas gabungan persegi panjang dengan setengah dan seperempat lingkaran.", "soal": [{"tipe": "pg", "level": "L2", "soal": "Sebuah bangun gabungan terdiri atas persegi panjang berukuran 20 cm × 14 cm dan setengah lingkaran berdiameter 14 cm yang menempel pada salah satu sisi lebarnya (π = 22/7). Luas bangun gabungan tersebut adalah …", "opsi": ["357 cm²", "280 cm²", "434 cm²", "301 cm²"], "kunci": 0, "bahas": "<b>Diketahui:</b> persegi panjang 20 cm × 14 cm; setengah lingkaran berdiameter 14 cm (jari-jari 7 cm); π = 22/7.<br><b>Ditanyakan:</b> luas bangun gabungan.<br><b>Konsep:</b> luas gabungan = jumlah luas tiap bangun penyusunnya.<br><b>Hitungan:</b> luas persegi panjang = 20 × 14 = 280 cm². Luas setengah lingkaran = 1/2 × π × r² = 1/2 × 22/7 × 7 × 7 = 77 cm². Luas gabungan = 280 + 77 = 357 cm².<br><b>Kesimpulan:</b> luas bangun gabungan tersebut adalah <b>357 cm²</b>."}, {"tipe": "pg", "level": "L2", "soal": "Sebuah bangun gabungan terdiri atas dua persegi panjang, yaitu berukuran 10 cm × 6 cm dan 8 cm × 4 cm. Luas bangun gabungan tersebut adalah …", "opsi": ["88 cm²", "92 cm²", "96 cm²", "100 cm²"], "kunci": 1, "bahas": "<b>Diketahui:</b> persegi panjang pertama 10 cm × 6 cm; persegi panjang kedua 8 cm × 4 cm.<br><b>Ditanyakan:</b> luas bangun gabungan.<br><b>Konsep:</b> luas gabungan = jumlah luas tiap bangun penyusunnya.<br><b>Hitungan:</b> luas pertama = 10 × 6 = 60 cm². Luas kedua = 8 × 4 = 32 cm². Luas gabungan = 60 + 32 = 92 cm².<br><b>Kesimpulan:</b> luas bangun gabungan tersebut adalah <b>92 cm²</b>."}, {"tipe": "mcma", "level": "L2", "soal": "Pilih SEMUA pernyataan yang BENAR tentang luas bangun datar berikut.", "pernyataan": [{"t": "Luas setengah lingkaran yang berjari-jari 7 cm (π = 22/7) adalah 77 cm²", "k": true}, {"t": "Luas bangun gabungan sama dengan jumlah luas tiap-tiap bangun penyusunnya", "k": true}, {"t": "Luas seperempat lingkaran yang berjari-jari 14 cm (π = 22/7) adalah 154 cm²", "k": true}, {"t": "Luas persegi panjang berukuran 12 cm × 8 cm adalah 86 cm²", "k": false}], "bahas": "<b>Pernyataan 1 — BENAR.</b> Luas setengah lingkaran = 1/2 × 22/7 × 7 × 7 = 77 cm².<br><b>Pernyataan 2 — BENAR.</b> Luas gabungan memang dijumlahkan dari luas tiap bangun penyusunnya.<br><b>Pernyataan 3 — BENAR.</b> Luas seperempat lingkaran = 1/4 × 22/7 × 14 × 14 = 154 cm².<br><b>Pernyataan 4 — SALAH.</b> Luas persegi panjang = 12 × 8 = 96 cm², bukan 86 cm².<br><b>Kesimpulan:</b> pernyataan yang benar adalah <b>1, 2, dan 3</b>."}]}];
+/* ================= LOGIKA APLIKASI ================= */
+var TIPE_LABEL = { pg:"Pilihan Ganda", bs:"Benar / Salah", mcma:"Pilihan Ganda Kompleks" };
+var babAktif = -1, soalAktif = 0;
+var sesi = {}; // sesi[babIdx] = array state per soal
+
+function el(id){ return document.getElementById(id); }
+function buatState(soal){
+  var s = { dicek:false, benar:false, tepat:0 };
+  if (soal.tipe === "pg") s.pil = null;
+  if (soal.tipe === "bs") s.pil = [null, null, null];
+  if (soal.tipe === "mcma") s.pil = [false, false, false, false];
+  return s;
+}
+function pastikanSesi(){
+  if (!sesi[babAktif]) {
+    sesi[babAktif] = BABS[babAktif].soal.map(buatState);
+  }
+}
+function tampil(id){
+  ["layar-bab","layar-latihan","layar-ringkasan"].forEach(function(x){
+    el(x).classList.toggle("sembunyi", x !== id);
+  });
+  window.scrollTo(0, 0);
+}
+
+function renderDaftarBab(){
+  var wadah = el("daftar-bab");
+  wadah.innerHTML = "";
+  BABS.forEach(function(bab, i){
+    var div = document.createElement("div");
+    div.className = "bab-card";
+    div.innerHTML = "<div class='ikon'>" + bab.ikon + "</div><h3>" + bab.nama + "</h3>" +
+      "<div class='isi'>" + bab.isi + "</div>" +
+      "<p>" + bab.deskripsi + "</p>" +
+      "<button class='btn btn-teal'>Mulai Latihan →</button>";
+    div.querySelector("button").addEventListener("click", function(){ mulaiBab(i); });
+    wadah.appendChild(div);
+  });
+}
+
+function mulaiBab(i){
+  babAktif = i; soalAktif = 0;
+  pastikanSesi();
+  tampil("layar-latihan");
+  tampilSoal();
+}
+
+function tampilSoal(){
+  var bab = BABS[babAktif], soal = bab.soal[soalAktif], st = sesi[babAktif][soalAktif];
+  el("nama-bab").textContent = bab.ikon + " " + bab.nama;
+  var nCek = sesi[babAktif].filter(function(s){ return s.dicek; }).length;
+  el("progres-teks").textContent = "Soal " + (soalAktif + 1) + " dari " + BABS[babAktif].soal.length + " • Sudah dicek: " + nCek;
+  el("bar-isi").style.width = ((soalAktif + 1) * 10) + "%";
+  el("lencana-tipe").textContent = TIPE_LABEL[soal.tipe] + " • Soal " + (soalAktif + 1);
+  el("teks-soal").innerHTML = soal.soal;
+  var wg = el("wadah-gambar");
+  if (soal.svg) { wg.innerHTML = soal.svg; wg.classList.remove("sembunyi"); }
+  else { wg.innerHTML = ""; wg.classList.add("sembunyi"); }
+  var pet = el("petunjuk");
+  if (soal.tipe === "bs") { pet.textContent = "Untuk setiap pernyataan, pilih Benar atau Salah."; pet.classList.remove("sembunyi"); }
+  else if (soal.tipe === "mcma") { pet.textContent = "Pilih SEMUA pernyataan yang menurutmu benar (boleh lebih dari satu), lalu klik Cek Pembahasan."; pet.classList.remove("sembunyi"); }
+  else { pet.classList.add("sembunyi"); }
+  renderJawaban(soal, st);
+  // status & pembahasan
+  var status = el("status"), motivasi = el("motivasi"), bahas = el("pembahasan");
+  if (st.dicek) {
+    status.textContent = st.pesanStatus;
+    status.className = "status " + (st.benar ? "ok" : "no");
+    motivasi.textContent = st.pesanMotivasi;
+    bahas.innerHTML = "<h4>📖 Pembahasan</h4>" + soal.bahas;
+    bahas.classList.remove("sembunyi");
+    el("btn-cek").classList.add("sembunyi");
+  } else {
+    status.textContent = ""; status.className = "status";
+    motivasi.textContent = "";
+    bahas.classList.add("sembunyi");
+    el("btn-cek").classList.remove("sembunyi");
+  }
+  el("btn-sebelum").disabled = (soalAktif === 0);
+  el("btn-berikut").classList.toggle("sembunyi", soalAktif === 9);
+  el("btn-ringkasan").classList.toggle("sembunyi", soalAktif !== BABS[babAktif].soal.length - 1);
+}
+
+function renderJawaban(soal, st){
+  var wadah = el("wadah-jawaban");
+  wadah.innerHTML = "";
+  if (soal.tipe === "pg") {
+    var grid = document.createElement("div"); grid.className = "opsi";
+    soal.opsi.forEach(function(op, i){
+      var b = document.createElement("button");
+      b.innerHTML = "<b>" + "ABCD"[i] + ".</b> " + op;
+      if (st.pil === i) b.classList.add("dipilih");
+      if (st.dicek) {
+        b.disabled = true;
+        if (i === soal.kunci) b.classList.add("benar");
+        else if (st.pil === i) b.classList.add("salah");
+      } else {
+        b.addEventListener("click", function(){ st.pil = i; renderJawaban(soal, st); });
+      }
+      grid.appendChild(b);
+    });
+    wadah.appendChild(grid);
+  } else if (soal.tipe === "bs") {
+    soal.pernyataan.forEach(function(p, j){
+      var div = document.createElement("div");
+      div.className = "nyataan";
+      if (st.dicek) div.classList.add(st.pil[j] === p.k ? "benar" : "salah");
+      var teks = document.createElement("div"); teks.className = "teks";
+      teks.innerHTML = (j + 1) + ". " + p.t;
+      div.appendChild(teks);
+      var baris = document.createElement("div"); baris.className = "pil-baris";
+      [true, false].forEach(function(v){
+        var b = document.createElement("button");
+        b.className = "pil" + (st.pil[j] === v ? " dipilih" : "");
+        b.textContent = v ? "Benar" : "Salah";
+        if (st.dicek) { b.disabled = true; }
+        else b.addEventListener("click", function(){ st.pil[j] = v; renderJawaban(soal, st); });
+        baris.appendChild(b);
+      });
+      if (st.dicek) {
+        var badge = document.createElement("span"); badge.className = "kunci-badge";
+        badge.textContent = "Kunci: " + (p.k ? "Benar" : "Salah");
+        baris.appendChild(badge);
+      }
+      div.appendChild(baris);
+      wadah.appendChild(div);
+    });
+  } else { // mcma
+    soal.pernyataan.forEach(function(p, j){
+      var div = document.createElement("div");
+      div.className = "nyataan";
+      if (st.dicek) div.classList.add(st.pil[j] === p.k ? "benar" : "salah");
+      var teks = document.createElement("div"); teks.className = "teks";
+      teks.innerHTML = (j + 1) + ". " + p.t;
+      div.appendChild(teks);
+      var baris = document.createElement("div"); baris.className = "pil-baris";
+      var b = document.createElement("button");
+      b.className = "pil" + (st.pil[j] ? " dipilih" : "");
+      b.textContent = st.pil[j] ? "☑ Dipilih sebagai benar" : "☐ Pilih pernyataan ini";
+      if (st.dicek) { b.disabled = true; }
+      else b.addEventListener("click", function(){ st.pil[j] = !st.pil[j]; renderJawaban(soal, st); });
+      baris.appendChild(b);
+      if (st.dicek) {
+        var badge = document.createElement("span"); badge.className = "kunci-badge";
+        badge.textContent = "Kunci: pernyataan ini " + (p.k ? "BENAR" : "SALAH");
+        baris.appendChild(badge);
+      }
+      div.appendChild(baris);
+      wadah.appendChild(div);
+    });
+  }
+}
+
+function cekPembahasan(){
+  var soal = BABS[babAktif].soal[soalAktif], st = sesi[babAktif][soalAktif];
+  var status = el("status");
+  // validasi isian
+  if (soal.tipe === "pg" && st.pil === null) {
+    status.textContent = "Pilih dulu salah satu jawaban ya, baru klik Cek Pembahasan. 🙂";
+    status.className = "status"; status.style.color = "#b07d10";
+    return;
+  }
+  if (soal.tipe === "bs" && st.pil.some(function(v){ return v === null; })) {
+    status.textContent = "Tentukan dulu Benar/Salah untuk SEMUA pernyataan ya. 🙂";
+    status.className = "status"; status.style.color = "#b07d10";
+    return;
+  }
+  if (soal.tipe === "mcma" && !st.pil.some(Boolean)) {
+    status.textContent = "Pilih dulu minimal satu pernyataan yang menurutmu benar ya. 🙂";
+    status.className = "status"; status.style.color = "#b07d10";
+    return;
+  }
+  status.style.color = "";
+  st.dicek = true;
+  if (soal.tipe === "pg") {
+    st.benar = (st.pil === soal.kunci);
+    st.tepat = st.benar ? 1 : 0;
+    st.pesanStatus = st.benar ? "✅ Benar!" : "❌ Belum tepat.";
+  } else {
+    var tepat = 0;
+    soal.pernyataan.forEach(function(p, j){ if (st.pil[j] === p.k) tepat++; });
+    st.tepat = tepat;
+    st.benar = (tepat === soal.pernyataan.length);
+    st.pesanStatus = st.benar ? "✅ Benar semua!" :
+      "Belum tepat sepenuhnya — " + tepat + " dari " + soal.pernyataan.length + " pernyataanmu tepat.";
+  }
+  var idx = (babAktif * 3 + soalAktif) % 5;
+  st.pesanMotivasi = st.benar ? MOTIV_BENAR[idx] : MOTIV_SALAH[idx];
+  tampilSoal();
+}
+
+function tampilRingkasan(){
+  var bab = BABS[babAktif], stList = sesi[babAktif];
+  var nBenar = stList.filter(function(s){ return s.dicek && s.benar; }).length;
+  el("ringkasan-bab").textContent = bab.ikon + " " + bab.nama;
+  el("ringkasan-skor").textContent = "Benar " + nBenar + " dari " + bab.soal.length + " soal";
+  var pesan;
+  var rasio = nBenar / bab.soal.length;
+  if (rasio >= 0.99) pesan = "Luar biasa! Penguasaanmu pada sub elemen ini sangat kuat. Pertahankan dan lanjutkan ke sub elemen berikutnya. 🌟";
+  else if (rasio >= 0.66) pesan = "Bagus sekali! Sebagian besar sudah kamu kuasai. Baca lagi pembahasan soal yang belum tepat, lalu lanjutkan ke sub elemen lain. 💪";
+  else if (rasio >= 0.33) pesan = "Kemajuan yang baik! Baca pembahasan soal yang belum tepat pelan-pelan, lalu ulangi sub elemen ini ya. 🌱";
+  else pesan = "Tidak apa-apa — latihan memang tempatnya salah dan belajar. Baca pembahasan tiap soal pelan-pelan, lalu ulangi sub elemen ini. Kamu pasti bisa! 🤲";
+  el("ringkasan-pesan").textContent = pesan;
+  var tabel = el("tabel-rekap");
+  var html = "<tr><th>No</th><th>Bentuk Soal</th><th>Hasil</th></tr>";
+  bab.soal.forEach(function(s, i){
+    var st = stList[i];
+    var hasil = !st.dicek ? "⏳ Belum dicek" : (st.benar ? "✅ Benar" : "❌ Belum tepat");
+    html += "<tr><td class='c'>" + (i + 1) + "</td><td>" + TIPE_LABEL[s.tipe] + "</td><td class='c'>" + hasil + "</td></tr>";
+  });
+  tabel.innerHTML = html;
+  tampil("layar-ringkasan");
+}
+
+el("btn-cek").addEventListener("click", cekPembahasan);
+el("btn-sebelum").addEventListener("click", function(){ if (soalAktif > 0) { soalAktif--; tampilSoal(); } });
+el("btn-berikut").addEventListener("click", function(){ if (soalAktif < BABS[babAktif].soal.length - 1) { soalAktif++; tampilSoal(); } });
+el("btn-ringkasan").addEventListener("click", tampilRingkasan);
+el("btn-ganti-bab").addEventListener("click", function(){ tampil("layar-bab"); });
+el("btn-ulangi").addEventListener("click", function(){
+  delete sesi[babAktif];
+  mulaiBab(babAktif);
+});
+el("btn-bab-lain").addEventListener("click", function(){ tampil("layar-bab"); });
+
+renderDaftarBab();
+</script>
+</body>
+</html>

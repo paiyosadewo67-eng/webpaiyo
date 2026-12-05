@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan TKA Elemen Data & Peluang — Model TKA Kelas IX | AAAMAAT KEREN</title>
+<style>
+:root{--navy:#0d2b45;--navy2:#081c30;--teal:#0e7a5f;--teald:#0a5c48;--gold:#c9a227;--paper:#fdfbf6;--ink:#24313d;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+header{background:linear-gradient(150deg,var(--navy2),var(--navy) 55%,var(--teald) 130%);color:#f4efe3;text-align:center;padding:20px 14px 16px;border-bottom:4px solid var(--gold)}
+header .eyebrow{letter-spacing:.2em;font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase}
+header h1{font-family:Georgia,serif;font-size:clamp(24px,4.5vw,38px);margin:8px 0 4px}
+header p{margin:0;font-size:clamp(13px,2.2vw,16px);color:#cfd9de}
+header .motto{margin-top:8px;font-weight:800;color:#ffe9a8;font-size:clamp(14px,2.4vw,18px)}
+main{max-width:900px;margin:0 auto;padding:18px 14px 40px}
+.kartu{background:#fff;border:1px solid rgba(13,43,69,.14);border-radius:16px;padding:22px;box-shadow:0 2px 8px rgba(13,43,69,.06)}
+.tengah{text-align:center}
+button{font-family:inherit;cursor:pointer}
+.btn{display:inline-block;border:none;border-radius:999px;padding:13px 28px;font-size:17px;font-weight:700;margin:6px;transition:transform .06s}
+.btn:active{transform:scale(.97)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-emas{background:var(--gold);color:#231a02}
+.btn-garis{background:#fff;border:2px solid var(--navy);color:var(--navy)}
+.btn:disabled{opacity:.45;cursor:default}
+.aturan{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:16px 0;text-align:left}
+.aturan div{background:rgba(14,122,95,.07);border:1px solid rgba(14,122,95,.25);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.55}
+.bab-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media (max-width:680px){.bab-grid{grid-template-columns:1fr}}
+.bab-card{border:2px solid var(--teal);border-radius:16px;padding:18px;background:#fff;text-align:left}
+.bab-card h3{margin:0 0 4px;font-size:20px;color:var(--teald)}
+.bab-card .ikon{font-size:34px}
+.bab-card p{margin:6px 0;font-size:14.5px;line-height:1.55;color:#40536a}
+.bab-card .isi{font-size:13px;font-weight:700;color:#7a6a1e;background:rgba(201,162,39,.12);border:1px dashed rgba(201,162,39,.7);border-radius:8px;padding:6px 9px;line-height:1.45}
+.bab-card .btn{margin:10px 0 0}
+.kepala-latihan{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.kepala-latihan .nama-bab{font-weight:800;font-size:18px;color:var(--navy)}
+.kepala-latihan .progres-teks{font-size:14px;font-weight:700;color:#5c6b78}
+.bar{height:12px;background:#eceff1;border-radius:999px;overflow:hidden;margin-bottom:14px}
+.bar>div{height:100%;background:var(--teal);width:0%;transition:width .3s}
+.lencana{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;background:rgba(13,43,69,.08);border:1px solid rgba(13,43,69,.25);color:var(--navy);border-radius:999px;padding:3px 12px;margin-bottom:8px}
+.soal{font-size:clamp(17px,2.4vw,20px);line-height:1.55;font-weight:600;margin:6px 0 14px}
+.gambar{text-align:center;margin:6px 0 14px}
+.gambar svg{max-width:100%;height:auto;background:#fbfcfe;border:1px solid rgba(13,43,69,.12);border-radius:12px}
+.opsi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.opsi{grid-template-columns:1fr}}
+.opsi button{border:2px solid rgba(13,43,69,.25);background:#fff;border-radius:12px;padding:14px 12px;font-size:clamp(16px,2.4vw,19px);font-weight:600;text-align:left;min-height:56px;line-height:1.4}
+.opsi button:hover:not(:disabled){border-color:var(--navy);background:rgba(13,43,69,.04)}
+.opsi button.dipilih{border-color:var(--navy);background:rgba(13,43,69,.10)}
+.opsi button.benar{background:#e3f4ec;border-color:var(--teal);color:var(--teald)}
+.opsi button.salah{background:#fbe7e3;border-color:var(--red);color:var(--red)}
+.opsi button:disabled{cursor:default}
+.nyataan{border:2px solid rgba(13,43,69,.22);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.nyataan .teks{font-size:clamp(15.5px,2.2vw,18px);font-weight:600;line-height:1.5;margin-bottom:10px}
+.nyataan.benar{border-color:var(--teal);background:#e3f4ec}
+.nyataan.salah{border-color:var(--red);background:#fbe7e3}
+.pil-baris{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pil{border:2px solid rgba(13,43,69,.3);background:#fff;border-radius:999px;padding:8px 20px;font-size:16px;font-weight:700}
+.pil:hover:not(:disabled){border-color:var(--navy)}
+.pil.dipilih{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pil:disabled{opacity:.8;cursor:default}
+.kunci-badge{font-size:13px;font-weight:800;margin-left:6px}
+.petunjuk{font-size:14px;color:#5c6b78;margin:0 0 10px;line-height:1.5}
+.aksi{text-align:center;margin-top:14px}
+.status{margin-top:14px;font-weight:800;font-size:18px;text-align:center;line-height:1.45;min-height:1.2em}
+.status.ok{color:var(--teald)} .status.no{color:var(--red)}
+.motivasi{margin-top:6px;text-align:center;font-size:16px;line-height:1.55;color:#40536a}
+.pembahasan{margin-top:14px;background:rgba(201,162,39,.10);border:1px solid rgba(201,162,39,.55);border-radius:12px;padding:14px 16px;font-size:15.5px;line-height:1.65;text-align:left}
+.pembahasan h4{margin:0 0 8px;font-size:16px;color:#7a6a1e}
+.pembahasan b{color:var(--navy)}
+.navigasi{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.skor-besar{font-size:clamp(30px,6vw,44px);font-weight:800;color:var(--teald);margin:6px 0}
+table.rekap{border-collapse:collapse;margin:14px auto;font-size:15.5px;width:100%}
+table.rekap th,table.rekap td{border:1px solid rgba(13,43,69,.25);padding:7px 10px;text-align:left}
+table.rekap th{background:rgba(13,43,69,.06);text-align:center}
+table.rekap td.c{text-align:center;font-weight:800}
+footer{text-align:center;color:#5c6b78;font-size:13px;padding:0 14px 26px;line-height:1.6}
+.sembunyi{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Matematika Kelas IX • Persiapan Tryout TKA • Elemen Data & Peluang • Sesuai Kisi-kisi TKA MGMP Kab. Brebes • AAAMAAT KEREN</div>
+  <h1>🎯 Latihan TKA — Elemen Data & Peluang</h1>
+  <p>Latihan model Tes Kemampuan Akademik (TKA) untuk elemen Data & Peluang: enam sub elemen, masing-masing 3 soal. Kerjakan dulu soalnya, klik <b>Cek Pembahasan</b>, lalu baca motivasi dan pembahasannya. Berlatih untuk Tryout TKA ke-2 — Rabu, 9 Desember 2026.</p>
+  <div class="motto">“Aku Bisa Jujur Bahagia”</div>
+</header>
+<main>
+
+  <!-- ============ LAYAR PILIH BAB ============ -->
+  <section id="layar-bab">
+    <div class="kartu">
+      <h2 style="margin-top:0" class="tengah">Pilih Sub Elemen untuk Berlatih</h2>
+      <div class="aturan">
+        <div>📝 Ada <strong>6 sub elemen</strong> Data & Peluang: Pengumpulan Data &amp; Diagram, Median, Data pada Tabel, Mean–Median–Modus &amp; Jangkauan, Peluang Pengambilan, serta Frekuensi Relatif &amp; Peluang Empirik. Tiap sub elemen berisi <strong>3 soal</strong> model TKA — total 18 soal.</div>
+        <div>🔍 Setelah menjawab, klik <strong>Cek Pembahasan</strong>: kamu langsung tahu benar atau belum tepat, mendapat kalimat motivasi, dan bisa membaca pembahasan langkah demi langkah (Diketahui – Ditanyakan – Hitungan – Kesimpulan).</div>
+        <div>🌱 Ini <strong>latihan</strong>, bukan ujian. Tidak ada token dan tidak ada timer. Salah itu bahan belajar — yang penting jujur, berani mencoba, dan siap menghadapi Tryout TKA.</div>
+      </div>
+      <div class="bab-grid" id="daftar-bab"></div>
+    </div>
+  </section>
+
+  <!-- ============ LAYAR LATIHAN ============ -->
+  <section id="layar-latihan" class="sembunyi">
+    <div class="kepala-latihan">
+      <span class="nama-bab" id="nama-bab"></span>
+      <span class="progres-teks" id="progres-teks"></span>
+    </div>
+    <div class="bar"><div id="bar-isi"></div></div>
+    <div class="kartu">
+      <span class="lencana" id="lencana-tipe"></span>
+      <div class="soal" id="teks-soal"></div>
+      <div class="gambar sembunyi" id="wadah-gambar"></div>
+      <p class="petunjuk sembunyi" id="petunjuk"></p>
+      <div id="wadah-jawaban"></div>
+      <div class="aksi">
+        <button class="btn btn-emas" id="btn-cek">🔍 Cek Pembahasan</button>
+      </div>
+      <div class="status" id="status"></div>
+      <div class="motivasi" id="motivasi"></div>
+      <div class="pembahasan sembunyi" id="pembahasan"></div>
+      <div class="navigasi">
+        <button class="btn btn-garis" id="btn-sebelum">← Sebelumnya</button>
+        <button class="btn btn-teal" id="btn-berikut">Berikutnya →</button>
+        <button class="btn btn-emas sembunyi" id="btn-ringkasan">🏁 Lihat Ringkasan</button>
+      </div>
+    </div>
+    <p class="tengah" style="margin-top:14px"><button class="btn btn-garis" id="btn-ganti-bab">↩ Kembali ke Daftar Sub Elemen</button></p>
+  </section>
+
+  <!-- ============ LAYAR RINGKASAN ============ -->
+  <section id="layar-ringkasan" class="sembunyi">
+    <div class="kartu tengah">
+      <h2 style="margin-top:0">🏁 Ringkasan Latihan</h2>
+      <p id="ringkasan-bab" style="font-weight:700;color:#40536a"></p>
+      <div class="skor-besar" id="ringkasan-skor"></div>
+      <p id="ringkasan-pesan" style="font-size:16px;line-height:1.6"></p>
+      <table class="rekap" id="tabel-rekap"></table>
+      <button class="btn btn-teal" id="btn-ulangi">🔁 Ulangi Sub Elemen Ini</button>
+      <button class="btn btn-garis" id="btn-bab-lain">📚 Pilih Sub Elemen Lain</button>
+    </div>
+  </section>
+
+</main>
+<footer>
+  Latihan TKA Elemen Data & Peluang — Matematika Kelas IX • Disusun mengikuti Kisi-kisi TKA MGMP Matematika Kabupaten Brebes<br>
+  Rumah Belajar Mandiri AAAMAAT KEREN • SMP Negeri 1 Bantarkawung • Guru: Drs. Paiyo
+</footer>
+
+<script>
+"use strict";
+/* ================= DATA SOAL ================= */
+var MOTIV_BENAR = [
+  "Masya Allah, tepat sekali! Kejujuranmu dalam mencoba membuahkan hasil. 🌟",
+  "Betul! Kamu berpikir selangkah demi selangkah — itulah cara juara. 💪",
+  "Tepat! Pertahankan cara berpikirmu yang runtut ini ya.",
+  "Alhamdulillah, benar! Semakin sering berlatih, semakin tajam nalarmu.",
+  "Hebat! Jawabanmu menunjukkan kamu paham konsepnya, bukan sekadar menebak. 🎉"
+];
+var MOTIV_SALAH = [
+  "Belum tepat, tidak apa-apa — salah itu bahan belajar. Baca pembahasannya pelan-pelan ya. 🌱",
+  "Tidak apa-apa, yang penting kamu berani mencoba dengan jujur. Yuk, pahami pembahasannya.",
+  "Hampir! Perhatikan langkah yang terlewat pada pembahasan berikut ini.",
+  "Belum beruntung kali ini — justru dari kesalahan kita tahu bagian mana yang perlu diperkuat.",
+  "Tidak masalah! Setiap soal yang dibahas membuatmu selangkah lebih siap menghadapi Tryout TKA."
+];
+
+var BABS = [{"id": "pengumpulan-data-diagram", "ikon": "📊", "nama": "Sub 1 • Pengumpulan Data & Diagram", "isi": "3 soal: 2 Pilihan Ganda • 1 Benar/Salah", "deskripsi": "Merumuskan pertanyaan yang tepat untuk pengambilan data dan membaca diagram batang serta diagram lingkaran.", "soal": [{"tipe": "pg", "level": "L1", "soal": "Untuk mengetahui jenis olahraga favorit siswa kelas IX, pertanyaan yang paling tepat diajukan adalah …", "opsi": ["Apa olahraga favoritmu?", "Apakah kamu suka olahraga?", "Berapa kali kamu berolahraga dalam seminggu?", "Siapa nama gurumu?"], "kunci": 0, "bahas": "<b>Diketahui:</b> tujuan pengambilan data adalah mengetahui jenis olahraga favorit siswa kelas IX.<br><b>Ditanyakan:</b> pertanyaan yang paling tepat.<br><b>Konsep:</b> pertanyaan pengambilan data harus langsung menggali informasi yang dibutuhkan dan jawabannya berupa data yang dicari.<br><b>Kesimpulan:</b> pertanyaan yang paling tepat adalah <b>“Apa olahraga favoritmu?”</b> karena jawabannya langsung berupa jenis olahraga."}, {"tipe": "pg", "level": "L1", "soal": "Diagram batang menunjukkan banyak siswa yang menyukai buah: apel 8 siswa, mangga 12 siswa, jeruk 10 siswa, dan pisang 6 siswa. Buah yang paling disukai siswa adalah …", "opsi": ["Apel", "Mangga", "Jeruk", "Pisang"], "kunci": 1, "bahas": "<b>Diketahui:</b> apel 8 siswa, mangga 12 siswa, jeruk 10 siswa, pisang 6 siswa.<br><b>Ditanyakan:</b> buah yang paling disukai.<br><b>Konsep:</b> pada diagram batang, batang yang paling tinggi menunjukkan nilai yang paling besar.<br><b>Hitungan:</b> nilai terbesar adalah 12, yaitu mangga.<br><b>Kesimpulan:</b> buah yang paling disukai siswa adalah <b>mangga</b>."}, {"tipe": "bs", "level": "L1", "soal": "Tentukan Benar atau Salah untuk setiap pernyataan tentang pengumpulan data dan diagram berikut.", "pernyataan": [{"t": "Data hasil pengukuran tinggi badan siswa termasuk data kuantitatif", "k": true}, {"t": "Diagram lingkaran cocok untuk menunjukkan perbandingan bagian terhadap keseluruhan", "k": true}, {"t": "Untuk membuat diagram batang, data harus selalu diurutkan dari yang terbesar", "k": false}], "bahas": "<b>Pernyataan 1 — BENAR.</b> Tinggi badan dinyatakan dengan bilangan (ukuran), jadi termasuk data kuantitatif.<br><b>Pernyataan 2 — BENAR.</b> Diagram lingkaran menampilkan tiap bagian sebagai juring dari keseluruhan lingkaran.<br><b>Pernyataan 3 — SALAH.</b> Urutan batang pada diagram batang boleh mengikuti urutan kategori, tidak wajib dari yang terbesar.<br><b>Kesimpulan:</b> kuncinya adalah <b>Benar – Benar – Salah</b>."}]}, {"id": "median", "ikon": "📈", "nama": "Sub 2 • Median", "isi": "3 soal: 2 Pilihan Ganda • 1 Pilihan Ganda Kompleks", "deskripsi": "Menentukan median data ganjil dan data genap setelah data diurutkan.", "soal": [{"tipe": "pg", "level": "L1", "soal": "Median dari data 7, 5, 9, 6, 8 adalah …", "opsi": ["6", "7", "8", "9"], "kunci": 1, "bahas": "<b>Diketahui:</b> data 7, 5, 9, 6, 8.<br><b>Ditanyakan:</b> median data.<br><b>Konsep:</b> urutkan dulu datanya, lalu ambil nilai tengahnya.<br><b>Hitungan:</b> data terurut: 5, 6, 7, 8, 9. Nilai tengahnya (data ke-3) adalah 7.<br><b>Kesimpulan:</b> median data tersebut adalah <b>7</b>."}, {"tipe": "pg", "level": "L2", "soal": "Median dari data 12, 15, 10, 18, 14, 20, 11, 13 adalah …", "opsi": ["13", "13,5", "14", "15"], "kunci": 1, "bahas": "<b>Diketahui:</b> data 12, 15, 10, 18, 14, 20, 11, 13 (8 data).<br><b>Ditanyakan:</b> median data.<br><b>Konsep:</b> urutkan dulu datanya; karena banyak data genap, median adalah rata-rata dua nilai tengah.<br><b>Hitungan:</b> data terurut: 10, 11, 12, 13, 14, 15, 18, 20. Dua nilai tengah adalah 13 dan 14. Median = (13 + 14) : 2 = 13,5.<br><b>Kesimpulan:</b> median data tersebut adalah <b>13,5</b>."}, {"tipe": "mcma", "level": "L2", "soal": "Pilih SEMUA pernyataan yang BENAR tentang median berikut.", "pernyataan": [{"t": "Median dari data 4, 6, 6, 8, 10 adalah 6", "k": true}, {"t": "Median membagi data yang sudah terurut menjadi dua bagian sama banyak", "k": true}, {"t": "Median selalu sama dengan mean dari data itu", "k": false}, {"t": "Median dari data yang banyaknya genap adalah rata-rata dua nilai tengahnya", "k": true}], "bahas": "<b>Pernyataan 1 — BENAR.</b> Data sudah terurut 4, 6, 6, 8, 10; nilai tengahnya (data ke-3) adalah 6.<br><b>Pernyataan 2 — BENAR.</b> Itulah pengertian median: nilai tengah yang membagi data terurut menjadi dua bagian sama banyak.<br><b>Pernyataan 3 — SALAH.</b> Median dan mean bisa berbeda; contoh data 1, 2, 9 mempunyai median 2 tetapi mean 4.<br><b>Pernyataan 4 — BENAR.</b> Untuk data genap, mediannya adalah rata-rata dua nilai tengah.<br><b>Kesimpulan:</b> pernyataan yang benar adalah <b>1, 2, dan 4</b>."}]}, {"id": "data-pada-tabel", "ikon": "🗂️", "nama": "Sub 3 • Data pada Tabel", "isi": "3 soal: 2 Pilihan Ganda • 1 Benar/Salah", "deskripsi": "Membaca tabel frekuensi: jumlah data, banyak data pada nilai tertentu, dan nilai data yang ditambahkan.", "soal": [{"tipe": "pg", "level": "L2", "soal": "Tabel nilai ulangan Matematika kelas IX: nilai 60 ada 2 siswa, nilai 70 ada 5 siswa, nilai 80 ada 8 siswa, nilai 90 ada 4 siswa, dan nilai 100 ada 1 siswa. Banyak siswa yang nilainya 80 atau lebih adalah …", "opsi": ["12 siswa", "13 siswa", "14 siswa", "15 siswa"], "kunci": 1, "bahas": "<b>Diketahui:</b> nilai 60: 2 siswa; 70: 5 siswa; 80: 8 siswa; 90: 4 siswa; 100: 1 siswa.<br><b>Ditanyakan:</b> banyak siswa yang nilainya 80 atau lebih.<br><b>Konsep:</b> jumlahkan frekuensi pada nilai 80, 90, dan 100.<br><b>Hitungan:</b> 8 + 4 + 1 = 13 siswa.<br><b>Kesimpulan:</b> banyak siswa yang nilainya 80 atau lebih adalah <b>13 siswa</b>."}, {"tipe": "pg", "level": "L2", "soal": "Nilai rata-rata ulangan 4 siswa adalah 70. Kemudian seorang siswa mengikuti ulangan susulan dan mendapat nilai 90. Nilai rata-rata kelima siswa itu sekarang adalah …", "opsi": ["72", "74", "76", "78"], "kunci": 1, "bahas": "<b>Diketahui:</b> rata-rata 4 siswa = 70; satu siswa tambahan bernilai 90.<br><b>Ditanyakan:</b> rata-rata 5 siswa sekarang.<br><b>Konsep:</b> jumlah nilai = rata-rata × banyak data; rata-rata baru = jumlah nilai baru : banyak data baru.<br><b>Hitungan:</b> jumlah nilai 4 siswa = 4 × 70 = 280. Jumlah nilai 5 siswa = 280 + 90 = 370. Rata-rata baru = 370 : 5 = 74.<br><b>Kesimpulan:</b> nilai rata-rata kelima siswa itu sekarang adalah <b>74</b>."}, {"tipe": "bs", "level": "L2", "soal": "Tentukan Benar atau Salah untuk setiap pernyataan tentang tabel nilai ulangan pada soal nomor 1 (nilai 60: 2 siswa; 70: 5 siswa; 80: 8 siswa; 90: 4 siswa; 100: 1 siswa).", "pernyataan": [{"t": "Jumlah seluruh siswa pada tabel itu adalah 20 orang", "k": true}, {"t": "Siswa yang nilainya di bawah 80 ada 7 orang", "k": true}, {"t": "Modus nilai ulangan pada tabel itu adalah 90", "k": false}], "bahas": "<b>Pernyataan 1 — BENAR.</b> Jumlah seluruh siswa = 2 + 5 + 8 + 4 + 1 = 20 orang.<br><b>Pernyataan 2 — BENAR.</b> Siswa yang nilainya di bawah 80 adalah yang bernilai 60 dan 70: 2 + 5 = 7 orang.<br><b>Pernyataan 3 — SALAH.</b> Modus adalah nilai dengan frekuensi terbesar, yaitu nilai 80 (8 siswa), bukan 90.<br><b>Kesimpulan:</b> kuncinya adalah <b>Benar – Benar – Salah</b>."}]}, {"id": "mean-median-modus", "ikon": "⚖️", "nama": "Sub 4 • Mean, Median, Modus & Jangkauan", "isi": "3 soal: 2 Pilihan Ganda • 1 Pilihan Ganda Kompleks", "deskripsi": "Mean, median, modus, dan jangkauan, serta perubahan ukuran pemusatan setelah data ditambah.", "soal": [{"tipe": "pg", "level": "L2", "soal": "Mean dari data 4, 6, 8, 10, 12 adalah …", "opsi": ["7", "8", "9", "10"], "kunci": 1, "bahas": "<b>Diketahui:</b> data 4, 6, 8, 10, 12.<br><b>Ditanyakan:</b> mean data.<br><b>Konsep:</b> mean = jumlah seluruh data : banyak data.<br><b>Hitungan:</b> jumlah data = 4 + 6 + 8 + 10 + 12 = 40. Banyak data = 5. Mean = 40 : 5 = 8.<br><b>Kesimpulan:</b> mean data tersebut adalah <b>8</b>."}, {"tipe": "pg", "level": "L3", "soal": "Data nilai ulangan: 70, 75, 80, 85, 90. Setelah ditambah satu nilai 100, pernyataan yang tepat tentang perubahan mean dan median adalah …", "opsi": ["Mean naik dan median naik", "Mean turun dan median tetap", "Mean tetap dan median naik", "Mean naik dan median tetap"], "kunci": 0, "bahas": "<b>Diketahui:</b> data awal 70, 75, 80, 85, 90; ditambah satu nilai 100.<br><b>Ditanyakan:</b> perubahan mean dan median.<br><b>Hitungan awal:</b> mean = (70 + 75 + 80 + 85 + 90) : 5 = 400 : 5 = 80; median = 80.<br><b>Hitungan sesudah ditambah:</b> jumlah = 500, banyak data = 6, mean = 500 : 6 ≈ 83,33 (naik). Data terurut: 70, 75, 80, 85, 90, 100; median = (80 + 85) : 2 = 82,5 (naik).<br><b>Kesimpulan:</b> <b>mean naik dan median naik</b>."}, {"tipe": "mcma", "level": "L2", "soal": "Pilih SEMUA pernyataan yang BENAR tentang mean, median, modus, dan jangkauan berikut.", "pernyataan": [{"t": "Jangkauan dari data 12, 18, 15, 20, 14 adalah 8", "k": true}, {"t": "Modus dari data 3, 5, 5, 7, 8, 8, 8 adalah 8", "k": true}, {"t": "Mean dari data 10, 20, 30 adalah 20", "k": true}, {"t": "Jangkauan selalu lebih besar daripada mean", "k": false}], "bahas": "<b>Pernyataan 1 — BENAR.</b> Jangkauan = nilai terbesar − nilai terkecil = 20 − 12 = 8.<br><b>Pernyataan 2 — BENAR.</b> Nilai 8 muncul 3 kali, paling sering dibanding nilai lainnya.<br><b>Pernyataan 3 — BENAR.</b> Mean = (10 + 20 + 30) : 3 = 60 : 3 = 20.<br><b>Pernyataan 4 — SALAH.</b> Jangkauan dan mean tidak selalu begitu hubungannya; contoh data 10, 20, 30 mempunyai jangkauan 20 yang sama dengan mean-nya.<br><b>Kesimpulan:</b> pernyataan yang benar adalah <b>1, 2, dan 3</b>."}]}, {"id": "peluang-pengambilan", "ikon": "🎲", "nama": "Sub 5 • Peluang Pengambilan", "isi": "3 soal: 2 Pilihan Ganda • 1 Benar/Salah", "deskripsi": "Peluang terambilnya suatu objek, termasuk pengambilan berurutan tanpa pengembalian.", "soal": [{"tipe": "pg", "level": "L2", "soal": "Sebuah kantong berisi 4 bola merah dan 6 bola biru. Sebuah bola diambil secara acak satu kali. Peluang terambil bola merah adalah …", "opsi": ["1/5", "2/5", "3/5", "2/3"], "kunci": 1, "bahas": "<b>Diketahui:</b> kantong berisi 4 bola merah dan 6 bola biru; diambil 1 bola secara acak.<br><b>Ditanyakan:</b> peluang terambil bola merah.<br><b>Rumus:</b> peluang = banyak kejadian yang dimaksud : banyak semua kejadian yang mungkin.<br><b>Hitungan:</b> banyak bola seluruhnya = 4 + 6 = 10. Peluang bola merah = 4/10 = 2/5.<br><b>Kesimpulan:</b> peluang terambil bola merah adalah <b>2/5</b>."}, {"tipe": "pg", "level": "L2", "soal": "Sebuah kotak berisi 5 kelereng merah dan 3 kelereng putih. Dua kelereng merah sudah terambil tanpa pengembalian. Peluang terambil kelereng merah pada pengambilan ketiga adalah …", "opsi": ["1/3", "2/3", "1/2", "3/4"], "kunci": 2, "bahas": "<b>Diketahui:</b> kotak berisi 5 kelereng merah dan 3 kelereng putih; 2 kelereng merah sudah terambil tanpa pengembalian.<br><b>Ditanyakan:</b> peluang terambil kelereng merah pada pengambilan ketiga.<br><b>Konsep:</b> karena tanpa pengembalian, isi kotak berkurang setelah dua pengambilan.<br><b>Hitungan:</b> kelereng merah tersisa = 5 − 2 = 3; kelereng putih tetap 3; seluruhnya tersisa 6. Peluang = 3/6 = 1/2.<br><b>Kesimpulan:</b> peluang terambil kelereng merah pada pengambilan ketiga adalah <b>1/2</b>."}, {"tipe": "bs", "level": "L2", "soal": "Tentukan Benar atau Salah untuk setiap pernyataan tentang peluang berikut.", "pernyataan": [{"t": "Peluang suatu kejadian selalu bernilai antara 0 dan 1", "k": true}, {"t": "Jika sebuah dadu dilempar, peluang muncul mata 5 adalah 1/6", "k": true}, {"t": "Peluang muncul mata dadu lebih dari 6 adalah 1/6", "k": false}], "bahas": "<b>Pernyataan 1 — BENAR.</b> Peluang kejadian mustahil = 0 dan peluang kejadian pasti = 1, sehingga peluang selalu di antara 0 dan 1.<br><b>Pernyataan 2 — BENAR.</b> Dadu mempunyai 6 sisi dan mata 5 hanya ada 1, sehingga peluangnya 1/6.<br><b>Pernyataan 3 — SALAH.</b> Mata dadu paling besar adalah 6, jadi mata lebih dari 6 tidak mungkin muncul — peluangnya 0, bukan 1/6.<br><b>Kesimpulan:</b> kuncinya adalah <b>Benar – Benar – Salah</b>."}]}, {"id": "frekuensi-relatif", "ikon": "🎯", "nama": "Sub 6 • Frekuensi Relatif & Peluang Empirik", "isi": "3 soal: 2 Pilihan Ganda • 1 Pilihan Ganda Kompleks", "deskripsi": "Frekuensi relatif dari percobaan, peluang teoretik, dan frekuensi harapan.", "soal": [{"tipe": "pg", "level": "L2", "soal": "Sebuah koin dilempar 50 kali dan sisi gambar muncul 28 kali. Frekuensi relatif muncul sisi gambar adalah …", "opsi": ["0,44", "0,56", "0,28", "0,72"], "kunci": 1, "bahas": "<b>Diketahui:</b> koin dilempar 50 kali; sisi gambar muncul 28 kali.<br><b>Ditanyakan:</b> frekuensi relatif muncul sisi gambar.<br><b>Rumus:</b> frekuensi relatif = banyak kejadian muncul : banyak percobaan.<br><b>Hitungan:</b> 28 : 50 = 0,56.<br><b>Kesimpulan:</b> frekuensi relatif muncul sisi gambar adalah <b>0,56</b>."}, {"tipe": "pg", "level": "L2", "soal": "Sebuah dadu dilempar 120 kali dan mata 6 muncul 18 kali. Frekuensi relatif muncul mata 6 adalah …", "opsi": ["0,18", "0,12", "0,15", "0,20"], "kunci": 2, "bahas": "<b>Diketahui:</b> dadu dilempar 120 kali; mata 6 muncul 18 kali.<br><b>Ditanyakan:</b> frekuensi relatif muncul mata 6.<br><b>Rumus:</b> frekuensi relatif = banyak kejadian muncul : banyak percobaan.<br><b>Hitungan:</b> 18 : 120 = 0,15.<br><b>Kesimpulan:</b> frekuensi relatif muncul mata 6 adalah <b>0,15</b>."}, {"tipe": "mcma", "level": "L2", "soal": "Pilih SEMUA pernyataan yang BENAR tentang frekuensi relatif dan peluang berikut.", "pernyataan": [{"t": "Frekuensi relatif = banyak kejadian muncul : banyak percobaan", "k": true}, {"t": "Peluang teoretik muncul mata dadu genap adalah 1/2", "k": true}, {"t": "Jika peluang teoretik 1/2, maka dalam 10 kali lemparan koin pasti muncul gambar tepat 5 kali", "k": false}, {"t": "Frekuensi harapan muncul mata 3 dalam 60 kali lemparan dadu adalah 10", "k": true}], "bahas": "<b>Pernyataan 1 — BENAR.</b> Itulah rumus frekuensi relatif (peluang empirik).<br><b>Pernyataan 2 — BENAR.</b> Mata genap ada 3 (2, 4, 6) dari 6 sisi dadu, sehingga peluangnya 3/6 = 1/2.<br><b>Pernyataan 3 — SALAH.</b> Peluang 1/2 hanya berarti gambar muncul sekitar setengahnya dalam banyak percobaan; dalam 10 lemparan hasilnya bisa 4, 5, 6, atau lainnya — tidak pasti tepat 5.<br><b>Pernyataan 4 — BENAR.</b> Frekuensi harapan = peluang × banyak percobaan = 1/6 × 60 = 10.<br><b>Kesimpulan:</b> pernyataan yang benar adalah <b>1, 2, dan 4</b>."}]}];
+/* ================= LOGIKA APLIKASI ================= */
+var TIPE_LABEL = { pg:"Pilihan Ganda", bs:"Benar / Salah", mcma:"Pilihan Ganda Kompleks" };
+var babAktif = -1, soalAktif = 0;
+var sesi = {}; // sesi[babIdx] = array state per soal
+
+function el(id){ return document.getElementById(id); }
+function buatState(soal){
+  var s = { dicek:false, benar:false, tepat:0 };
+  if (soal.tipe === "pg") s.pil = null;
+  if (soal.tipe === "bs") s.pil = [null, null, null];
+  if (soal.tipe === "mcma") s.pil = [false, false, false, false];
+  return s;
+}
+function pastikanSesi(){
+  if (!sesi[babAktif]) {
+    sesi[babAktif] = BABS[babAktif].soal.map(buatState);
+  }
+}
+function tampil(id){
+  ["layar-bab","layar-latihan","layar-ringkasan"].forEach(function(x){
+    el(x).classList.toggle("sembunyi", x !== id);
+  });
+  window.scrollTo(0, 0);
+}
+
+function renderDaftarBab(){
+  var wadah = el("daftar-bab");
+  wadah.innerHTML = "";
+  BABS.forEach(function(bab, i){
+    var div = document.createElement("div");
+    div.className = "bab-card";
+    div.innerHTML = "<div class='ikon'>" + bab.ikon + "</div><h3>" + bab.nama + "</h3>" +
+      "<div class='isi'>" + bab.isi + "</div>" +
+      "<p>" + bab.deskripsi + "</p>" +
+      "<button class='btn btn-teal'>Mulai Latihan →</button>";
+    div.querySelector("button").addEventListener("click", function(){ mulaiBab(i); });
+    wadah.appendChild(div);
+  });
+}
+
+function mulaiBab(i){
+  babAktif = i; soalAktif = 0;
+  pastikanSesi();
+  tampil("layar-latihan");
+  tampilSoal();
+}
+
+function tampilSoal(){
+  var bab = BABS[babAktif], soal = bab.soal[soalAktif], st = sesi[babAktif][soalAktif];
+  el("nama-bab").textContent = bab.ikon + " " + bab.nama;
+  var nCek = sesi[babAktif].filter(function(s){ return s.dicek; }).length;
+  el("progres-teks").textContent = "Soal " + (soalAktif + 1) + " dari " + BABS[babAktif].soal.length + " • Sudah dicek: " + nCek;
+  el("bar-isi").style.width = ((soalAktif + 1) * 10) + "%";
+  el("lencana-tipe").textContent = TIPE_LABEL[soal.tipe] + " • Soal " + (soalAktif + 1);
+  el("teks-soal").innerHTML = soal.soal;
+  var wg = el("wadah-gambar");
+  if (soal.svg) { wg.innerHTML = soal.svg; wg.classList.remove("sembunyi"); }
+  else { wg.innerHTML = ""; wg.classList.add("sembunyi"); }
+  var pet = el("petunjuk");
+  if (soal.tipe === "bs") { pet.textContent = "Untuk setiap pernyataan, pilih Benar atau Salah."; pet.classList.remove("sembunyi"); }
+  else if (soal.tipe === "mcma") { pet.textContent = "Pilih SEMUA pernyataan yang menurutmu benar (boleh lebih dari satu), lalu klik Cek Pembahasan."; pet.classList.remove("sembunyi"); }
+  else { pet.classList.add("sembunyi"); }
+  renderJawaban(soal, st);
+  // status & pembahasan
+  var status = el("status"), motivasi = el("motivasi"), bahas = el("pembahasan");
+  if (st.dicek) {
+    status.textContent = st.pesanStatus;
+    status.className = "status " + (st.benar ? "ok" : "no");
+    motivasi.textContent = st.pesanMotivasi;
+    bahas.innerHTML = "<h4>📖 Pembahasan</h4>" + soal.bahas;
+    bahas.classList.remove("sembunyi");
+    el("btn-cek").classList.add("sembunyi");
+  } else {
+    status.textContent = ""; status.className = "status";
+    motivasi.textContent = "";
+    bahas.classList.add("sembunyi");
+    el("btn-cek").classList.remove("sembunyi");
+  }
+  el("btn-sebelum").disabled = (soalAktif === 0);
+  el("btn-berikut").classList.toggle("sembunyi", soalAktif === 9);
+  el("btn-ringkasan").classList.toggle("sembunyi", soalAktif !== BABS[babAktif].soal.length - 1);
+}
+
+function renderJawaban(soal, st){
+  var wadah = el("wadah-jawaban");
+  wadah.innerHTML = "";
+  if (soal.tipe === "pg") {
+    var grid = document.createElement("div"); grid.className = "opsi";
+    soal.opsi.forEach(function(op, i){
+      var b = document.createElement("button");
+      b.innerHTML = "<b>" + "ABCD"[i] + ".</b> " + op;
+      if (st.pil === i) b.classList.add("dipilih");
+      if (st.dicek) {
+        b.disabled = true;
+        if (i === soal.kunci) b.classList.add("benar");
+        else if (st.pil === i) b.classList.add("salah");
+      } else {
+        b.addEventListener("click", function(){ st.pil = i; renderJawaban(soal, st); });
+      }
+      grid.appendChild(b);
+    });
+    wadah.appendChild(grid);
+  } else if (soal.tipe === "bs") {
+    soal.pernyataan.forEach(function(p, j){
+      var div = document.createElement("div");
+      div.className = "nyataan";
+      if (st.dicek) div.classList.add(st.pil[j] === p.k ? "benar" : "salah");
+      var teks = document.createElement("div"); teks.className = "teks";
+      teks.innerHTML = (j + 1) + ". " + p.t;
+      div.appendChild(teks);
+      var baris = document.createElement("div"); baris.className = "pil-baris";
+      [true, false].forEach(function(v){
+        var b = document.createElement("button");
+        b.className = "pil" + (st.pil[j] === v ? " dipilih" : "");
+        b.textContent = v ? "Benar" : "Salah";
+        if (st.dicek) { b.disabled = true; }
+        else b.addEventListener("click", function(){ st.pil[j] = v; renderJawaban(soal, st); });
+        baris.appendChild(b);
+      });
+      if (st.dicek) {
+        var badge = document.createElement("span"); badge.className = "kunci-badge";
+        badge.textContent = "Kunci: " + (p.k ? "Benar" : "Salah");
+        baris.appendChild(badge);
+      }
+      div.appendChild(baris);
+      wadah.appendChild(div);
+    });
+  } else { // mcma
+    soal.pernyataan.forEach(function(p, j){
+      var div = document.createElement("div");
+      div.className = "nyataan";
+      if (st.dicek) div.classList.add(st.pil[j] === p.k ? "benar" : "salah");
+      var teks = document.createElement("div"); teks.className = "teks";
+      teks.innerHTML = (j + 1) + ". " + p.t;
+      div.appendChild(teks);
+      var baris = document.createElement("div"); baris.className = "pil-baris";
+      var b = document.createElement("button");
+      b.className = "pil" + (st.pil[j] ? " dipilih" : "");
+      b.textContent = st.pil[j] ? "☑ Dipilih sebagai benar" : "☐ Pilih pernyataan ini";
+      if (st.dicek) { b.disabled = true; }
+      else b.addEventListener("click", function(){ st.pil[j] = !st.pil[j]; renderJawaban(soal, st); });
+      baris.appendChild(b);
+      if (st.dicek) {
+        var badge = document.createElement("span"); badge.className = "kunci-badge";
+        badge.textContent = "Kunci: pernyataan ini " + (p.k ? "BENAR" : "SALAH");
+        baris.appendChild(badge);
+      }
+      div.appendChild(baris);
+      wadah.appendChild(div);
+    });
+  }
+}
+
+function cekPembahasan(){
+  var soal = BABS[babAktif].soal[soalAktif], st = sesi[babAktif][soalAktif];
+  var status = el("status");
+  // validasi isian
+  if (soal.tipe === "pg" && st.pil === null) {
+    status.textContent = "Pilih dulu salah satu jawaban ya, baru klik Cek Pembahasan. 🙂";
+    status.className = "status"; status.style.color = "#b07d10";
+    return;
+  }
+  if (soal.tipe === "bs" && st.pil.some(function(v){ return v === null; })) {
+    status.textContent = "Tentukan dulu Benar/Salah untuk SEMUA pernyataan ya. 🙂";
+    status.className = "status"; status.style.color = "#b07d10";
+    return;
+  }
+  if (soal.tipe === "mcma" && !st.pil.some(Boolean)) {
+    status.textContent = "Pilih dulu minimal satu pernyataan yang menurutmu benar ya. 🙂";
+    status.className = "status"; status.style.color = "#b07d10";
+    return;
+  }
+  status.style.color = "";
+  st.dicek = true;
+  if (soal.tipe === "pg") {
+    st.benar = (st.pil === soal.kunci);
+    st.tepat = st.benar ? 1 : 0;
+    st.pesanStatus = st.benar ? "✅ Benar!" : "❌ Belum tepat.";
+  } else {
+    var tepat = 0;
+    soal.pernyataan.forEach(function(p, j){ if (st.pil[j] === p.k) tepat++; });
+    st.tepat = tepat;
+    st.benar = (tepat === soal.pernyataan.length);
+    st.pesanStatus = st.benar ? "✅ Benar semua!" :
+      "Belum tepat sepenuhnya — " + tepat + " dari " + soal.pernyataan.length + " pernyataanmu tepat.";
+  }
+  var idx = (babAktif * 3 + soalAktif) % 5;
+  st.pesanMotivasi = st.benar ? MOTIV_BENAR[idx] : MOTIV_SALAH[idx];
+  tampilSoal();
+}
+
+function tampilRingkasan(){
+  var bab = BABS[babAktif], stList = sesi[babAktif];
+  var nBenar = stList.filter(function(s){ return s.dicek && s.benar; }).length;
+  el("ringkasan-bab").textContent = bab.ikon + " " + bab.nama;
+  el("ringkasan-skor").textContent = "Benar " + nBenar + " dari " + bab.soal.length + " soal";
+  var pesan;
+  var rasio = nBenar / bab.soal.length;
+  if (rasio >= 0.99) pesan = "Luar biasa! Penguasaanmu pada sub elemen ini sangat kuat. Pertahankan dan lanjutkan ke sub elemen berikutnya. 🌟";
+  else if (rasio >= 0.66) pesan = "Bagus sekali! Sebagian besar sudah kamu kuasai. Baca lagi pembahasan soal yang belum tepat, lalu lanjutkan ke sub elemen lain. 💪";
+  else if (rasio >= 0.33) pesan = "Kemajuan yang baik! Baca pembahasan soal yang belum tepat pelan-pelan, lalu ulangi sub elemen ini ya. 🌱";
+  else pesan = "Tidak apa-apa — latihan memang tempatnya salah dan belajar. Baca pembahasan tiap soal pelan-pelan, lalu ulangi sub elemen ini. Kamu pasti bisa! 🤲";
+  el("ringkasan-pesan").textContent = pesan;
+  var tabel = el("tabel-rekap");
+  var html = "<tr><th>No</th><th>Bentuk Soal</th><th>Hasil</th></tr>";
+  bab.soal.forEach(function(s, i){
+    var st = stList[i];
+    var hasil = !st.dicek ? "⏳ Belum dicek" : (st.benar ? "✅ Benar" : "❌ Belum tepat");
+    html += "<tr><td class='c'>" + (i + 1) + "</td><td>" + TIPE_LABEL[s.tipe] + "</td><td class='c'>" + hasil + "</td></tr>";
+  });
+  tabel.innerHTML = html;
+  tampil("layar-ringkasan");
+}
+
+el("btn-cek").addEventListener("click", cekPembahasan);
+el("btn-sebelum").addEventListener("click", function(){ if (soalAktif > 0) { soalAktif--; tampilSoal(); } });
+el("btn-berikut").addEventListener("click", function(){ if (soalAktif < BABS[babAktif].soal.length - 1) { soalAktif++; tampilSoal(); } });
+el("btn-ringkasan").addEventListener("click", tampilRingkasan);
+el("btn-ganti-bab").addEventListener("click", function(){ tampil("layar-bab"); });
+el("btn-ulangi").addEventListener("click", function(){
+  delete sesi[babAktif];
+  mulaiBab(babAktif);
+});
+el("btn-bab-lain").addEventListener("click", function(){ tampil("layar-bab"); });
+
+renderDaftarBab();
+</script>
+</body>
+</html>
