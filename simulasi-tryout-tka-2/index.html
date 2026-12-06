@@ -98,7 +98,13 @@ small{color:var(--abu)}
 <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
 <button class="btn" onclick="mulai()">▶ Mulai Simulasi (75 Menit)</button>
 <button class="btn biru" onclick="bukaPanelGuru()">Panel Guru</button>
-<button class="btn abu" onclick="unduhWord()">⬇ Unduh Soal &amp; Pembahasan (Word) — Khusus Guru</button>
+<button class="btn abu" onclick="document.getElementById('kotakUnduh').classList.toggle('sembunyi')">⬇ Unduh Soal &amp; Pembahasan (Word) — Khusus Guru</button>
+<div id="kotakUnduh" class="sembunyi" style="margin-top:12px">
+<label for="inSandiUnduh">KATA SANDI GURU</label>
+<input type="password" id="inSandiUnduh" placeholder="Masukkan kata sandi guru" autocomplete="off">
+<p id="errUnduh" class="salah sembunyi"></p>
+<button class="btn" style="margin-top:10px" onclick="unduhWord()">⬇ Unduh Sekarang</button>
+</div>
 </div>
 <p><small>Nilai langsung tampil setelah selesai dan otomatis tersimpan ke database guru. Kerjakan dengan jujur — Aku Bisa, Jujur, Bahagia!</small></p>
 </div>
@@ -362,9 +368,15 @@ async function simpanHasil(){
 
 /* ============ UNDUH SOAL & PEMBAHASAN (WORD) — KHUSUS GURU ============ */
 function unduhWord(){
-  const v = prompt('Unduhan khusus guru. Masukkan kata sandi guru:');
-  if (v === null) return;
-  if (v !== SANDI_ULASAN){ alert('Kata sandi salah. Unduhan dibatalkan.'); return; }
+  const el = document.getElementById('inSandiUnduh');
+  const err = document.getElementById('errUnduh');
+  const v = (el.value || '').trim().toLowerCase();
+  if (v !== SANDI_ULASAN){
+    err.textContent = 'Kata sandi salah. Periksa kembali, lalu coba lagi.';
+    err.classList.remove('sembunyi');
+    return;
+  }
+  err.classList.add('sembunyi');
   const huruf = i => 'ABCD'[i];
   let h = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Soal dan Pembahasan Simulasi Try Out TKA 2</title></head><body>';
   h += '<h1 style="text-align:center">SIMULASI TRY OUT TKA 2 MATEMATIKA SMP</h1>';
