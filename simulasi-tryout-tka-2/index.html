@@ -377,36 +377,7 @@ function unduhWord(){
     return;
   }
   err.classList.add('sembunyi');
-  const huruf = i => 'ABCD'[i];
-  let h = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Soal dan Pembahasan Simulasi Try Out TKA 2</title></head><body>';
-  h += '<h1 style="text-align:center">SIMULASI TRY OUT TKA 2 MATEMATIKA SMP</h1>';
-  h += '<p style="text-align:center">Kabupaten Brebes — SMP Negeri 1 Bantarkawung<br>30 Soal • 75 Menit • 16 PG, 7 Benar/Salah, 7 MCMA • KKM 75</p>';
-  h += '<h2>A. SOAL</h2>';
-  SOAL.forEach((s, i) => {
-    h += '<p><b>' + (i+1) + '.</b> ' + esc(s.soal) + '</p>';
-    if (s.tipe === 'PG'){
-      s.opsi.forEach((o, j) => { h += '<p style="margin-left:24px">' + huruf(j) + '. ' + esc(o) + '</p>'; });
-    } else if (s.tipe === 'BS'){
-      s.pernyataan.forEach((t, j) => { h += '<p style="margin-left:24px">' + (j+1) + '. ' + esc(t) + ' (Benar / Salah)</p>'; });
-    } else {
-      s.pernyataan.forEach((t, j) => { h += '<p style="margin-left:24px">☐ ' + esc(t) + '</p>'; });
-    }
-  });
-  h += '<h2>B. KUNCI JAWABAN DAN PEMBAHASAN</h2>';
-  SOAL.forEach((s, i) => {
-    let k;
-    if (s.tipe === 'PG') k = huruf(s.kunci);
-    else if (s.tipe === 'BS') k = s.kunci.map(x => x ? 'Benar' : 'Salah').join(', ');
-    else k = 'Pernyataan nomor ' + s.kunci.map(x => x+1).join(', ');
-    h += '<p><b>' + (i+1) + '. Kunci: ' + k + '</b><br>' + esc(s.bahas) + '</p>';
-  });
-  h += '<p style="text-align:center"><i>— Drs. Paiyo, Guru Matematika SMP Negeri 1 Bantarkawung —</i></p></body></html>';
-  const blob = new Blob(['\ufeff' + h], {type: 'application/msword'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'Soal-dan-Pembahasan-Simulasi-Tryout-TKA-2.doc';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  window.location.href = 'unduh-guru-tka2-67.docx';
 }
 
 /* ============ PANEL GURU ============ */
