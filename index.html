@@ -763,13 +763,15 @@
   .btn-wa:hover { background: #178a45; color: #fff; }
   .bk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: start; }
   @media (max-width: 900px) { .bk-grid { grid-template-columns: 1fr; } }
-  .bk-card { background: #fff; border: 1px solid #e6ecf2; border-top: 5px solid #0E7490; border-radius: 16px; padding: 1.35rem; box-shadow: 0 10px 26px rgba(15, 42, 67, .07); }
+  .bk-card { background: #fff; color: #14213F; border: 1px solid #e6ecf2; border-top: 5px solid #0E7490; border-radius: 16px; padding: 1.35rem; box-shadow: 0 10px 26px rgba(15, 42, 67, .07); }
+  .bk-card .bk-mut { color: #55617A; }
   .bk-card h3 { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.12rem; margin-bottom: .9rem; }
   .bk-form label { display: block; font-size: .83rem; font-weight: 700; letter-spacing: .03em; margin: .75rem 0 .35rem; }
   .bk-form input, .bk-form select, .bk-form textarea {
     width: 100%; font: inherit; font-size: .95rem; padding: .68rem .8rem;
-    border: 1.5px solid #d3dde6; border-radius: 10px; background: #fbfdff; color: var(--ink);
+    border: 1.5px solid #d3dde6; border-radius: 10px; background: #fbfdff; color: #14213F;
   }
+  .bk-form input::placeholder, .bk-form textarea::placeholder { color: #64748b; opacity: 1; }
   .bk-form input:focus, .bk-form select:focus, .bk-form textarea:focus { outline: 2.5px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
   .bk-form input:disabled, .bk-form select:disabled { background: #eef2f6; color: #94a3b8; }
   .bk-duo { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
