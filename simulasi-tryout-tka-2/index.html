@@ -155,6 +155,8 @@ small{color:var(--abu)}
 <h2 style="margin-top:0">Panel Guru — Simulasi Try Out TKA 2</h2>
 <label for="filterSekolah">SARING SEKOLAH</label>
 <select id="filterSekolah" onchange="gambarTabelGuru()"><option value="">— Semua Sekolah —</option></select>
+<label style="margin-top:12px">SARING KELAS — klik untuk melihat daftar nilai per kelas</label>
+<div id="filterKelas" style="display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px"></div>
 <p id="statGuru">Memuat data…</p>
 <div class="scroll-x"><table>
 <thead><tr><th>No</th><th>Nama</th><th>Kelas</th><th>Absen</th><th>Sekolah</th><th>Nilai</th><th>Status</th><th>Kode</th><th>Waktu</th></tr></thead>
@@ -391,6 +393,23 @@ function tutupPanelGuru(){
   document.getElementById('layarMulai').classList.remove('sembunyi');
 }
 let dataGuru = [];
+let kelasAktif = '';
+function normKelas(k){
+  let s = String(k || '').toUpperCase().replace(/[^A-Z]/g, '');
+  if (s.startsWith('IX')) s = s.slice(2);
+  if (s.startsWith('9')) s = s.slice(1);
+  if (s === 'L') s = 'I';
+  return /^[A-I]$/.test(s) ? '9' + s : '';
+}
+function pasangFilterKelas(){
+  const ada = [...new Set(dataGuru.map(d => normKelas(d.kelas)).filter(Boolean))].sort();
+  if (kelasAktif && !ada.includes(kelasAktif)) kelasAktif = '';
+  const gaya = a => `padding:8px 14px;border-radius:999px;border:2px solid #2563eb;cursor:pointer;font-weight:700;font-size:14px;${a ? 'background:#2563eb;color:#fff' : 'background:#fff;color:#2563eb'}`;
+  let h = `<button type="button" style="${gaya(!kelasAktif)}" onclick="setKelas('')">Semua Kelas</button>`;
+  h += ada.map(k => `<button type="button" style="${gaya(kelasAktif === k)}" onclick="setKelas('${k}')">Kelas ${k}</button>`).join('');
+  document.getElementById('filterKelas').innerHTML = h;
+}
+function setKelas(k){ kelasAktif = k; pasangFilterKelas(); gambarTabelGuru(); }
 async function muatNilaiGuru(){
   const stat = document.getElementById('statGuru');
   const isi = document.getElementById('isiTabelGuru');
@@ -407,6 +426,7 @@ async function muatNilaiGuru(){
     const daftarSekolah = [...new Set(dataGuru.map(d => (d.jawaban && d.jawaban.sekolah) || '').filter(Boolean))].sort();
     sel.innerHTML = '<option value="">— Semua Sekolah —</option>' + daftarSekolah.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
     sel.value = daftarSekolah.includes(terpilih) ? terpilih : '';
+    pasangFilterKelas();
     gambarTabelGuru();
   } catch(e) {
     stat.textContent = 'Data belum dapat dibaca. Coba muat ulang sebentar lagi.';
@@ -416,12 +436,13 @@ function gambarTabelGuru(){
   const stat = document.getElementById('statGuru');
   const isi = document.getElementById('isiTabelGuru');
   const saring = document.getElementById('filterSekolah').value;
-  const data = saring ? dataGuru.filter(d => ((d.jawaban && d.jawaban.sekolah) || '') === saring) : dataGuru;
+  let data = saring ? dataGuru.filter(d => ((d.jawaban && d.jawaban.sekolah) || '') === saring) : dataGuru;
+  if (kelasAktif) data = data.filter(d => normKelas(d.kelas) === kelasAktif);
   if (!dataGuru.length){ stat.textContent = 'Belum ada nilai Simulasi Try Out TKA 2 yang masuk.'; isi.innerHTML=''; return; }
-  if (!data.length){ stat.textContent = 'Tidak ada nilai dari sekolah ini.'; isi.innerHTML=''; return; }
+  if (!data.length){ stat.textContent = 'Tidak ada nilai pada saringan ini.'; isi.innerHTML=''; return; }
   const tuntas = data.filter(d => (d.nilai||0) >= KKM).length;
   const rata = (data.reduce((a,d)=>a+(d.nilai||0),0)/data.length).toFixed(1);
-  stat.innerHTML = `Total peserta${saring ? ' (' + esc(saring) + ')' : ''}: <b>${data.length}</b> • Rata-rata: <b>${rata}</b> • Tuntas (≥${KKM}): <b>${tuntas}</b> • Belum tuntas: <b>${data.length-tuntas}</b>`;
+  stat.innerHTML = `Total peserta${kelasAktif ? ' kelas ' + kelasAktif : ''}${saring ? ' (' + esc(saring) + ')' : ''}: <b>${data.length}</b> • Rata-rata: <b>${rata}</b> • Tuntas (≥${KKM}): <b>${tuntas}</b> • Belum tuntas: <b>${data.length-tuntas}</b>`;
   isi.innerHTML = data.map((d,i)=>`<tr>
     <td>${i+1}</td><td>${esc(d.nama||'')}</td><td>${esc(d.kelas||'')}</td><td>${d.absen ?? esc(d.no_absen||'')}</td>
     <td>${esc((d.jawaban && d.jawaban.sekolah) || '')}</td>
