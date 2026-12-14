@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulasi TKA per Elemen — Soal Asli TKA 2025 | AAAMAAT KEREN</title>
+<style>
+:root{--navy:#0d2b45;--navy2:#081c30;--teal:#0e7a5f;--teald:#0a5c48;--gold:#c9a227;--paper:#fdfbf6;--ink:#24313d;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+header{background:linear-gradient(150deg,var(--navy2),var(--navy) 55%,var(--teald) 130%);color:#f4efe3;text-align:center;padding:20px 14px 16px;border-bottom:4px solid var(--gold)}
+header .eyebrow{letter-spacing:.2em;font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase}
+header h1{font-family:Georgia,serif;font-size:clamp(24px,4.5vw,38px);margin:8px 0 4px}
+header p{margin:0;font-size:clamp(13px,2.2vw,16px);color:#cfd9de}
+header .motto{margin-top:8px;font-weight:800;color:#ffe9a8;font-size:clamp(14px,2.4vw,18px)}
+main{max-width:900px;margin:0 auto;padding:18px 14px 40px}
+.kartu{background:#fff;border:1px solid rgba(13,43,69,.14);border-radius:16px;padding:22px;box-shadow:0 2px 8px rgba(13,43,69,.06)}
+.tengah{text-align:center}
+button{font-family:inherit;cursor:pointer}
+.btn{display:inline-block;border:none;border-radius:999px;padding:13px 28px;font-size:17px;font-weight:700;margin:6px;transition:transform .06s}
+.btn:active{transform:scale(.97)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-emas{background:var(--gold);color:#231a02}
+.btn-garis{background:#fff;border:2px solid var(--navy);color:var(--navy)}
+.btn:disabled{opacity:.45;cursor:default}
+.aturan{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:16px 0;text-align:left}
+.aturan div{background:rgba(14,122,95,.07);border:1px solid rgba(14,122,95,.25);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.55}
+.bab-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media (max-width:680px){.bab-grid{grid-template-columns:1fr}}
+.bab-card{border:2px solid var(--teal);border-radius:16px;padding:18px;background:#fff;text-align:left}
+.bab-card h3{margin:0 0 4px;font-size:20px;color:var(--teald)}
+.bab-card .ikon{font-size:34px}
+.bab-card p{margin:6px 0;font-size:14.5px;line-height:1.55;color:#40536a}
+.bab-card .isi{font-size:13px;font-weight:700;color:#7a6a1e;background:rgba(201,162,39,.12);border:1px dashed rgba(201,162,39,.7);border-radius:8px;padding:6px 9px;line-height:1.45}
+.bab-card .btn{margin:10px 0 0}
+.kepala-latihan{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.kepala-latihan .nama-bab{font-weight:800;font-size:18px;color:var(--navy)}
+.kepala-latihan .progres-teks{font-size:14px;font-weight:700;color:#5c6b78}
+.bar{height:12px;background:#eceff1;border-radius:999px;overflow:hidden;margin-bottom:14px}
+.bar>div{height:100%;background:var(--teal);width:0%;transition:width .3s}
+.lencana{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;background:rgba(13,43,69,.08);border:1px solid rgba(13,43,69,.25);color:var(--navy);border-radius:999px;padding:3px 12px;margin-bottom:8px}
+.soal{font-size:clamp(17px,2.4vw,20px);line-height:1.55;font-weight:600;margin:6px 0 14px}
+.gambar{text-align:center;margin:6px 0 14px}
+.gambar svg{max-width:100%;height:auto;background:#fbfcfe;border:1px solid rgba(13,43,69,.12);border-radius:12px}
+.opsi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.opsi{grid-template-columns:1fr}}
+.opsi button{border:2px solid rgba(13,43,69,.25);background:#fff;border-radius:12px;padding:14px 12px;font-size:clamp(16px,2.4vw,19px);font-weight:600;text-align:left;min-height:56px;line-height:1.4}
+.opsi button:hover:not(:disabled){border-color:var(--navy);background:rgba(13,43,69,.04)}
+.opsi button.dipilih{border-color:var(--navy);background:rgba(13,43,69,.10)}
+.opsi button.benar{background:#e3f4ec;border-color:var(--teal);color:var(--teald)}
+.opsi button.salah{background:#fbe7e3;border-color:var(--red);color:var(--red)}
+.opsi button:disabled{cursor:default}
+.nyataan{border:2px solid rgba(13,43,69,.22);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.nyataan .teks{font-size:clamp(15.5px,2.2vw,18px);font-weight:600;line-height:1.5;margin-bottom:10px}
+.nyataan.benar{border-color:var(--teal);background:#e3f4ec}
+.nyataan.salah{border-color:var(--red);background:#fbe7e3}
+.pil-baris{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pil{border:2px solid rgba(13,43,69,.3);background:#fff;border-radius:999px;padding:8px 20px;font-size:16px;font-weight:700}
+.pil:hover:not(:disabled){border-color:var(--navy)}
+.pil.dipilih{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pil:disabled{opacity:.8;cursor:default}
+.kunci-badge{font-size:13px;font-weight:800;margin-left:6px}
+.petunjuk{font-size:14px;color:#5c6b78;margin:0 0 10px;line-height:1.5}
+.aksi{text-align:center;margin-top:14px}
+.status{margin-top:14px;font-weight:800;font-size:18px;text-align:center;line-height:1.45;min-height:1.2em}
+.status.ok{color:var(--teald)} .status.no{color:var(--red)}
+.motivasi{margin-top:6px;text-align:center;font-size:16px;line-height:1.55;color:#40536a}
+.pembahasan{margin-top:14px;background:rgba(201,162,39,.10);border:1px solid rgba(201,162,39,.55);border-radius:12px;padding:14px 16px;font-size:15.5px;line-height:1.65;text-align:left}
+.pembahasan h4{margin:0 0 8px;font-size:16px;color:#7a6a1e}
+.pembahasan b{color:var(--navy)}
+.navigasi{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.skor-besar{font-size:clamp(30px,6vw,44px);font-weight:800;color:var(--teald);margin:6px 0}
+table.rekap{border-collapse:collapse;margin:14px auto;font-size:15.5px;width:100%}
+table.rekap th,table.rekap td{border:1px solid rgba(13,43,69,.25);padding:7px 10px;text-align:left}
+table.rekap th{background:rgba(13,43,69,.06);text-align:center}
+table.rekap td.c{text-align:center;font-weight:800}
+footer{text-align:center;color:#5c6b78;font-size:13px;padding:0 14px 26px;line-height:1.6}
+.sembunyi{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Matematika Kelas IX • Simulasi TKA per Elemen • Soal Asli TKA Tahun 2025 • AAAMAAT KEREN</div>
+  <h1>🎯 Simulasi TKA per Elemen</h1>
+  <p>Simulasi latihan dari 30 soal asli TKA Matematika SMP Tahun 2025, dikelompokkan per elemen: Bilangan, Aljabar, Geometri dan Pengukuran, serta Data dan Peluang. Kerjakan dulu soalnya, klik <b>Cek Pembahasan</b>, lalu baca motivasi dan pembahasannya.</p>
+  <div class="motto">“Aku Bisa Jujur Bahagia”</div>
+</header>
+<main>
+
+  <!-- ============ LAYAR PILIH BAB ============ -->
+  <section id="layar-bab">
+    <div class="kartu">
+      <h2 style="margin-top:0" class="tengah">Pilih Elemen untuk Berlatih</h2>
+      <div class="aturan">
+        <div>📝 Ada <strong>4 elemen</strong> TKA: Bilangan (5 soal), Aljabar (10 soal), Geometri dan Pengukuran (9 soal), serta Data dan Peluang (6 soal) — total <strong>30 soal asli TKA 2025</strong>, lengkap dengan nomor aslinya.</div>
+        <div>🔍 Setelah menjawab, klik <strong>Cek Pembahasan</strong>: kamu langsung tahu benar atau belum tepat, mendapat kalimat motivasi, dan bisa membaca pembahasan langkah demi langkah (Diketahui – Ditanyakan – Hitungan – Kesimpulan).</div>
+        <div>🌱 Ini <strong>latihan</strong>, bukan ujian. Tidak ada token dan tidak ada timer. Salah itu bahan belajar — yang penting jujur, berani mencoba, dan membaca pembahasannya sampai paham.</div>
+      </div>
+      <div class="bab-grid" id="daftar-bab"></div>
+    </div>
+  </section>
+
+  <!-- ============ LAYAR LATIHAN ============ -->
+  <section id="layar-latihan" class="sembunyi">
+    <div class="kepala-latihan">
+      <span class="nama-bab" id="nama-bab"></span>
+      <span class="progres-teks" id="progres-teks"></span>
+    </div>
+    <div class="bar"><div id="bar-isi"></div></div>
+    <div class="kartu">
+      <span class="lencana" id="lencana-tipe"></span>
+      <div class="soal" id="teks-soal"></div>
+      <div class="gambar sembunyi" id="wadah-gambar"></div>
+      <p class="petunjuk sembunyi" id="petunjuk"></p>
+      <div id="wadah-jawaban"></div>
+      <div class="aksi">
+        <button class="btn btn-emas" id="btn-cek">🔍 Cek Pembahasan</button>
+      </div>
+      <div class="status" id="status"></div>
+      <div class="motivasi" id="motivasi"></div>
+      <div class="pembahasan sembunyi" id="pembahasan"></div>
+      <div class="navigasi">
+        <button class="btn btn-garis" id="btn-sebelum">← Sebelumnya</button>
+        <button class="btn btn-teal" id="btn-berikut">Berikutnya →</button>
+        <button class="btn btn-emas sembunyi" id="btn-ringkasan">🏁 Lihat Ringkasan</button>
+      </div>
+    </div>
+    <p class="tengah" style="margin-top:14px"><button class="btn btn-garis" id="btn-ganti-bab">↩ Kembali ke Daftar Elemen</button></p>
+  </section>
+
+  <!-- ============ LAYAR RINGKASAN ============ -->
+  <section id="layar-ringkasan" class="sembunyi">
+    <div class="kartu tengah">
+      <h2 style="margin-top:0">🏁 Ringkasan Latihan</h2>
+      <p id="ringkasan-bab" style="font-weight:700;color:#40536a"></p>
+      <div class="skor-besar" id="ringkasan-skor"></div>
+      <p id="ringkasan-pesan" style="font-size:16px;line-height:1.6"></p>
+      <table class="rekap" id="tabel-rekap"></table>
+      <button class="btn btn-teal" id="btn-ulangi">🔁 Ulangi Elemen Ini</button>
+      <button class="btn btn-garis" id="btn-bab-lain">📚 Pilih Elemen Lain</button>
+    </div>
+  </section>
+
+</main>
+<footer>
+  Simulasi TKA per Elemen — Soal Asli TKA Matematika SMP Tahun 2025 (sumber soal: m4th-lab.net), pembahasan disusun Mas YoSad<br>
+  Rumah Belajar Mandiri AAAMAAT KEREN • SMP Negeri 1 Bantarkawung • Guru: Drs. Paiyo
+</footer>
+
+<script>
+"use strict";
+/* ================= DATA SOAL ================= */
+var MOTIV_BENAR = [
+  "Masya Allah, tepat sekali! Kejujuranmu dalam mencoba membuahkan hasil. 🌟",
+  "Betul! Kamu berpikir selangkah demi selangkah — itulah cara juara. 💪",
+  "Tepat! Pertahankan cara berpikirmu yang runtut ini ya.",
+  "Alhamdulillah, benar! Semakin sering berlatih, semakin tajam nalarmu.",
+  "Hebat! Jawabanmu menunjukkan kamu paham konsepnya, bukan sekadar menebak. 🎉"
+];
+var MOTIV_SALAH = [
+  "Belum tepat, tidak apa-apa — salah itu bahan belajar. Baca pembahasannya pelan-pelan ya. 🌱",
+  "Tidak apa-apa, yang penting kamu berani mencoba dengan jujur. Yuk, pahami pembahasannya.",
+  "Hampir! Perhatikan langkah yang terlewat pada pembahasan berikut ini.",
+  "Belum beruntung kali ini — justru dari kesalahan kita tahu bagian mana yang perlu diperkuat.",
+  "Tidak masalah! Setiap soal yang dibahas membuatmu selangkah lebih siap menghadapi Tryout TKA."
+];
+
+var BABS = [{"id": "bilangan", "ikon": "🔢", "nama": "Elemen Bilangan", "isi": "5 soal asli No. 1–5: 3 PG • 1 MCMA • 1 Benar/Salah", "deskripsi": "Bilangan berpangkat, cashback persen, mengurutkan desimal, dan bilangan bulat negatif pada suhu.", "soal": [{"tipe": "pg", "no": 1, "soal": "Hasil dari operasi bilangan berpangkat (7<sup>3</sup> × 7<sup>−4</sup>) : 7<sup>2</sup> adalah …", "opsi": ["7<sup>−9</sup>", "7<sup>−6</sup>", "7<sup>−3</sup>", "7"], "kunci": 2, "bahas": "<b>Diketahui:</b> (7<sup>3</sup> × 7<sup>−4</sup>) : 7<sup>2</sup>.<br><b>Ditanyakan:</b> hasilnya.<br><b>Rumus:</b> perkalian pangkat basis sama: pangkat dijumlahkan; pembagian: pangkat dikurangkan.<br><b>Hitungan:</b> 7<sup>3+(−4)</sup> : 7<sup>2</sup> = 7<sup>−1</sup> : 7<sup>2</sup> = 7<sup>−1−2</sup> = 7<sup>−3</sup>.<br><b>Kesimpulan:</b> hasilnya <b>7<sup>−3</sup> (C)</b>."}, {"tipe": "mcma", "no": 2, "soal": "<b>Voucher cashback:</b> A = 25% s/d Rp100.000; B = 5% s/d Rp200.000; C = 10% s/d Rp20.000; D = 40% s/d Rp20.000. Cashback adalah persentase dari total belanja, tetapi tidak melebihi batas maksimal voucher.<br><br>Rina membeli hadiah untuk dua temannya dalam dua kali transaksi terpisah. Setiap transaksi ia memilih satu voucher, dan setiap voucher hanya dapat digunakan satu kali. Harga hadiah yang dikirim sama, yaitu Rp50.000,00. Jika Rina menginginkan cashback <b>lebih dari Rp10.000,00</b>, voucher mana sajakah yang harus ia pilih? Pilih semua yang benar.", "pernyataan": [{"t": "Voucher A", "k": true}, {"t": "Voucher B", "k": false}, {"t": "Voucher C", "k": false}, {"t": "Voucher D", "k": true}], "bahas": "<b>Diketahui:</b> total belanja tiap transaksi Rp50.000,00.<br><b>Ditanyakan:</b> voucher dengan cashback &gt; Rp10.000,00.<br><b>Hitungan:</b> A: 25% × 50.000 = Rp12.500 (di bawah batas 100.000) → lebih dari 10.000 ✓. B: 5% × 50.000 = Rp2.500 ✗. C: 10% × 50.000 = Rp5.000 ✗. D: 40% × 50.000 = Rp20.000, tepat pada batas maksimal Rp20.000 → lebih dari 10.000 ✓.<br><b>Kesimpulan:</b> voucher yang dipilih adalah <b>A dan D</b>."}, {"tipe": "bs", "no": 3, "soal": "<b>Voucher cashback:</b> A = 25% s/d Rp100.000; B = 5% s/d Rp200.000; C = 10% s/d Rp20.000; D = 40% s/d Rp20.000. Cashback adalah persentase dari total belanja, tetapi tidak melebihi batas maksimal voucher.<br><br>Rina memiliki voucher A, B, dan D. Tentukan Benar atau Salah: apakah voucher pada tiap pernyataan adalah voucher yang seharusnya digunakan untuk mendapatkan cashback <b>terbesar</b> pada nominal transaksi tersebut?", "pernyataan": [{"t": "Total Rp50.000,00 memakai Voucher D", "k": true}, {"t": "Total Rp200.000,00 memakai Voucher B", "k": false}, {"t": "Total Rp2.500.000,00 memakai Voucher A", "k": false}], "bahas": "<b>Hitungan:</b> Total Rp50.000: A = Rp12.500; B = Rp2.500; D = Rp20.000 (batas) → terbesar D, <b>Benar</b>.<br>Total Rp200.000: A = 25% × 200.000 = Rp50.000; B = 5% × 200.000 = Rp10.000; D = Rp20.000 (batas) → terbesar A, bukan B, <b>Salah</b>.<br>Total Rp2.500.000: A = 25% × 2.500.000 = Rp625.000 tetapi dibatasi Rp100.000; B = 5% × 2.500.000 = Rp125.000 (di bawah batas 200.000); D = Rp20.000 → terbesar B, bukan A, <b>Salah</b>.<br><b>Kesimpulan:</b> kuncinya <b>Benar – Salah – Salah</b>. Ingat, persen besar belum tentu menang bila batas maksimalnya kecil."}, {"tipe": "pg", "no": 4, "soal": "Data buah: A berat 118,4 gr, air 96,3 mL; B berat 130,7 gr, air 150 mL; C berat 130,55 gr, air 140 mL; D berat 96,255 gr, air 118,15 mL. Buah yang diteliti pertama adalah yang beratnya terbesar <b>dan</b> kandungan airnya paling banyak, yaitu …", "opsi": ["Buah A", "Buah B", "Buah C", "Buah D"], "kunci": 1, "bahas": "<b>Diketahui:</b> berat A 118,4; B 130,7; C 130,55; D 96,255 gram. Air A 96,3; B 150; C 140; D 118,15 mL.<br><b>Ditanyakan:</b> buah terberat dan berair terbanyak.<br><b>Hitungan:</b> bandingkan B dan C: 130,7 = 130,70 &gt; 130,55, jadi B terberat. Kandungan air terbesar juga B, yaitu 150 mL.<br><b>Kesimpulan:</b> buah yang diteliti pertama adalah <b>Buah B (B)</b>."}, {"tipe": "pg", "no": 5, "soal": "Rekomendasi suhu penyimpanan menurut FDA: daging merah ≤ −18 °C, makanan laut = −18 °C, <b>daging unggas = −19 °C</b>, buah &amp; sayur ≤ 4 °C. Daging ayam termasuk daging unggas. Berapa suhu yang direkomendasikan untuk menyimpan daging ayam?", "opsi": ["18 derajat di bawah 0 °C", "18 derajat di atas 0 °C", "19 derajat di bawah 0 °C", "19 derajat di atas 0 °C"], "kunci": 2, "bahas": "<b>Diketahui:</b> daging unggas direkomendasikan pada suhu −19 °C; ayam adalah unggas.<br><b>Ditanyakan:</b> arti −19 °C.<br><b>Konsep:</b> tanda negatif berarti di bawah nol.<br><b>Kesimpulan:</b> suhunya <b>19 derajat di bawah 0 °C (C)</b>."}]}, {"id": "aljabar", "ikon": "🧮", "nama": "Elemen Aljabar", "isi": "10 soal asli No. 6–15: 5 PG • 5 Benar/Salah", "deskripsi": "Bentuk aljabar, relasi dan fungsi, grafik linear, koordinat, pertidaksamaan, SPLDV, dan pola barisan.", "soal": [{"tipe": "bs", "no": 6, "soal": "Diketahui bentuk aljabar 2ab − b<sup>2</sup> + 3a<sup>2</sup>b + ab<sup>2</sup> − 5. Tentukan Benar atau Salah tiap pernyataan.", "pernyataan": [{"t": "Terdapat 2 variabel yaitu a dan b", "k": true}, {"t": "Konstanta pada bentuk aljabar tersebut adalah 5", "k": false}, {"t": "Bilangan 2, −1, 3, dan 1 merupakan koefisien", "k": true}], "bahas": "<b>Diketahui:</b> 2ab − b<sup>2</sup> + 3a<sup>2</sup>b + ab<sup>2</sup> − 5.<br><b>Pembahasan:</b> variabelnya a dan b → <b>Benar</b>. Konstanta adalah suku tanpa variabel beserta tandanya, yaitu −5, bukan 5 → <b>Salah</b>. Koefisien tiap suku: 2 (dari 2ab), −1 (dari −b<sup>2</sup>), 3 (dari 3a<sup>2</sup>b), 1 (dari ab<sup>2</sup>) → <b>Benar</b>.<br><b>Kesimpulan:</b> <b>Benar – Salah – Benar</b>."}, {"tipe": "bs", "no": 7, "soal": "Diagram panah dari A = {5, 9, 13, 17} ke B = {p, q, r, s}. <b>Diagram 1:</b> 5→r, 13→p, 17→s (9 tidak mempunyai pasangan). <b>Diagram 2:</b> 5→r, 9→q, 13→r dan 13→s, 17→p. <b>Diagram 3:</b> 5→p, 9→r, 13→s, 17→p. Tentukan fungsi atau bukan fungsi.", "pernyataan": [{"t": "Diagram 1", "k": false}, {"t": "Diagram 2", "k": false}, {"t": "Diagram 3", "k": true}], "bahas": "<b>Konsep:</b> fungsi mensyaratkan setiap anggota daerah asal mempunyai <b>tepat satu</b> pasangan.<br><b>Pembahasan:</b> Diagram 1: 9 tidak berpasangan → <b>bukan fungsi</b>. Diagram 2: 13 mempunyai dua pasangan (r dan s) → <b>bukan fungsi</b>. Diagram 3: 5, 9, 13, 17 masing-masing tepat satu pasangan (p boleh dituju dua kali) → <b>fungsi</b>.<br><b>Kesimpulan:</b> <b>Bukan – Bukan – Fungsi</b>.", "label": ["Fungsi", "Bukan Fungsi"]}, {"tipe": "bs", "no": 8, "soal": "Biaya pemasangan awal PDAM Rp800.000,00. Grafik tarif menunjukkan: pemakaian 0 m<sup>3</sup> → Rp800.000; 10 m<sup>3</sup> → Rp820.000; 20 m<sup>3</sup> → Rp840.000; 30 m<sup>3</sup> → Rp860.000. Seseorang menghabiskan Rp920.000,00 dalam 1 bulan dengan pemasangan baru. Tentukan Benar atau Salah.", "pernyataan": [{"t": "Jumlah pemakaian air mencapai 60 m³", "k": true}, {"t": "Biayanya Rp120.000,00 jika tanpa pemasangan baru", "k": true}, {"t": "Tarif dapat mencapai 1 juta jika pemakaian kurang dari 90 m³ dengan pemasangan baru", "k": false}], "bahas": "<b>Diketahui:</b> biaya awal Rp800.000; tiap 10 m<sup>3</sup> biaya naik Rp20.000, jadi tarif Rp2.000 per m<sup>3</sup>.<br><b>Hitungan:</b> biaya pemakaian = 920.000 − 800.000 = Rp120.000 → pemakaian = 120.000 : 2.000 = 60 m<sup>3</sup> → pernyataan 1 dan 2 <b>Benar</b>. Agar total 1 juta, biaya pemakaian harus Rp200.000 → 100 m<sup>3</sup>, bukan kurang dari 90 m<sup>3</sup> (90 m<sup>3</sup> hanya Rp980.000) → pernyataan 3 <b>Salah</b>.<br><b>Kesimpulan:</b> <b>Benar – Benar – Salah</b>."}, {"tipe": "bs", "no": 9, "soal": "Peta pekarangan Ayunda terbagi empat lokasi: Lokasi 1 di kuadran I (x positif, y positif), Lokasi 2 di kuadran II, Lokasi 3 di kuadran III, Lokasi 4 di kuadran IV. Pohon mangga hanya ditanam di Lokasi 1, 3, dan 4, dan hanya pada lahan yang masih kosong. Pada peta, petak tanaman yang sudah ada menempati antara lain sekitar (9, −2) di Lokasi 4 dan (−9, −9) di Lokasi 3. Tentukan bisa atau tidak bisa ditanami pohon mangga.", "pernyataan": [{"t": "Koordinat (9, −2)", "k": false}, {"t": "Koordinat (−2, 9)", "k": false}, {"t": "Koordinat (−9, −9)", "k": false}], "bahas": "<b>Pembahasan:</b> (9, −2) berada di Lokasi 4 yang diperbolehkan, tetapi petaknya sudah ditanami → <b>tidak bisa</b>. (−2, 9) berada di Lokasi 2, padahal yang diperbolehkan hanya Lokasi 1, 3, dan 4 → <b>tidak bisa</b>. (−9, −9) berada di Lokasi 3 yang diperbolehkan, tetapi petaknya sudah ditanami → <b>tidak bisa</b>.<br><b>Kesimpulan:</b> ketiganya <b>tidak bisa</b> ditanami pohon mangga. Dua syarat harus terpenuhi sekaligus: lokasi diperbolehkan <b>dan</b> lahan masih kosong.", "label": ["Bisa ditanami", "Tidak bisa"]}, {"tipe": "pg", "no": 10, "soal": "Himpunan penyelesaian pertidaksamaan 3x + 17 ≤ 7 − 2x pada garis bilangan adalah …", "opsi": ["Lingkaran penuh di −2, arsiran ke kiri", "Lingkaran kosong di −10, arsiran ke kiri", "Lingkaran kosong di −2, arsiran ke kiri", "Lingkaran penuh di −2, arsiran ke kanan"], "kunci": 0, "bahas": "<b>Diketahui:</b> 3x + 17 ≤ 7 − 2x.<br><b>Hitungan:</b> 3x + 2x ≤ 7 − 17 → 5x ≤ −10 → x ≤ −2.<br><b>Konsep:</b> tanda ≤ berarti −2 ikut termasuk (lingkaran penuh) dan penyelesaian berada di sebelah kiri −2.<br><b>Kesimpulan:</b> <b>lingkaran penuh di −2, arsiran ke kiri (A)</b>."}, {"tipe": "pg", "no": 11, "soal": "Di bazar makanan: 3 kotak kue putu mayang (hijau) + 2 kotak kue pancong (merah) = Rp58.000,00, sedangkan 2 kotak putu mayang + 3 kotak pancong = Rp62.000,00. Harga 3 kotak putu mayang dan 1 kotak pancong adalah …", "opsi": ["Rp10.000,00", "Rp14.000,00", "Rp44.000,00", "Rp52.000,00"], "kunci": 2, "bahas": "<b>Diketahui:</b> misal x = harga putu mayang, y = harga pancong. 3x + 2y = 58.000 dan 2x + 3y = 62.000.<br><b>Hitungan:</b> jumlahkan: 5x + 5y = 120.000 → x + y = 24.000. Kurangkan persamaan kedua dari pertama: x − y = −4.000. Maka x = 10.000 dan y = 14.000.<br><b>Kesimpulan:</b> 3x + y = 30.000 + 14.000 = <b>Rp44.000,00 (C)</b>."}, {"tipe": "pg", "no": 12, "soal": "Rino membeli 4 buku tulis dan 3 pulpen. Tiko membeli dua kali lipat masing-masing jumlah Rino. Bayu membeli tiga kali lipat masing-masing jumlah Rino. Harga 1 buku tulis x dan 1 pulpen y. Kalimat matematika total harga ketiganya adalah …", "opsi": ["24x + 18y", "20x + 15y", "12x + 9y", "4x + 3y"], "kunci": 0, "bahas": "<b>Diketahui:</b> Rino 4x + 3y; Tiko 2(4x + 3y) = 8x + 6y; Bayu 3(4x + 3y) = 12x + 9y.<br><b>Hitungan:</b> total = (4 + 8 + 12)x + (3 + 6 + 9)y = 24x + 18y.<br><b>Kesimpulan:</b> total harga ketiganya <b>24x + 18y (A)</b>."}, {"tipe": "pg", "no": 13, "soal": "Paket kuota Nusantara Mobile ditulis sebagai pasangan berurutan (GB, harga): {(5, 14.000), (10, 23.000), (20, 41.000), (25, 50.000)}. Jika x adalah kuota dalam GB, rumus fungsi harga f(x) adalah …", "opsi": ["f(x) = 2.000x + 4.000", "f(x) = 2.000x + 1.000", "f(x) = 1.800x + 9.000", "f(x) = 1.800x + 5.000"], "kunci": 3, "bahas": "<b>Diketahui:</b> (5, 14.000) dan (10, 23.000).<br><b>Hitungan:</b> kenaikan harga tiap 1 GB = (23.000 − 14.000) : (10 − 5) = 9.000 : 5 = 1.800. Maka f(x) = 1.800x + b. Substitusi x = 5: 14.000 = 9.000 + b → b = 5.000. Periksa x = 25: 1.800 × 25 + 5.000 = 50.000 ✓.<br><b>Kesimpulan:</b> <b>f(x) = 1.800x + 5.000 (D)</b>."}, {"tipe": "pg", "no": 14, "soal": "Pagar disusun dari batu bata segitiga dan persegi panjang. Tingkat 1: 1 segitiga dan 2 persegi panjang. Tingkat 2: 2 segitiga dan 3 persegi panjang. Tingkat 3: 3 segitiga dan 4 persegi panjang. Jumlah total batu bata pada tingkat ke-10 adalah …", "opsi": ["10 batu bata", "11 batu bata", "20 batu bata", "21 batu bata"], "kunci": 3, "bahas": "<b>Diketahui:</b> pada tingkat ke-n ada n segitiga dan (n + 1) persegi panjang.<br><b>Rumus:</b> total tingkat ke-n = n + (n + 1) = 2n + 1.<br><b>Hitungan:</b> tingkat ke-10: 10 segitiga + 11 persegi panjang = 21.<br><b>Kesimpulan:</b> totalnya <b>21 batu bata (D)</b>."}, {"tipe": "bs", "no": 15, "soal": "Dua pagar yang sama, masing-masing 9 tingkat (pola soal No. 14), akan dibangun. Persediaan hanya 60 batu bata segitiga dan 80 batu bata persegi panjang. Tentukan Benar atau Salah.", "pernyataan": [{"t": "Diperlukan tambahan 15 batu bata segitiga", "k": false}, {"t": "Diperlukan tambahan 28 batu bata persegi panjang", "k": true}, {"t": "Diperlukan tambahan total 43 batu bata", "k": false}], "bahas": "<b>Diketahui:</b> satu pagar 9 tingkat memerlukan segitiga 1 + 2 + … + 9 = 45 dan persegi panjang 2 + 3 + … + 10 = 54.<br><b>Hitungan:</b> dua pagar memerlukan 90 segitiga dan 108 persegi panjang. Tambahan segitiga = 90 − 60 = 30 (bukan 15) → <b>Salah</b>. Tambahan persegi panjang = 108 − 80 = 28 → <b>Benar</b>. Tambahan total = 30 + 28 = 58 (bukan 43) → <b>Salah</b>.<br><b>Kesimpulan:</b> <b>Salah – Benar – Salah</b>."}]}, {"id": "geometri", "ikon": "📐", "nama": "Elemen Geometri dan Pengukuran", "isi": "9 soal asli No. 16–24: 7 PG • 1 MCMA • 1 Mungkin/Tidak", "deskripsi": "Sudut, jaring-jaring prisma, Pythagoras, translasi, juring, kesebangunan, dan volume tangki.", "soal": [{"tipe": "pg", "no": 16, "soal": "Garis AB lurus dan garis PQ berpotongan di Q. Sudut AQP = 72° dan sudut PQB = (4x + 12)°. Nilai x yang tepat adalah …", "opsi": ["15", "24", "69", "96"], "kunci": 1, "bahas": "<b>Diketahui:</b> A–Q–B segaris, sudut AQP = 72°, sudut PQB = (4x + 12)°.<br><b>Konsep:</b> kedua sudut berpelurus, jumlahnya 180°.<br><b>Hitungan:</b> 72 + 4x + 12 = 180 → 4x = 96 → x = 24.<br><b>Kesimpulan:</b> nilai x = <b>24 (B)</b>. Catatan: pilihan pada sumber menulis satuan derajat, padahal x adalah bilangan tanpa satuan."}, {"tipe": "pg", "no": 17, "soal": "Jaring-jaring prisma segitiga: sisi tegak bernomor 1 (merah muda), 3 (biru), dan 4 (hijau); alas segitiga bernomor 2; sisi tutup adalah segitiga ABC yang menempel pada sisi tegak 1 sepanjang rusuk AB. Rusuk AC pada sisi tutup akan berhimpit dengan salah satu rusuk pada sisi tegak nomor …", "opsi": ["1", "2", "3", "4"], "kunci": 2, "bahas": "<b>Diketahui:</b> tutup ABC menempel pada sisi tegak 1 di rusuk AB; rusuk BC dan AC bebas dan akan bertemu sisi tegak lain saat dilipat.<br><b>Pembahasan:</b> saat jaring-jaring dilipat menjadi prisma, rusuk BC berhimpit dengan rusuk sisi tegak 4, sedangkan rusuk AC berhimpit dengan rusuk sisi tegak 3 (sisi tegak yang menempel pada alas segitiga 2 di sisi yang bersesuaian dengan AC).<br><b>Kesimpulan:</b> rusuk AC berhimpit dengan rusuk sisi tegak nomor <b>3 (C)</b>."}, {"tipe": "pg", "no": 18, "soal": "Dua garis p dan q sejajar dipotong garis transversal. Pada garis q, sudut di kanan atas perpotongan dengan transversal adalah 46°. Sudut b adalah sudut yang bertolak belakang dengan sudut sehadap 46° pada garis p. Nilai b adalah …", "opsi": ["46", "68", "112", "134"], "kunci": 0, "bahas": "<b>Konsep:</b> sudut sehadap pada garis sejajar sama besar, dan sudut bertolak belakang sama besar.<br><b>Hitungan:</b> sudut sehadap dengan 46° pada garis p juga 46°. Sudut b bertolak belakang dengan sudut itu, jadi b = 46.<br><b>Kesimpulan:</b> nilai b = <b>46 (A)</b>. Sudut 68° pada gambar adalah pengecoh."}, {"tipe": "pg", "no": 19, "soal": "Tangga Pak Anton mempunyai 8 anak tangga, tinggi tiap anak tangga 25 cm, dan panjang mendatar tangga 150 cm. Pagar tangga (garis putus-putus) dipasang pada <b>kedua sisi</b> tangga. Bahan yang tersedia: kayu jati 6 m, kayu meranti 4 m, besi 5,5 m, aluminium 4,5 m. Bahan yang cukup dan sisanya paling sedikit adalah …", "opsi": ["Pagar kayu jati", "Pagar kayu meranti", "Pagar besi", "Pagar aluminium"], "kunci": 2, "bahas": "<b>Diketahui:</b> tinggi total tangga = 8 × 25 = 200 cm; panjang mendatar 150 cm.<br><b>Rumus:</b> panjang pagar satu sisi adalah sisi miring segitiga siku-siku: √(150² + 200²).<br><b>Hitungan:</b> √(22.500 + 40.000) = √62.500 = 250 cm = 2,5 m. Dua sisi memerlukan 2 × 2,5 = 5 m. Kayu meranti 4 m dan aluminium 4,5 m tidak cukup. Besi 5,5 m cukup dengan sisa 0,5 m, lebih sedikit daripada kayu jati 6 m yang bersisa 1 m.<br><b>Kesimpulan:</b> pilih <b>pagar besi (C)</b>."}, {"tipe": "pg", "no": 20, "soal": "Segitiga PQR dengan P(−6, 9), Q(0, 7), R(−3, 4) dan segitiga KLM dengan K(0, 7), L(6, 5), M(3, 2), sehingga Q = K. Segitiga PQR ditranslasikan oleh T = (−4, −2). Bayangan segitiga PQR dan segitiga KLM akan saling …", "opsi": ["tegak lurus", "berpotongan", "sejajar", "berhimpit"], "kunci": 2, "bahas": "<b>Diketahui:</b> vektor sisi PQR: PQ = (6, −2), QR = (−3, −3), RP = (−3, 5). Vektor sisi KLM: KL = (6, −2), LM = (−3, −3), MK = (−3, 5).<br><b>Pembahasan:</b> sisi-sisi yang bersesuaian mempunyai vektor yang sama, artinya sejajar dan sama panjang. Translasi tidak mengubah arah sisi, jadi bayangan PQR tetap mempunyai sisi-sisi sejajar dengan sisi KLM dan tidak berhimpit dengannya.<br><b>Kesimpulan:</b> kedua segitiga saling <b>sejajar (C)</b>."}, {"tipe": "pg", "no": 21, "soal": "Pada lingkaran berjari-jari 14 cm terdapat juring A bersudut pusat 70°, juring B bersudut pusat 90° (seperempat lingkaran), dan juring C bersudut pusat 35°. Pernyataan yang benar tentang luas juring adalah …", "opsi": ["Luas juring B dua kali luas juring C", "Luas juring C setengah luas juring A", "Luas juring A tiga kali luas juring B", "Luas juring B dua kali luas juring A"], "kunci": 1, "bahas": "<b>Konsep:</b> pada lingkaran yang sama, luas juring sebanding dengan sudut pusatnya.<br><b>Hitungan:</b> sudut A : B : C = 70 : 90 : 35 = 14 : 18 : 7. Luas C dibanding A = 35 : 70 = 1 : 2, jadi luas C setengah luas A. Pilihan lain keliru: B : C = 90 : 35 bukan 2 : 1.<br><b>Kesimpulan:</b> pernyataan yang benar adalah <b>luas juring C setengah luas juring A (B)</b>."}, {"tipe": "pg", "no": 22, "soal": "Dua persegi panjang sebangun. Persegi panjang besar tingginya 20 cm dan luasnya 320 cm². Persegi panjang kecil tingginya 5 cm. Keliling persegi panjang kecil adalah …", "opsi": ["9 cm", "18 cm", "20 cm", "72 cm"], "kunci": 1, "bahas": "<b>Diketahui:</b> luas persegi panjang besar 320 cm², tinggi 20 cm; tinggi persegi panjang kecil 5 cm.<br><b>Hitungan:</b> lebar besar = 320 : 20 = 16 cm. Perbandingan kesebangunan = 5 : 20 = 1 : 4, jadi lebar kecil = 16 : 4 = 4 cm. Keliling kecil = 2 × (5 + 4) = 18 cm.<br><b>Kesimpulan:</b> keliling persegi panjang kecil <b>18 cm (B)</b>."}, {"tipe": "mcma", "no": 23, "soal": "Tangki minyak jenis A berukuran 6 dm × 2 m × 0,8 m dan jenis B berukuran 8 dm × 2,2 m × 1 m. Minyak jenis B setangki penuh dikemas: 300 botol berukuran 2 liter sudah terisi, sisanya dikemas ke jeriken 5 liter. Pilih semua pernyataan yang benar.", "pernyataan": [{"t": "Jumlah kemasan botol lebih banyak daripada jeriken", "k": true}, {"t": "Total kemasan botol dan jeriken yang terisi adalah 532", "k": true}, {"t": "Sisa minyak di tangki cukup untuk mengisi 1 kemasan botol", "k": false}, {"t": "Banyak kemasan jeriken yang terisi adalah 332", "k": false}], "bahas": "<b>Diketahui:</b> tangki B = 0,8 m × 2,2 m × 1 m.<br><b>Hitungan:</b> volume = 1,76 m³ = 1.760 liter. Botol memakai 300 × 2 = 600 liter. Sisa = 1.760 − 600 = 1.160 liter → jeriken = 1.160 : 5 = 232 buah, habis tanpa sisa. Botol 300 &gt; jeriken 232 ✓. Total kemasan = 300 + 232 = 532 ✓. Tidak ada sisa untuk 1 botol lagi ✗. Jeriken 232, bukan 332 ✗.<br><b>Kesimpulan:</b> pernyataan benar adalah <b>1 dan 2</b>."}, {"tipe": "bs", "no": 24, "soal": "Tangki A bervolume 960 liter dan tangki B 1.760 liter (soal No. 23). Pak Angga membawa jeriken 25 liter, Bu Susi 30 liter. Seluruh minyak kedua tangki dibeli habis, semua jeriken terisi penuh, dan masing-masing mendapatkan kedua jenis minyak. Tentukan Mungkin atau Tidak Mungkin.", "pernyataan": [{"t": "Bu Susi membawa 32 jeriken jenis A dan 22 jeriken jenis B", "k": false}, {"t": "Pak Angga membawa 24 jeriken jenis A dan 44 jeriken jenis B", "k": true}, {"t": "Bu Susi membawa 21 jeriken jenis A dan Pak Angga membawa 40 jeriken jenis B", "k": false}], "bahas": "<b>Hitungan:</b> Pernyataan 1: Bu Susi mengambil A = 32 × 30 = 960 liter (seluruh tangki A) dan B = 22 × 30 = 660 liter, sisa B = 1.100 liter = 44 jeriken Pak Angga. Tetapi Pak Angga hanya mendapat jenis B dan Bu Susi menghabiskan jenis A, melanggar syarat masing-masing mendapat kedua jenis → <b>Tidak Mungkin</b>.<br>Pernyataan 2: Pak Angga mengambil A = 24 × 25 = 600 liter (sisa A 360 liter = 12 jeriken Bu Susi) dan B = 44 × 25 = 1.100 liter (sisa B 660 liter = 22 jeriken Bu Susi). Keduanya mendapat kedua jenis → <b>Mungkin</b>.<br>Pernyataan 3: Bu Susi mengambil A = 21 × 30 = 630 liter, sisa A = 330 liter tidak habis dibagi 25. Pak Angga mengambil B = 40 × 25 = 1.000 liter, sisa B = 760 liter tidak habis dibagi 30 → <b>Tidak Mungkin</b>.<br><b>Kesimpulan:</b> <b>Tidak Mungkin – Mungkin – Tidak Mungkin</b>.", "label": ["Mungkin", "Tidak Mungkin"]}]}, {"id": "data-peluang", "ikon": "🎲", "nama": "Elemen Data dan Peluang", "isi": "6 soal asli No. 25–30: 4 PG • 2 MCMA", "deskripsi": "Diagram garis, modus dan rata-rata, serta peluang kejadian sederhana dan tanpa pengembalian.", "soal": [{"tipe": "pg", "no": 25, "soal": "Produksi karet (juta ton) 2018–2024: 3,68; 3,50; 3,30; 3,12; 2,95; 2,75; 2,60. Produksi kelapa: 2,83; 2,83; 2,81; 2,85; 2,86; 2,90; 2,89. Diagram garis yang menunjukkan data <b>salah satu</b> produksi (karet atau kelapa) adalah …", "opsi": ["Garis menurun dari sekitar 6,5 ke 5,5", "Garis anjlok lalu naik dari 5,5 ke 6,3", "Garis naik-turun di kisaran 2,81–2,90 tetapi urutannya tidak sesuai data", "Garis menurun landai dari 3,68 ke 2,60"], "kunci": 3, "bahas": "<b>Diketahui:</b> produksi karet menurun terus dari 3,68 ke 2,60 juta ton; kelapa berkisar 2,81–2,90.<br><b>Pembahasan:</b> pilihan D menurun landai dari 3,68 ke 2,60, persis data karet. Pilihan A adalah jumlah karet + kelapa (6,51 turun ke 5,49), bukan salah satu komoditas. Pilihan B dan C urutan titiknya tidak sesuai data.<br><b>Kesimpulan:</b> diagram yang benar adalah <b>D</b>."}, {"tipe": "pg", "no": 26, "soal": "Durasi Tory bermain game online tiap minggu selama 12 minggu (jam): 22, 20, 18, 20, 14, 16, 14, 14, 12, 10, 14, 12. Tory paling sering bermain selama …", "opsi": ["10 jam", "14 jam", "20 jam", "22 jam"], "kunci": 1, "bahas": "<b>Konsep:</b> yang paling sering muncul adalah modus.<br><b>Hitungan:</b> 14 muncul 4 kali (minggu ke-5, 7, 8, 11); 20 dan 12 masing-masing 2 kali; nilai lain 1 kali.<br><b>Kesimpulan:</b> modusnya <b>14 jam (B)</b>."}, {"tipe": "mcma", "no": 27, "soal": "Data durasi Tory sama dengan soal No. 26. Rata-rata 4 minggu pertama dibandingkan 4 minggu kedua disebut fase pertama; 4 minggu kedua dengan 4 minggu ketiga fase kedua; 4 minggu ketiga dengan batas maksimal 7 jam fase akhir. Pilih semua pernyataan yang benar.", "pernyataan": [{"t": "Fase pertama berkurang 5,5 jam", "k": true}, {"t": "Fase kedua berkurang 2,25 jam", "k": false}, {"t": "Fase akhir berkurang 5,25 jam", "k": false}, {"t": "Fase penyembuhan (4 minggu pertama ke 4 minggu ketiga) berkurang 8 jam", "k": true}], "bahas": "<b>Hitungan:</b> rata-rata 4 minggu pertama = (22 + 20 + 18 + 20) : 4 = 20 jam. Rata-rata 4 minggu kedua = (14 + 16 + 14 + 14) : 4 = 14,5 jam. Rata-rata 4 minggu ketiga = (12 + 10 + 14 + 12) : 4 = 12 jam.<br>Fase pertama berkurang 20 − 14,5 = 5,5 jam ✓. Fase kedua berkurang 14,5 − 12 = 2,5 jam, bukan 2,25 ✗. Fase akhir berkurang 12 − 7 = 5 jam, bukan 5,25 ✗. Dari awal ke akhir pemantauan berkurang 20 − 12 = 8 jam ✓.<br><b>Kesimpulan:</b> pernyataan benar adalah <b>1 dan 4</b>."}, {"tipe": "pg", "no": 28, "soal": "Satu paket berisi 20 kotak misteri: 8 figur Saka dan 12 figur Kirana. Riana mengambil 3 kotak dan mendapat 1 Saka dan 2 Kirana. Peluang Santi, yang mengambil 1 kotak berikutnya, mendapatkan Saka adalah …", "opsi": ["7/20", "8/20", "8/17", "7/17"], "kunci": 3, "bahas": "<b>Diketahui:</b> mula-mula Saka 8, Kirana 12. Setelah Riana mengambil 1 Saka dan 2 Kirana, tersisa Saka 7 dan total 17 kotak.<br><b>Rumus:</b> peluang = banyak Saka tersisa : total kotak tersisa.<br><b>Hitungan:</b> 7 : 17 = 7/17.<br><b>Kesimpulan:</b> peluang Santi mendapat Saka adalah <b>7/17 (D)</b>. Pengambilan tanpa pengembalian mengubah penyebutnya."}, {"tipe": "pg", "no": 29, "soal": "Penetasan telur berlangsung 18 hari. Di mesin tetas ada telur berusia 2 hari sebanyak 20, 4 hari sebanyak 35, 6 hari sebanyak 30, dan 8 hari sebanyak 15. Satu telur dipilih acak. Peluang telur itu menetas dalam 10 hari ke depan adalah …", "opsi": ["3/20", "1/15", "1/10", "1/8"], "kunci": 0, "bahas": "<b>Diketahui:</b> total telur = 20 + 35 + 30 + 15 = 100. Menetas pada usia 18 hari, jadi yang menetas dalam 10 hari ke depan adalah telur berusia sekurang-kurangnya 18 − 10 = 8 hari.<br><b>Hitungan:</b> telur berusia 8 hari ada 15. Peluang = 15/100 = 3/20.<br><b>Kesimpulan:</b> peluangnya <b>3/20 (A)</b>."}, {"tipe": "mcma", "no": 30, "soal": "Kotak berisi kertas berkode A, B, dan C. Jumlah A mula-mula lebih sedikit daripada B. Guru mengambil 3 kertas berkode sama. Setelah itu tersisa 28 lembar, jumlah B lebih banyak daripada C, dan peluang terambilnya C adalah 2/7. Kemungkinan jumlah kertas kode B mula-mula adalah … Pilih semua yang benar.", "pernyataan": [{"t": "10 lembar", "k": false}, {"t": "11 lembar", "k": true}, {"t": "12 lembar", "k": true}, {"t": "14 lembar", "k": true}], "bahas": "<b>Diketahui:</b> sisa total 28 lembar dan peluang C = 2/7, jadi C tersisa = 2/7 × 28 = 8 lembar. Maka A + B tersisa = 20 lembar, dengan B tersisa &gt; 8. Total mula-mula 31 lembar.<br><b>Pembahasan kasus:</b> jika 3 yang diambil berkode A, maka A mula-mula = A tersisa + 3 &lt; B, sehingga B &gt; 11,5 → B bisa 12 atau 14. Jika yang diambil berkode B, B mula-mula = B tersisa + 3 &gt; 11,5 → B bisa 12 atau 14. Jika yang diambil berkode C, C mula-mula = 11 dan syarat A &lt; B memberi B &gt; 10 → B bisa 11, 12, atau 14.<br><b>Kesimpulan:</b> kemungkinan B mula-mula adalah <b>11, 12, dan 14 lembar</b>; 10 lembar tidak mungkin."}]}];
+/* ================= LOGIKA APLIKASI ================= */
+var TIPE_LABEL = { pg:"Pilihan Ganda", bs:"Benar / Salah", mcma:"Pilihan Ganda Kompleks" };
+var babAktif = -1, soalAktif = 0;
+var sesi = {}; // sesi[babIdx] = array state per soal
+
+function el(id){ return document.getElementById(id); }
+function buatState(soal){
+  var s = { dicek:false, benar:false, tepat:0 };
+  if (soal.tipe === "pg") s.pil = null;
+  if (soal.tipe === "bs") s.pil = soal.pernyataan.map(function(){ return null; });
+  if (soal.tipe === "mcma") s.pil = soal.pernyataan.map(function(){ return false; });
+  return s;
+}
+function pastikanSesi(){
+  if (!sesi[babAktif]) {
+    sesi[babAktif] = BABS[babAktif].soal.map(buatState);
+  }
+}
+function tampil(id){
+  ["layar-bab","layar-latihan","layar-ringkasan"].forEach(function(x){
+    el(x).classList.toggle("sembunyi", x !== id);
+  });
+  window.scrollTo(0, 0);
+}
+
+function renderDaftarBab(){
+  var wadah = el("daftar-bab");
+  wadah.innerHTML = "";
+  BABS.forEach(function(bab, i){
+    var div = document.createElement("div");
+    div.className = "bab-card";
+    div.innerHTML = "<div class='ikon'>" + bab.ikon + "</div><h3>" + bab.nama + "</h3>" +
+      "<div class='isi'>" + bab.isi + "</div>" +
+      "<p>" + bab.deskripsi + "</p>" +
+      "<button class='btn btn-teal'>Mulai Latihan →</button>";
+    div.querySelector("button").addEventListener("click", function(){ mulaiBab(i); });
+    wadah.appendChild(div);
+  });
+}
+
+function mulaiBab(i){
+  babAktif = i; soalAktif = 0;
+  pastikanSesi();
+  tampil("layar-latihan");
+  tampilSoal();
+}
+
+function tampilSoal(){
+  var bab = BABS[babAktif], soal = bab.soal[soalAktif], st = sesi[babAktif][soalAktif];
+  el("nama-bab").textContent = bab.ikon + " " + bab.nama;
+  var nCek = sesi[babAktif].filter(function(s){ return s.dicek; }).length;
+  el("progres-teks").textContent = "Soal " + (soalAktif + 1) + " dari " + BABS[babAktif].soal.length + " • Sudah dicek: " + nCek;
+  el("bar-isi").style.width = ((soalAktif + 1) / BABS[babAktif].soal.length * 100) + "%";
+  el("lencana-tipe").textContent = TIPE_LABEL[soal.tipe] + " • Soal Asli No. " + soal.no;
+  el("teks-soal").innerHTML = soal.soal;
+  var wg = el("wadah-gambar");
+  if (soal.svg) { wg.innerHTML = soal.svg; wg.classList.remove("sembunyi"); }
+  else { wg.innerHTML = ""; wg.classList.add("sembunyi"); }
+  var pet = el("petunjuk");
+  if (soal.tipe === "bs") { pet.textContent = soal.label ? ("Untuk setiap pernyataan, pilih " + soal.label[0] + " atau " + soal.label[1] + ".") : "Untuk setiap pernyataan, pilih Benar atau Salah."; pet.classList.remove("sembunyi"); }
+  else if (soal.tipe === "mcma") { pet.textContent = "Pilih SEMUA pernyataan yang menurutmu benar (boleh lebih dari satu), lalu klik Cek Pembahasan."; pet.classList.remove("sembunyi"); }
+  else { pet.classList.add("sembunyi"); }
+  renderJawaban(soal, st);
+  // status & pembahasan
+  var status = el("status"), motivasi = el("motivasi"), bahas = el("pembahasan");
+  if (st.dicek) {
+    status.textContent = st.pesanStatus;
+    status.className = "status " + (st.benar ? "ok" : "no");
+    motivasi.textContent = st.pesanMotivasi;
+    bahas.innerHTML = "<h4>📖 Pembahasan</h4>" + soal.bahas;
+    bahas.classList.remove("sembunyi");
+    el("btn-cek").classList.add("sembunyi");
+  } else {
+    status.textContent = ""; status.className = "status";
+    motivasi.textContent = "";
+    bahas.classList.add("sembunyi");
+    el("btn-cek").classList.remove("sembunyi");
+  }
+  el("btn-sebelum").disabled = (soalAktif === 0);
+  el("btn-berikut").classList.toggle("sembunyi", soalAktif === BABS[babAktif].soal.length - 1);
+  el("btn-ringkasan").classList.toggle("sembunyi", soalAktif !== BABS[babAktif].soal.length - 1);
+}
+
+function renderJawaban(soal, st){
+  var wadah = el("wadah-jawaban");
+  wadah.innerHTML = "";
+  if (soal.tipe === "pg") {
+    var grid = document.createElement("div"); grid.className = "opsi";
+    soal.opsi.forEach(function(op, i){
+      var b = document.createElement("button");
+      b.innerHTML = "<b>" + "ABCD"[i] + ".</b> " + op;
+      if (st.pil === i) b.classList.add("dipilih");
+      if (st.dicek) {
+        b.disabled = true;
+        if (i === soal.kunci) b.classList.add("benar");
+        else if (st.pil === i) b.classList.add("salah");
+      } else {
+        b.addEventListener("click", function(){ st.pil = i; renderJawaban(soal, st); });
+      }
+      grid.appendChild(b);
+    });
+    wadah.appendChild(grid);
+  } else if (soal.tipe === "bs") {
+    soal.pernyataan.forEach(function(p, j){
+      var div = document.createElement("div");
+      div.className = "nyataan";
+      if (st.dicek) div.classList.add(st.pil[j] === p.k ? "benar" : "salah");
+      var teks = document.createElement("div"); teks.className = "teks";
+      teks.innerHTML = (j + 1) + ". " + p.t;
+      div.appendChild(teks);
+      var baris = document.createElement("div"); baris.className = "pil-baris";
+      [true, false].forEach(function(v){
+        var b = document.createElement("button");
+        b.className = "pil" + (st.pil[j] === v ? " dipilih" : "");
+        b.textContent = soal.label ? (v ? soal.label[0] : soal.label[1]) : (v ? "Benar" : "Salah");
+        if (st.dicek) { b.disabled = true; }
+        else b.addEventListener("click", function(){ st.pil[j] = v; renderJawaban(soal, st); });
+        baris.appendChild(b);
+      });
+      if (st.dicek) {
+        var badge = document.createElement("span"); badge.className = "kunci-badge";
+        badge.textContent = "Kunci: " + (soal.label ? (p.k ? soal.label[0] : soal.label[1]) : (p.k ? "Benar" : "Salah"));
+        baris.appendChild(badge);
+      }
+      div.appendChild(baris);
+      wadah.appendChild(div);
+    });
+  } else { // mcma
+    soal.pernyataan.forEach(function(p, j){
+      var div = document.createElement("div");
+      div.className = "nyataan";
+      if (st.dicek) div.classList.add(st.pil[j] === p.k ? "benar" : "salah");
+      var teks = document.createElement("div"); teks.className = "teks";
+      teks.innerHTML = (j + 1) + ". " + p.t;
+      div.appendChild(teks);
+      var baris = document.createElement("div"); baris.className = "pil-baris";
+      var b = document.createElement("button");
+      b.className = "pil" + (st.pil[j] ? " dipilih" : "");
+      b.textContent = st.pil[j] ? "☑ Dipilih sebagai benar" : "☐ Pilih pernyataan ini";
+      if (st.dicek) { b.disabled = true; }
+      else b.addEventListener("click", function(){ st.pil[j] = !st.pil[j]; renderJawaban(soal, st); });
+      baris.appendChild(b);
+      if (st.dicek) {
+        var badge = document.createElement("span"); badge.className = "kunci-badge";
+        badge.textContent = "Kunci: pernyataan ini " + (p.k ? "BENAR" : "SALAH");
+        baris.appendChild(badge);
+      }
+      div.appendChild(baris);
+      wadah.appendChild(div);
+    });
+  }
+}
+
+function cekPembahasan(){
+  var soal = BABS[babAktif].soal[soalAktif], st = sesi[babAktif][soalAktif];
+  var status = el("status");
+  // validasi isian
+  if (soal.tipe === "pg" && st.pil === null) {
+    status.textContent = "Pilih dulu salah satu jawaban ya, baru klik Cek Pembahasan. 🙂";
+    status.className = "status"; status.style.color = "#b07d10";
+    return;
+  }
+  if (soal.tipe === "bs" && st.pil.some(function(v){ return v === null; })) {
+    status.textContent = "Tentukan dulu Benar/Salah untuk SEMUA pernyataan ya. 🙂";
+    status.className = "status"; status.style.color = "#b07d10";
+    return;
+  }
+  if (soal.tipe === "mcma" && !st.pil.some(Boolean)) {
+    status.textContent = "Pilih dulu minimal satu pernyataan yang menurutmu benar ya. 🙂";
+    status.className = "status"; status.style.color = "#b07d10";
+    return;
+  }
+  status.style.color = "";
+  st.dicek = true;
+  if (soal.tipe === "pg") {
+    st.benar = (st.pil === soal.kunci);
+    st.tepat = st.benar ? 1 : 0;
+    st.pesanStatus = st.benar ? "✅ Benar!" : "❌ Belum tepat.";
+  } else {
+    var tepat = 0;
+    soal.pernyataan.forEach(function(p, j){ if (st.pil[j] === p.k) tepat++; });
+    st.tepat = tepat;
+    st.benar = (tepat === soal.pernyataan.length);
+    st.pesanStatus = st.benar ? "✅ Benar semua!" :
+      "Belum tepat sepenuhnya — " + tepat + " dari " + soal.pernyataan.length + " pernyataanmu tepat.";
+  }
+  var idx = (babAktif * 3 + soalAktif) % 5;
+  st.pesanMotivasi = st.benar ? MOTIV_BENAR[idx] : MOTIV_SALAH[idx];
+  tampilSoal();
+}
+
+function tampilRingkasan(){
+  var bab = BABS[babAktif], stList = sesi[babAktif];
+  var nBenar = stList.filter(function(s){ return s.dicek && s.benar; }).length;
+  el("ringkasan-bab").textContent = bab.ikon + " " + bab.nama;
+  el("ringkasan-skor").textContent = "Benar " + nBenar + " dari " + bab.soal.length + " soal";
+  var pesan;
+  var rasio = nBenar / bab.soal.length;
+  if (rasio >= 0.99) pesan = "Luar biasa! Penguasaanmu pada elemen ini sangat kuat. Pertahankan dan lanjutkan ke elemen berikutnya. 🌟";
+  else if (rasio >= 0.66) pesan = "Bagus sekali! Sebagian besar sudah kamu kuasai. Baca lagi pembahasan soal yang belum tepat, lalu lanjutkan ke elemen lain. 💪";
+  else if (rasio >= 0.33) pesan = "Kemajuan yang baik! Baca pembahasan soal yang belum tepat pelan-pelan, lalu ulangi elemen ini ya. 🌱";
+  else pesan = "Tidak apa-apa — latihan memang tempatnya salah dan belajar. Baca pembahasan tiap soal pelan-pelan, lalu ulangi elemen ini. Kamu pasti bisa! 🤲";
+  el("ringkasan-pesan").textContent = pesan;
+  var tabel = el("tabel-rekap");
+  var html = "<tr><th>No</th><th>Bentuk Soal</th><th>Hasil</th></tr>";
+  bab.soal.forEach(function(s, i){
+    var st = stList[i];
+    var hasil = !st.dicek ? "⏳ Belum dicek" : (st.benar ? "✅ Benar" : "❌ Belum tepat");
+    html += "<tr><td class='c'>" + (i + 1) + "</td><td>" + TIPE_LABEL[s.tipe] + "</td><td class='c'>" + hasil + "</td></tr>";
+  });
+  tabel.innerHTML = html;
+  tampil("layar-ringkasan");
+}
+
+el("btn-cek").addEventListener("click", cekPembahasan);
+el("btn-sebelum").addEventListener("click", function(){ if (soalAktif > 0) { soalAktif--; tampilSoal(); } });
+el("btn-berikut").addEventListener("click", function(){ if (soalAktif < BABS[babAktif].soal.length - 1) { soalAktif++; tampilSoal(); } });
+el("btn-ringkasan").addEventListener("click", tampilRingkasan);
+el("btn-ganti-bab").addEventListener("click", function(){ tampil("layar-bab"); });
+el("btn-ulangi").addEventListener("click", function(){
+  delete sesi[babAktif];
+  mulaiBab(babAktif);
+});
+el("btn-bab-lain").addEventListener("click", function(){ tampil("layar-bab"); });
+
+renderDaftarBab();
+</script>
+</body>
+</html>
