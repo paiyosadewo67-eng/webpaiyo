@@ -31,9 +31,9 @@ footer{text-align:center;padding:24px;color:#40536a}.lencana{display:inline-bloc
 <section id="latihan"><h2>💪 Latihan — 20 Soal</h2><p>Kerjakan dulu dengan jujur, lalu klik <b>Cek Pembahasan</b>. Muncul motivasi dan pembahasan langkah demi langkah.</p><div id="isiLatihan"></div>
 <p id="ringkasLatihan" class="motivasi"></p></section>
 <section id="tes"><h2>🏆 Tes Penguasaan Materi — 10 Soal</h2>
-<p>Isi identitas, nama SMP, tanggal tes, dan token dari guru untuk membuka 10 soal, kerjakan, lalu klik <b>Selesai &amp; Lihat Nilai</b>. Nilai dan status langsung terlihat dan tercatat untuk guru. KKM 9A/9B = 75; 9C/9D/9E = 60.</p>
+<p>Isi identitas, nama SMP, tanggal tes, dan token dari guru untuk membuka 10 soal, kerjakan, lalu klik <b>Selesai &amp; Lihat Nilai</b>. Nilai dan status langsung terlihat dan tercatat untuk guru. Kelas diisi sendiri sesuai rombel masing-masing. KKM kelas IX A/9A dan IX B/9B = 75; kelas lainnya = 60.</p>
 <div class="kartu"><input id="idNama" placeholder="Nama lengkap" size="26">
-<select id="idKelas"><option value="">Pilih Kelas</option><option>IX A</option><option>IX B</option><option>IX C</option><option>IX D</option><option>IX E</option></select>
+<input id="idKelas" type="text" placeholder="Kelas (mis. IX F)" size="16" autocomplete="off">
 <input id="idAbsen" type="number" min="1" max="40" placeholder="No. Absen" style="width:110px">
 <input id="idSekolah" placeholder="Nama SMP" value="SMP Negeri 1 Bantarkawung" size="30">
 <label>Tanggal tes <input id="idTanggalTes" type="date"></label>
@@ -96,7 +96,7 @@ async function sha256tes(t){var b=await crypto.subtle.digest('SHA-256',new TextE
 (function(){var d=new Date(),p=function(x){return String(x).padStart(2,'0')};document.getElementById('idTanggalTes').value=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())})();
 function fmtTanggalTes(v){if(!v)return '-';var a=v.split('-');return a.length===3?a[2]+'-'+a[1]+'-'+a[0]:v}
 document.getElementById('btnMulaiTes').addEventListener('click',async function(){
- var nama=document.getElementById('idNama').value.trim(),kelas=document.getElementById('idKelas').value,absen=parseInt(document.getElementById('idAbsen').value,10);
+ var nama=document.getElementById('idNama').value.trim(),kelas=document.getElementById('idKelas').value.trim(),absen=parseInt(document.getElementById('idAbsen').value,10);
  var sekolah=document.getElementById('idSekolah').value.trim(),tgl=document.getElementById('idTanggalTes').value;
  var box=document.getElementById('statusToken');box.style.display='block';
  if(nama.length<3||!kelas||!(absen>=1&&absen<=40)||sekolah.length<3||!tgl){box.innerHTML='📝 Isi dulu <b>Nama, Kelas, No. Absen, Nama SMP, dan Tanggal Tes</b> dengan benar ya.';return}
@@ -106,10 +106,10 @@ document.getElementById('btnMulaiTes').addEventListener('click',async function()
  document.getElementById('idToken').disabled=true;document.getElementById('btnMulaiTes').disabled=true;
  box.innerHTML='✔ Token diterima. Selamat mengerjakan Tes Penguasaan, '+nama+' ('+kelas+', '+sekolah+', '+fmtTanggalTes(tgl)+'). Kerjakan sendiri dengan jujur.';
 });
-function kkmUntuk(kelas){return /[CDE]$/.test((kelas||'').trim().toUpperCase())?60:75}
+function kkmUntuk(kelas){var k=(kelas||'').trim().toUpperCase().replace(/[\s\-]+/g,'');return (k==='IXA'||k==='9A'||k==='IXB'||k==='9B')?75:60}
 var tesTerkirim=false, mulaiTes=Date.now();
 document.getElementById('btnTes').addEventListener('click',async function(){
- var nama=document.getElementById('idNama').value.trim(),kelas=document.getElementById('idKelas').value,absen=parseInt(document.getElementById('idAbsen').value,10);
+ var nama=document.getElementById('idNama').value.trim(),kelas=document.getElementById('idKelas').value.trim(),absen=parseInt(document.getElementById('idAbsen').value,10);
  var sekolah=document.getElementById('idSekolah').value.trim(),tglTes=document.getElementById('idTanggalTes').value;
  var box=document.getElementById('hasilTes');box.style.display='block';
  if(!tesDibuka){box.innerHTML='🔐 Masukkan <b>token tes dari guru</b> dan klik <b>Mulai Tes Penguasaan</b> dulu ya.';return}
