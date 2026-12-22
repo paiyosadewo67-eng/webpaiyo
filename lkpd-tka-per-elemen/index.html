@@ -31,12 +31,17 @@ footer{text-align:center;padding:24px;color:#40536a}.lencana{display:inline-bloc
 <section id="latihan"><h2>💪 Latihan — 20 Soal</h2><p>Kerjakan dulu dengan jujur, lalu klik <b>Cek Pembahasan</b>. Muncul motivasi dan pembahasan langkah demi langkah.</p><div id="isiLatihan"></div>
 <p id="ringkasLatihan" class="motivasi"></p></section>
 <section id="tes"><h2>🏆 Tes Penguasaan Materi — 10 Soal</h2>
-<p>Isi identitas, kerjakan 10 soal, lalu klik <b>Selesai &amp; Lihat Nilai</b>. Nilai dan status langsung terlihat dan tercatat untuk guru. KKM 9A/9B = 75; 9C/9D/9E = 60.</p>
+<p>Isi identitas, nama SMP, tanggal tes, dan token dari guru untuk membuka 10 soal, kerjakan, lalu klik <b>Selesai &amp; Lihat Nilai</b>. Nilai dan status langsung terlihat dan tercatat untuk guru. KKM 9A/9B = 75; 9C/9D/9E = 60.</p>
 <div class="kartu"><input id="idNama" placeholder="Nama lengkap" size="26">
 <select id="idKelas"><option value="">Pilih Kelas</option><option>IX A</option><option>IX B</option><option>IX C</option><option>IX D</option><option>IX E</option></select>
-<input id="idAbsen" type="number" min="1" max="40" placeholder="No. Absen" style="width:110px"></div>
-<div id="isiTes"></div>
-<button id="btnTes">Selesai &amp; Lihat Nilai</button>
+<input id="idAbsen" type="number" min="1" max="40" placeholder="No. Absen" style="width:110px">
+<input id="idSekolah" placeholder="Nama SMP" value="SMP Negeri 1 Bantarkawung" size="30">
+<label>Tanggal tes <input id="idTanggalTes" type="date"></label>
+<input id="idToken" type="text" placeholder="Token tes dari guru" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" size="22"></div>
+<p>Tes Penguasaan dilaksanakan serentak atau sesuai rancangan guru: isi identitas, nama SMP, dan tanggal tes, lalu masukkan <b>token tes</b> yang dibagikan guru saat tes dimulai.</p>
+<button id="btnMulaiTes">Mulai Tes Penguasaan</button><div id="statusToken" class="bahas"></div>
+<div id="isiTes" style="display:none"></div>
+<button id="btnTes" style="display:none">Selesai &amp; Lihat Nilai</button>
 <div id="hasilTes" class="bahas"></div></section>
 <section id="guru"><h2>🔐 Panel Guru</h2>
 <p>Khusus guru — digerbang kata sandi. Berisi daftar nilai Tes Penguasaan dan unduhan soal beserta pembahasan.</p>
@@ -86,24 +91,41 @@ document.getElementById('isiKonsep').innerHTML=ELEMEN.ringkasan.map(function(r){
 document.getElementById('isiContoh').innerHTML=ELEMEN.contoh.map(function(q,i){return renderSoal(q,'con',i,'contoh')}).join('');
 document.getElementById('isiLatihan').innerHTML=ELEMEN.latihan.map(function(q,i){return renderSoal(q,'lat',i,'latihan')}).join('');
 document.getElementById('isiTes').innerHTML=ELEMEN.tes.map(function(q,i){return renderSoal(q,'tes',i,'tes')}).join('');
+var TOKEN_HASH='8e02468622e981cdbfcde7b7fcc025bfabb656bb5c0ce7e0579ed3345fd552de',tesDibuka=false;
+async function sha256tes(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+(function(){var d=new Date(),p=function(x){return String(x).padStart(2,'0')};document.getElementById('idTanggalTes').value=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())})();
+function fmtTanggalTes(v){if(!v)return '-';var a=v.split('-');return a.length===3?a[2]+'-'+a[1]+'-'+a[0]:v}
+document.getElementById('btnMulaiTes').addEventListener('click',async function(){
+ var nama=document.getElementById('idNama').value.trim(),kelas=document.getElementById('idKelas').value,absen=parseInt(document.getElementById('idAbsen').value,10);
+ var sekolah=document.getElementById('idSekolah').value.trim(),tgl=document.getElementById('idTanggalTes').value;
+ var box=document.getElementById('statusToken');box.style.display='block';
+ if(nama.length<3||!kelas||!(absen>=1&&absen<=40)||sekolah.length<3||!tgl){box.innerHTML='📝 Isi dulu <b>Nama, Kelas, No. Absen, Nama SMP, dan Tanggal Tes</b> dengan benar ya.';return}
+ if(await sha256tes(document.getElementById('idToken').value.trim().toLowerCase())!==TOKEN_HASH){box.innerHTML='🔐 <b>Token tes salah.</b> Minta token yang benar kepada gurumu; tes belum dimulai.';return}
+ tesDibuka=true;mulaiTes=Date.now();
+ document.getElementById('isiTes').style.display='block';document.getElementById('btnTes').style.display='';
+ document.getElementById('idToken').disabled=true;document.getElementById('btnMulaiTes').disabled=true;
+ box.innerHTML='✔ Token diterima. Selamat mengerjakan Tes Penguasaan, '+nama+' ('+kelas+', '+sekolah+', '+fmtTanggalTes(tgl)+'). Kerjakan sendiri dengan jujur.';
+});
 function kkmUntuk(kelas){return /[CDE]$/.test((kelas||'').trim().toUpperCase())?60:75}
 var tesTerkirim=false, mulaiTes=Date.now();
 document.getElementById('btnTes').addEventListener('click',async function(){
  var nama=document.getElementById('idNama').value.trim(),kelas=document.getElementById('idKelas').value,absen=parseInt(document.getElementById('idAbsen').value,10);
+ var sekolah=document.getElementById('idSekolah').value.trim(),tglTes=document.getElementById('idTanggalTes').value;
  var box=document.getElementById('hasilTes');box.style.display='block';
- if(nama.length<3||!kelas||!(absen>=1&&absen<=40)){box.innerHTML='📝 Isi dulu <b>Nama, Kelas, dan No. Absen</b> dengan benar ya.';return}
+ if(!tesDibuka){box.innerHTML='🔐 Masukkan <b>token tes dari guru</b> dan klik <b>Mulai Tes Penguasaan</b> dulu ya.';return}
+ if(nama.length<3||!kelas||!(absen>=1&&absen<=40)||sekolah.length<3||!tglTes){box.innerHTML='📝 Isi dulu <b>Nama, Kelas, No. Absen, Nama SMP, dan Tanggal Tes</b> dengan benar ya.';return}
  var total=0,rincian=[],kosong=[];
  ELEMEN.tes.forEach(function(q,i){var n=nilaiSoal(q,'tes',i);if(n===null){kosong.push(i+1);rincian.push({no:i+1,poin:0})}else{total+=n.poin;rincian.push({no:i+1,poin:Math.round(n.poin*100)/100})}});
  if(kosong.length){box.innerHTML='📝 Masih ada soal belum dijawab lengkap: nomor <b>'+kosong.join(', ')+'</b>. Selesaikan dulu ya.';return}
  var nilai=Math.round(total/ELEMEN.tes.length*100),kkm=kkmUntuk(kelas),status=nilai>=kkm?'TUNTAS':'BELUM TUNTAS';
- box.innerHTML='<p class="motivasi">Nilaimu: '+nilai+' — '+status+' (KKM kelasmu '+kkm+').</p><p>'+(status==='TUNTAS'?'Alhamdulillah, penguasaan elemen Bilanganmu tuntas. Pertahankan!':'Tetap semangat, ulangi ringkasan konsep dan latihan pada bagian yang masih sulit, lalu coba lagi.')+'</p><p id="statusKirim">Mencatat hasilmu untuk guru…</p>';
+ box.innerHTML='<p><b>'+nama+'</b> · '+kelas+' · '+sekolah+' · Tanggal tes: '+fmtTanggalTes(tglTes)+'</p><p class="motivasi">Nilaimu: '+nilai+' — '+status+' (KKM kelasmu '+kkm+').</p><p>'+(status==='TUNTAS'?'Alhamdulillah, penguasaan elemen Bilanganmu tuntas. Pertahankan!':'Tetap semangat, ulangi ringkasan konsep dan latihan pada bagian yang masih sulit, lalu coba lagi.')+'</p><p id="statusKirim">Mencatat hasilmu untuk guru…</p>';
  if(tesTerkirim)return;
  var d=new Date(),p=function(x){return String(x).padStart(2,'0')};
  var payload={nama:nama,kelas:kelas,absen:absen,no_absen:absen,nilai:nilai,status:status,
   kode_verifikasi:'LKPD-BIL-'+Math.random().toString(36).slice(2,8).toUpperCase(),
-  tanggal:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()),jenjang:'SMP',bab:'IX-06 TKA ELEMEN BILANGAN',
+  tanggal:tglTes,jenjang:'SMP',bab:'IX-06 TKA ELEMEN BILANGAN',
   asesmen:ASESMEN,jumlah_soal:ELEMEN.tes.length,
-  jawaban:{rincian:rincian,poin:total,total:ELEMEN.tes.length,kkm:kkm},
+  jawaban:{sekolah:sekolah,tanggal_tes:tglTes,token:'sesuai rancangan guru',rincian:rincian,poin:total,total:ELEMEN.tes.length,kkm:kkm},
   durasi_detik:Math.round((Date.now()-mulaiTes)/1000)};
  try{var r=await fetch(SB_URL+'/rest/v1/hasil_asesmen',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(payload)});
   if(!r.ok)throw new Error(r.status);tesTerkirim=true;
@@ -120,20 +142,27 @@ function teksUnduhan(){
 }
 document.getElementById('btnPanel').addEventListener('click',async function(){
  var pw=prompt('Masukkan kata sandi khusus guru:');if(pw===null)return;
- if(pw!=='yosad67'){alert('Kata sandi salah — panel guru tidak dibuka.');return}
+ if(await sha256tes(pw.trim().toLowerCase())!=='9942397468b185e535b4e53a3abadb86c4259b74b81e7d46e729e45591d9a71d'){alert('Kata sandi salah — panel guru tidak dibuka.');return}
  var box=document.getElementById('isiPanel');box.innerHTML='<p>Memuat daftar nilai…</p>';
  try{
-  var url=SB_URL+'/rest/v1/hasil_asesmen?select=created_at,nama,kelas,absen,nilai,status,kode_verifikasi&asesmen=eq.'+encodeURIComponent(ASESMEN)+'&order=created_at.desc&limit=1000';
+  var url=SB_URL+'/rest/v1/hasil_asesmen?select=created_at,nama,kelas,absen,nilai,status,kode_verifikasi,tanggal,jawaban&asesmen=eq.'+encodeURIComponent(ASESMEN)+'&order=created_at.desc&limit=1000';
   var r=await fetch(url,{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});
   if(!r.ok)throw new Error(r.status);
   var rows=await r.json();
   var h='<h3>Daftar Nilai Tes Penguasaan Elemen Bilangan ('+rows.length+' hasil)</h3>';
   if(!rows.length)h+='<p>Belum ada hasil tercatat.</p>';
-  else{h+='<div style="overflow-x:auto"><table><tr><th>Waktu</th><th>Nama</th><th>Kelas</th><th>Absen</th><th>Nilai</th><th>Status</th><th>Kode</th></tr>';
-   rows.forEach(function(x){h+='<tr><td>'+new Date(x.created_at).toLocaleString('id-ID')+'</td><td>'+x.nama+'</td><td>'+x.kelas+'</td><td>'+x.absen+'</td><td><b>'+x.nilai+'</b></td><td>'+x.status+'</td><td>'+x.kode_verifikasi+'</td></tr>'});
+  else{h+='<div style="overflow-x:auto"><table><tr><th>Waktu</th><th>Nama</th><th>Kelas</th><th>Absen</th><th>Nama SMP</th><th>Tanggal Tes</th><th>Nilai</th><th>Status</th><th>Kode</th></tr>';
+   rows.forEach(function(x){var j=x.jawaban||{};h+='<tr><td>'+new Date(x.created_at).toLocaleString('id-ID')+'</td><td>'+x.nama+'</td><td>'+x.kelas+'</td><td>'+x.absen+'</td><td>'+(j.sekolah||'-')+'</td><td>'+fmtTanggalTes(j.tanggal_tes||x.tanggal)+'</td><td><b>'+x.nilai+'</b></td><td>'+x.status+'</td><td>'+x.kode_verifikasi+'</td></tr>'});
    h+='</table></div>'}
-  h+='<p style="margin-top:14px"><button id="btnUnduh">⬇ Unduh Soal + Pembahasan (Word)</button></p>';
+  h+='<p style="margin-top:14px"><button id="btnRekap">⬇ Unduh Rekap Nilai (CSV)</button> <button id="btnUnduh">⬇ Unduh Soal + Pembahasan (Word)</button></p>';
   box.innerHTML=h;
+  document.getElementById('btnRekap').addEventListener('click',function(){
+   var q=function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'};
+   var csv='Waktu,Nama,Kelas,Absen,Nama SMP,Tanggal Tes,Nilai,Status,Kode\n'+rows.map(function(x){var j=x.jawaban||{};return [new Date(x.created_at).toLocaleString('id-ID'),x.nama,x.kelas,x.absen,j.sekolah||'',fmtTanggalTes(j.tanggal_tes||x.tanggal),x.nilai,x.status,x.kode_verifikasi].map(q).join(',')}).join('\n');
+   var blob=new Blob(['\ufeff'+csv],{type:'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+   a.setAttribute('download','Rekap-Nilai-'+ASESMEN.replace(/[^A-Za-z0-9]+/g,'-')+'.csv');
+   document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  });
   document.getElementById('btnUnduh').addEventListener('click',function(){
    var blob=new Blob(['\ufeff'+teksUnduhan()],{type:'application/msword'});
    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
