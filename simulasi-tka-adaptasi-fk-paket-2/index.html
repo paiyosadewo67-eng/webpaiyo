@@ -46,7 +46,7 @@ document.getElementById('tanggal').value=new Date().toISOString().slice(0,10);
 function kkm(){var k=document.getElementById('kelas').value.trim().toUpperCase().replace(/\s+/g,' ');
  return (k==='IX A'||k==='9A'||k==='IX B'||k==='9B')?75:60;}
 function mulai(){
- var html='<div class="bahas"><b>Unduh Word Paket 2</b><br>'+'<a href="Simulasi-TKA-Adaptasi-FK-Paket-2-Soal-Siswa.docx" download>⬇️ Word Soal untuk Siswa (tanpa kunci)</a><br>'+'<a href="Simulasi-TKA-Adaptasi-FK-Paket-2-Kunci-Pembahasan-Guru.docx" download>⬇️ Word Kunci &amp; Pembahasan untuk Guru</a></div>';
+ var html='';
  SOAL.forEach(function(s,i){
   html+='<div class="soal"><div class="elem">Soal '+(i+1)+' • '+s.elemen+'</div><div class="stim">'+s.stimulus+'</div>'+(s.svg||'')+'<p><b>'+s.soal+'</b></p><div class="opsi">';
   s.opsi.forEach(function(o,j){html+='<label><input type="radio" name="q'+i+'" value="'+'ABCD'[j]+'"><b>'+'ABCD'[j]+'.</b> '+o+'</label>';});
@@ -84,7 +84,7 @@ async function bukaBahas(){
   if(await sha256(pw.trim().toLowerCase())!==HASH){alert('Kata sandi salah — pembahasan tidak dibuka.');return;}
   guru=true;
  }
- var html='';
+ var html='<div class="bahas"><b>Unduh Word Paket 2</b><br>'+'<a href="Simulasi-TKA-Adaptasi-FK-Paket-2-Soal-Siswa.docx" download>⬇️ Word Soal untuk Siswa (tanpa kunci)</a><br>'+'<a href="Simulasi-TKA-Adaptasi-FK-Paket-2-Kunci-Pembahasan-Guru.docx" download>⬇️ Word Kunci &amp; Pembahasan untuk Guru</a></div>';
  SOAL.forEach(function(s,i){
   var pilih=document.querySelector('input[name=q'+i+']:checked');
   var jawab=pilih?pilih.value:'—';
