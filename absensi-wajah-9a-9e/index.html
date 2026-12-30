@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Absensi Wajah Kelas 9A–9E — SMP Negeri 1 Bantarkawung</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0f172a;color:#f8fafc}
+header{padding:20px 28px;background:linear-gradient(90deg,#065f46,#0e7490);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(28px,4vw,48px)} .sub{opacity:.92;font-size:18px;margin-top:6px}
+main{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;padding:18px}@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:#1e293b;border:1px solid #334155;border-radius:20px;padding:18px;box-shadow:0 10px 30px #0006}
+video,canvas#snap{width:100%;aspect-ratio:16/9;background:#020617;border-radius:16px;object-fit:cover}
+button{border:0;border-radius:14px;padding:14px 18px;font-size:18px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}
+.primary{background:#22c55e;color:#052e16}.blue{background:#38bdf8;color:#082f49}.amber{background:#fbbf24;color:#451a03}.ghost{background:#334155;color:#fff}.danger{background:#ef4444;color:#fff}
+input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #475569;font-size:18px;margin:6px 0 12px;background:#0f172a;color:#fff}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mode{background:#0f172a;border:2px solid #334155;border-radius:16px;padding:14px;cursor:pointer}.mode.active{border-color:#22c55e;background:#052e16}
+.mode b{font-size:20px}.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}.stat div{background:#0f172a;border-radius:16px;padding:14px}.stat strong{font-size:36px;display:block}
+table{width:100%;border-collapse:collapse;font-size:16px}td,th{padding:9px;border-bottom:1px solid #334155;text-align:left}
+.badge{background:#14532d;color:#bbf7d0;padding:4px 10px;border-radius:999px;font-weight:700}.note{color:#cbd5e1;line-height:1.55}.ok{color:#86efac;font-weight:700}.warn{color:#fde68a}
+img.thumb{width:54px;height:54px;object-fit:cover;border-radius:10px;vertical-align:middle;margin-right:8px}
+</style></head><body>
+<header><div><h1>📸 Absensi Wajah Kelas 9A–9E</h1><div class="sub">Matematika AAAMAT KEREN — SMP Negeri 1 Bantarkawung, dicoba dari HP guru</div></div><div style="font-size:20px;text-align:right"><div id="clock"></div><div>SMP Negeri 1 Bantarkawung • Kelas 9A–9E</div></div></header>
+<main>
+<section class="card">
+<div class="modes">
+<div class="mode active" data-mode="Pos Absen"><b>🧍 Pos Absen</b><br>Satu per satu di depan HP guru</div>
+<div class="mode" data-mode="Mode Gerbang"><b>🚪 Mode Gerbang</b><br>Beberapa siswa lewat, dicatat berurutan</div>
+<div class="mode" data-mode="HP Siswa"><b>📱 HP Siswa</b><br>Simulasi wajah + lokasi</div>
+</div>
+<p><video id="cam" autoplay playsinline muted></video></p>
+<button class="primary" onclick="startCam()">▶ Nyalakan Kamera HP</button>
+<button class="blue" onclick="scan()">🔍 Pindai Wajah & Absen</button>
+<button class="amber" onclick="demoScan()">🎭 Simulasi Tanpa Kamera</button>
+<p id="status" class="note">Kamera belum dinyalakan. Di HP, izinkan akses kamera saat browser meminta. </p>
+<canvas id="snap" width="640" height="360" style="display:none"></canvas>
+<h2>Daftarkan wajah siswa (sekali saja)</h2>
+<label>Nama siswa</label><input id="name" placeholder="Contoh: Ani Rahmawati">
+<label>Kelas</label><select id="kelas"><option>9A</option><option>9B</option><option>9C</option><option>9D</option><option>9E</option></select>
+<label><input type="checkbox" id="consent" style="width:auto"> Persetujuan orang tua sudah ada</label><br>
+<button class="primary" onclick="registerFace()">💾 Simpan Wajah Referensi</button>
+<p class="note warn">⚠️ Prototipe ini mencocokkan kemiripan gambar secara sederhana di perangkat ini saja (localStorage), <b>bukan</b> sistem biometrik produksi. Versi sungguhan perlu model pengenalan wajah teruji, template terenkripsi, dan persetujuan orang tua (UU PDP).</p>
+</section>
+<aside>
+<section class="card"><h2 style="margin-top:0">Ringkasan hari ini</h2><div class="stat"><div><strong id="total">0</strong>Terdaftar</div><div><strong id="present">0</strong>Hadir</div><div><strong id="remain">0</strong>Belum</div></div>
+<p class="note">Mode aktif: <b id="modeLabel">Pos Absen</b></p>
+<button class="blue" onclick="exportCSV()">⬇ Export CSV</button><button class="ghost" onclick="notifySim()">💬 Simulasi Kabar Orang Tua</button><button class="danger" onclick="resetDay()">↺ Reset Hari Ini</button>
+<p id="notify" class="note"></p></section>
+<section class="card" style="margin-top:18px"><h2 style="margin-top:0">Siswa terdaftar</h2><div id="students" class="note">Belum ada. Nyalakan kamera, isi nama, lalu simpan wajah referensi.</div></section>
+<section class="card" style="margin-top:18px"><h2 style="margin-top:0">Log kehadiran</h2><table><thead><tr><th>Waktu</th><th>Nama</th><th>Mode</th><th>Status</th></tr></thead><tbody id="log"></tbody></table></section>
+</aside></main>
+<script>
+let mode='Pos Absen',stream=null;
+const $=id=>document.getElementById(id);
+const load=(k,d)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d));
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let students=load('pid_students',[]),logs=load('pid_logs',[]);
+setInterval(()=>$('clock').textContent=new Date().toLocaleString('id-ID',{dateStyle:'full',timeStyle:'medium'}),1000);
+document.querySelectorAll('.mode').forEach(el=>el.onclick=()=>{document.querySelectorAll('.mode').forEach(x=>x.classList.remove('active'));el.classList.add('active');mode=el.dataset.mode;$('modeLabel').textContent=mode;$('status').textContent='Mode aktif: '+mode+(mode==='HP Siswa'?' — di versi sungguhan lokasi GPS ikut dicek.':'');});
+async function startCam(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});$('cam').srcObject=stream;$('status').innerHTML='<span class="ok">Kamera PID aktif.</span> Arahkan wajah ke kamera.';}catch(e){$('status').innerHTML='<span class="warn">Kamera tidak bisa diakses ('+e.name+').</span> Periksa izin kamera / webcam USB, atau pakai tombol Simulasi.';}}
+function capture(){const v=$('cam'),c=$('snap'),x=c.getContext('2d');if(!stream||!v.videoWidth)return null;x.drawImage(v,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.72);}
+function signature(dataUrl){return new Promise(res=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=16;c.height=16;const x=c.getContext('2d');x.drawImage(img,0,0,16,16);const d=x.getImageData(0,0,16,16).data;let a=[];for(let i=0;i<d.length;i+=4)a.push((d[i]+d[i+1]+d[i+2])/3);res(a);};img.src=dataUrl;});}
+async function registerFace(){const name=$('name').value.trim();if(!name)return alert('Isi nama siswa dulu.');if(!$('consent').checked)return alert('Centang persetujuan orang tua dulu.');const img=capture();if(!img)return alert('Nyalakan kamera dulu, atau untuk ujicoba cepat pakai Simulasi Tanpa Kamera lalu daftarkan nama contoh.');const sig=await signature(img);students=students.filter(s=>s.name.toLowerCase()!==name.toLowerCase());students.push({name,kelas:$('kelas').value,img,sig});save('pid_students',students);$('name').value='';render();$('status').innerHTML='<span class="ok">Wajah '+name+' tersimpan sebagai referensi.</span>';}
+async function scan(){if(!students.length)return alert('Belum ada siswa terdaftar.');const img=capture();if(!img)return alert('Kamera belum aktif.');const sig=await signature(img);let best=null,bestScore=1e9;for(const s of students){let d=0;for(let i=0;i<sig.length;i++)d+=Math.abs(sig[i]-s.sig[i]);d/=sig.length;if(d<bestScore){bestScore=d;best=s;}}const conf=Math.max(0,Math.round(100-bestScore));if(bestScore>42){$('status').innerHTML='<span class="warn">Wajah belum dikenali cukup yakin (kemiripan ±'+conf+'%).</span> Coba lebih dekat / cahaya lebih terang, atau guru mencatat manual.';return;}markPresent(best,conf);}
+function demoScan(){const demo=[{name:'Ani Rahmawati',kelas:'8.1'},{name:'Budi Santoso',kelas:'8.1'},{name:'Citra Lestari',kelas:'8.1'}];demo.forEach(d=>{if(!students.find(s=>s.name===d.name))students.push({...d,img:'',sig:[]});});save('pid_students',students);const next=demo.find(d=>!logs.find(l=>l.name===d.name))||demo[Math.floor(Math.random()*demo.length)];markPresent(next,96);}
+function markPresent(s,conf){if(logs.find(l=>l.name===s.name)){$('status').innerHTML='<span class="warn">'+s.name+' sudah tercatat hadir hari ini.</span>';render();return;}logs.unshift({name:s.name,kelas:s.kelas,mode,time:new Date().toLocaleTimeString('id-ID'),conf});save('pid_logs',logs);render();$('status').innerHTML='<span class="ok">✅ Selamat datang, '+s.name+' ('+s.kelas+')!</span> Tercatat hadir via '+mode+' • kemiripan ±'+conf+'%.';try{new AudioContext().resume();}catch(e){}}
+function render(){$('total').textContent=students.length;$('present').textContent=logs.length;$('remain').textContent=Math.max(0,students.length-logs.length);
+$('students').innerHTML=students.length?students.map(s=>'<p>'+(s.img?'<img class="thumb" src="'+s.img+'">':'👤 ')+'<b>'+s.name+'</b> • '+s.kelas+' '+(logs.find(l=>l.name===s.name)?'<span class="badge">Hadir</span>':'')+'</p>').join(''):'Belum ada siswa terdaftar.';
+$('log').innerHTML=logs.map(l=>'<tr><td>'+l.time+'</td><td><b>'+l.name+'</b><br>'+l.kelas+'</td><td>'+l.mode+'</td><td><span class="badge">Hadir</span></td></tr>').join('')||'<tr><td colspan="4">Belum ada catatan.</td></tr>';}
+function exportCSV(){const rows=[['Waktu','Nama','Kelas','Mode','Status'],...logs.map(l=>[l.time,l.name,l.kelas,l.mode,'Hadir'])];const blob=new Blob([rows.map(r=>r.join(';')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='absensi-pid.csv';a.click();}
+function notifySim(){$('notify').textContent=logs.length?'Simulasi: orang tua '+logs[0].name+' dikabari via WhatsApp/Telegram/aplikasi: “Ananda sudah tiba di sekolah pukul '+logs[0].time+'.”':'Belum ada siswa hadir untuk dikabari.';}
+function resetDay(){if(confirm('Hapus log hari ini? Data wajah referensi tetap.')){logs=[];save('pid_logs',logs);render();}}
+render();
+</script></body></html>
