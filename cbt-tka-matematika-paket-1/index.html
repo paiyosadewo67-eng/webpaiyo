@@ -362,7 +362,7 @@ async function masukPortalGuru(){
   document.getElementById('isiGuru').classList.remove('sembunyi');
   muatRekap();
 }
-function isUji(r){return /UJI MAS YOSAD/i.test(r.nama||'')}
+function isUji(r){return /UJI MAS YOSAD|CEK PAIYO|TES PAIYO|UJI COBA/i.test(r.nama||'')}
 async function muatRekap(){
   const box=document.getElementById('rekapGuru');
   box.innerHTML='<p>Memuat data dari database sentral…</p>';
